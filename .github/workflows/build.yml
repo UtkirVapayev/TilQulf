@@ -48,7 +48,7 @@ jobs:
           name: NowEnglish
           path: app/build/outputs/apk/release/NowEnglish.apk
       - name: GitHub Release (toʻgʻridan-toʻgʻri yuklab olish havolasi)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.key.outputs.signed == 'true'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && steps.key.outputs.signed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
