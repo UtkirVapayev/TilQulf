@@ -222,6 +222,90 @@ order: What are you doing? | Nima qilyapsan?
 t: He ___ (write) an email now. | is writing | write → writing (e tushadi).
 t: I ___ (not / sleep), I'm reading. | 'm not sleeping / am not sleeping / m not sleeping | I → am not + -ing.
 
+@unit a1-askorder | ❓ | Savollar va buyruqlar | A1
+
+=== a1-wh
+type: grammar
+title: Savol soʻzlari: what, where, when, who, how
+intro: Maxsus savollar savol soʻzi bilan boshlanadi, keyin odatdagi savol tartibi keladi.
+rule: what — nima, where — qayerda, when — qachon, who — kim, why — nega, how — qanday
+rule: How old / How much / How many / What time — tez-tez ishlatiladigan birikmalar
+rule: Tartib: savol soʻzi + yordamchi (is / do / does / can) + ega + feʼl: Where do you live?
+ex: Where do you work? | Qayerda ishlaysiz?
+ex: How old is your brother? | Akangiz necha yoshda?
+q: ___ is your name? | What | What ;; Where ;; Who | Ism — what.
+q: ___ do you live? — In Tashkent. | Where | Where ;; When ;; Who | Joy — where.
+q: ___ is that man? — He's my teacher. | Who | Who ;; What ;; How | Odam — who.
+q: ___ much is this bag? | How | How ;; What ;; Why | Narx — How much.
+q: ___ are you sad? — Because I lost my phone. | Why | Why ;; When ;; Where | Sabab — why.
+q: Where ___ she work? | does | does ;; do ;; is | she → does.
+order: What time do you get up? | Soat nechada turasiz?
+order: How many sisters do you have? | Nechta opa-singlingiz bor?
+t: ___ is your birthday? — In May. | When | Vaqt — when.
+t: How ___ (old) are you? | old | How old — necha yosh.
+
+=== a1-imper
+type: grammar
+title: Buyruq gap va Let's
+intro: Buyruq va iltimos uchun feʼlning oddiy shakli ishlatiladi; ega aytilmaydi.
+rule: Feʼl bilan boshlanadi: Open the door. Sit down, please.
+rule: Inkor: Don't + feʼl: Don't run!
+rule: Taklif: Let's + feʼl: Let's go to the park.
+ex: Please close the window. | Iltimos, derazani yoping.
+ex: Let's have lunch. | Keling, tushlik qilaylik.
+q: ___ the door, please. | Close | Close ;; Closes ;; Closing | Buyruq — oddiy shakl.
+q: ___ touch it! It's hot. | Don't | Don't ;; Not ;; No | Inkor buyruq — Don't.
+q: ___ go to the cinema tonight. | Let's | Let's ;; Let ;; We | Taklif — Let's.
+q: Please ___ quiet in the library. | be | be ;; are ;; is | Buyruq: be quiet.
+q: Let's ___ a taxi. | take | take ;; to take ;; taking | Let's + oddiy feʼl.
+q: Don't ___ late! | be | be ;; are ;; being | Don't be late.
+order: Please sit down and listen. | Iltimos, oʻtiring va tinglang.
+order: Don't forget your keys. | Kalitlaringizni unutmang.
+t: ___ (not / speak) during the test. | Don't speak / Do not speak | Inkor buyruq.
+t: Let's ___ (play) football. | play | Let's + oddiy feʼl.
+
+@unit a1-artadj | 📰 | Artikllar va sifatlar | A1
+
+=== a1-the
+type: grammar
+title: a / an yoki the?
+intro: a/an — birinchi marta tilga olinayotgan yoki “qaysidir bitta” narsa; the — maʼlum, aniq narsa.
+rule: Birinchi marta: I have a cat. Ikkinchi marta: The cat is black.
+rule: Yagona narsalar: the sun, the moon, the sky
+rule: Kasblar oldidan a/an: She is a doctor. He is an engineer.
+ex: I saw a dog. The dog was very big. | Bir itni koʻrdim. It juda katta edi.
+ex: The sun is hot today. | Bugun quyosh qizdiryapti.
+q: I bought ___ book yesterday. | a | a ;; an ;; the | Birinchi marta — a.
+q: I bought a book. ___ book is very interesting. | The | The ;; A ;; An | Ikkinchi marta — the.
+q: Look at ___ moon! | the | the ;; a ;; an | Yagona narsa — the.
+q: My father is ___ engineer. | an | an ;; a ;; the | Unli tovush oldidan — an.
+q: Can you close ___ door, please? | the | the ;; a ;; an | Maʼlum eshik — the.
+q: She wants to be ___ teacher. | a | a ;; an ;; the | Kasb — a.
+order: The weather is nice today. | Bugun havo yaxshi.
+order: She has a car and a bike. | Uning mashinasi va velosipedi bor.
+t: There is ___ apple on the table. | an | Unli tovush — an.
+t: Where is ___ station? (maʼlum bekat) | the | Ikkalamiz biladigan — the.
+
+=== a1-adj
+type: grammar
+title: Sifatlar: a big house, very good
+intro: Ingliz tilida sifat otdan oldin keladi va hech qachon koʻplik olmaydi.
+rule: Sifat + ot: a red car (car red emas)
+rule: be + sifat: The car is red.
+rule: very / really — kuchaytirish: very good, really cold
+ex: They have a big garden. | Ularning katta bogʻi bor.
+ex: These shoes are very expensive. | Bu poyabzal juda qimmat.
+q: She has ___. | a new phone | a new phone ;; a phone new ;; new a phone | Sifat otdan oldin.
+q: These are ___ flowers. | beautiful | beautiful ;; beautifuls ;; a beautiful | Sifat koʻplik olmaydi.
+q: The film was ___ interesting. | very | very ;; much ;; many | very + sifat.
+q: It is ___. | a cold day | a cold day ;; a day cold ;; cold a day | a + sifat + ot.
+q: My brother is ___. | tall | tall ;; a tall ;; talls | be + sifat.
+q: We live in ___ flat. | a small | a small ;; small a ;; an small | a small flat.
+order: She has long black hair. | Uning uzun qora sochi bor.
+order: This is a very good book. | Bu juda yaxshi kitob.
+t: They are ___ (happy) children. | happy | Sifat oʻzgarmaydi.
+t: It's a ___ (really / hot) day. | really hot | really + sifat.
+
 # ============================ A2 ============================
 
 @unit a2-past | ⏪ | Past Simple | A2
@@ -455,6 +539,110 @@ order: Students have to wear a uniform. | Oʻquvchilar forma kiyishi shart.
 t: You ___ (should / not) eat so much sugar. | shouldn't / should not | Salbiy maslahat → shouldn't.
 t: He ___ (have to) work on Saturdays. | has to | he → has to.
 
+@unit a2-daily | 🧭 | Kundalik grammatika | A2
+
+=== a2-count
+type: grammar
+title: Sanaladigan va sanalmaydigan: a few, a little
+intro: Baʼzi otlarni sanash mumkin (apples), baʼzilarini yoʻq (water, money). Miqdor soʻzlari shunga qarab tanlanadi.
+rule: Sanaladigan: many, a few, How many? — many books, a few friends
+rule: Sanalmaydigan: much, a little, How much? — much time, a little sugar
+rule: a lot of — ikkalasi bilan: a lot of people, a lot of money
+ex: I have a few friends in London. | Londonda bir nechta doʻstim bor.
+ex: Can I have a little milk? | Ozgina sut bersangiz?
+q: How ___ money do you have? | much | much ;; many ;; few | money sanalmaydi.
+q: There are ___ apples in the bag. | a few | a few ;; a little ;; much | apples sanaladi.
+q: Add ___ salt to the soup. | a little | a little ;; a few ;; many | salt sanalmaydi.
+q: How ___ students are in your class? | many | many ;; much ;; little | students sanaladi.
+q: We don't have ___ time. | much | much ;; many ;; a few | time sanalmaydi.
+q: There were ___ people at the concert. | a lot of | a lot of ;; much ;; a little | a lot of — ikkalasi bilan.
+order: I drink a little coffee every morning. | Har tongda ozgina qahva ichaman.
+order: How many languages do you speak? | Nechta tilda gaplashasiz?
+t: I have ___ (oz) questions. (sanaladigan) | a few | Sanaladigan — a few.
+t: How ___ water do we need? | much | Sanalmaydigan — much.
+
+=== a2-tooenough
+type: grammar
+title: too va enough
+intro: too — “haddan tashqari” (salbiy), enough — “yetarli”.
+rule: too + sifat: too hot, too expensive
+rule: sifat + enough: old enough, big enough
+rule: enough + ot: enough money, enough time
+ex: This coffee is too hot to drink. | Bu qahva ichish uchun juda issiq.
+ex: He isn't old enough to drive. | U mashina haydash uchun hali yosh.
+q: I can't buy it. It's ___ expensive. | too | too ;; enough ;; very much | Haddan tashqari — too.
+q: Is the room big ___ for four people? | enough | enough ;; too ;; very | sifat + enough.
+q: We don't have ___ chairs. | enough | enough ;; too ;; too much | enough + ot.
+q: She is ___ young to watch this film. | too | too ;; enough ;; so much | too + sifat.
+q: Are you warm ___? | enough | enough ;; too ;; much | sifat + enough.
+q: The box is too heavy ___ me to carry. | for | for ;; to ;; of | too … for somebody.
+order: I'm too tired to go out. | Tashqariga chiqishga juda charchaganman.
+order: Do we have enough time? | Vaqtimiz yetarlimi?
+t: He's not tall ___ to play basketball. | enough | sifat + enough.
+t: It's ___ cold to swim today. | too | too + sifat.
+
+=== a2-adverbs
+type: grammar
+title: Ravishlar: quickly, carefully, well
+intro: Ravish feʼlni tasvirlaydi: qanday qilib? Koʻpincha sifat + -ly.
+rule: quick → quickly, slow → slowly, careful → carefully
+rule: -y → -ily: easy → easily, happy → happily
+rule: Istisnolar: good → well, fast → fast, hard → hard
+ex: She speaks English very well. | U ingliz tilida juda yaxshi gapiradi.
+ex: Please drive carefully. | Iltimos, ehtiyotkorlik bilan haydang.
+q: He runs very ___. | fast | fast ;; fastly ;; fasts | fast — oʻzgarmaydi.
+q: She sings ___. | beautifully | beautifully ;; beautiful ;; beauty | Feʼlni tasvirlaydi — ravish.
+q: You did the test very ___. | well | well ;; good ;; goodly | good → well.
+q: He answered the question ___. | easily | easily ;; easyly ;; easy | -y → -ily.
+q: She is a ___ driver. | careful | careful ;; carefully ;; care | Otni tasvirlaydi — sifat.
+q: They work very ___. | hard | hard ;; hardly ;; hardy | hard — ravish ham hard.
+order: Please speak more slowly. | Iltimos, sekinroq gapiring.
+order: He plays the piano very well. | U pianinoni juda yaxshi chaladi.
+t: The children played ___ (happy) in the garden. | happily | -y → -ily.
+t: She is a good cook. She cooks ___. | well | good → well.
+
+@unit a2-plans | 📅 | Rejalar va harakat | A2
+
+=== a2-futplan
+type: grammar
+title: Present Continuous — kelajak rejalari uchun
+intro: Aniq kelishilgan rejalar (vaqti, joyi belgilangan) uchun Present Continuous ishlatiladi.
+rule: I'm meeting Ali tomorrow. — kelishilgan uchrashuv
+rule: Koʻpincha vaqt bilan: tonight, on Friday, next week
+rule: going to — niyat; Present Continuous — tayyor reja
+ex: We're flying to Istanbul on Monday. | Dushanba kuni Istanbulga uchamiz.
+ex: What are you doing this weekend? | Bu dam olish kunlari nima qilyapsiz?
+q: I ___ my dentist at 3 o'clock tomorrow. | am seeing | am seeing ;; see ;; seeing | Kelishilgan reja.
+q: What ___ you doing on Saturday? | are | are ;; do ;; will | Reja haqida savol.
+q: They ___ married in June. | are getting | are getting ;; get ;; getting | Reja — Present Continuous.
+q: She ___ coming to the party tonight. | isn't | isn't ;; doesn't ;; not | Inkor — isn't.
+q: We are having dinner with friends ___. | tonight | tonight ;; yesterday ;; last night | Kelajak vaqti.
+q: ___ he playing football tomorrow? | Is | Is ;; Does ;; Will | he → Is.
+order: I'm starting a new job next week. | Kelasi hafta yangi ishni boshlayman.
+order: Are you coming to my party? | Bazmimga kelyapsizmi?
+t: We ___ (visit) our grandparents on Sunday. | are visiting / 're visiting | Reja — are + -ing.
+t: What time ___ (you / leave) tomorrow? | are you leaving | Savol: are you + -ing.
+
+=== a2-move
+type: grammar
+title: Harakat predloglari: into, out of, across
+intro: Harakat yoʻnalishini koʻrsatuvchi predloglar.
+rule: into — ichiga, out of — ichidan tashqariga
+rule: up — yuqoriga, down — pastga, across — ustidan oʻtib (koʻcha, daryo)
+rule: through — ichidan oʻtib, along — boʻylab, past — yonidan oʻtib
+ex: She walked into the room. | U xonaga kirdi.
+ex: We walked along the river. | Daryo boʻylab yurdik.
+q: The cat jumped ___ the box. | into | into ;; in ;; at | Ichiga — into.
+q: He took the keys ___ his pocket. | out of | out of ;; into ;; from in | Ichidan — out of.
+q: Walk ___ the street at the traffic lights. | across | across ;; along ;; into | Koʻchani kesib oʻtish — across.
+q: The train went ___ the tunnel. | through | through ;; across ;; over | Ichidan oʻtib — through.
+q: We climbed ___ the hill. | up | up ;; down ;; into | Yuqoriga — up.
+q: I walked ___ your house yesterday. | past | past ;; into ;; through | Yonidan oʻtib — past.
+order: The boy ran out of the house. | Bola uydan yugurib chiqdi.
+order: They swam across the lake. | Ular koʻlni suzib oʻtishdi.
+t: She went ___ the stairs to the first floor. (pastga) | down | Pastga — down.
+t: We walked ___ the beach. (boʻylab) | along | Boʻylab — along.
+
 # ============================ B1 ============================
 
 @unit b1-perfect | ✅ | Present Perfect | B1
@@ -646,6 +834,130 @@ order: They avoided talking about it. | Ular bu haqda gapirishdan qochishdi.
 t: I'm planning ___ (visit) Khiva. | to visit | plan + to.
 t: Stop ___ (talk), please! | talking | stop + -ing (gapirishni toʻxtating).
 
+@unit b1-talk | 💬 | Suhbat grammatikasi | B1
+
+=== b1-tags
+type: grammar
+title: Question tags: It's nice, isn't it?
+intro: Gap oxiridagi qisqa savol tasdiq kutadi yoki suhbatni davom ettiradi.
+rule: Tasdiq gap → inkor tag: You're tired, aren't you?
+rule: Inkor gap → tasdiq tag: She doesn't smoke, does she?
+rule: Tagdagi yordamchi feʼl gapdagisi bilan bir xil: can → can't, did → didn't; I am → aren't I?
+ex: It's cold today, isn't it? | Bugun sovuq, shundaymi?
+ex: You haven't seen my keys, have you? | Kalitlarimni koʻrmadingizmi?
+q: You live here, ___? | don't you | don't you ;; do you ;; aren't you | live → do; tasdiq → inkor.
+q: She can swim, ___? | can't she | can't she ;; doesn't she ;; can she | can → can't.
+q: They didn't come, ___? | did they | did they ;; didn't they ;; do they | Inkor → tasdiq.
+q: He's a doctor, ___? | isn't he | isn't he ;; doesn't he ;; is he | is → isn't.
+q: I'm late, ___? | aren't I | aren't I ;; amn't I ;; am I not | I am → aren't I.
+q: You will help me, ___? | won't you | won't you ;; will you not ;; don't you | will → won't.
+order: You speak English, don't you? | Siz inglizcha gapirasiz, shundaymi?
+order: It wasn't expensive, was it? | Qimmat emas edi-ku, toʻgʻrimi?
+t: She has finished, ___ (tag)? | hasn't she | has → hasn't.
+t: We should go, ___ (tag)? | shouldn't we | should → shouldn't.
+
+=== b1-soneither
+type: grammar
+title: So do I / Neither do I
+intro: Birovning gapiga rozilik bildirishning qisqa usuli.
+rule: Tasdiqqa: So + yordamchi + ega: I like tea. — So do I.
+rule: Inkorga: Neither / Nor + yordamchi + ega: I can't swim. — Neither can I.
+rule: Yordamchi zamonga mos: I went… — So did I. I've been… — So have I.
+ex: I'm hungry. — So am I. | Qornim och. — Meniki ham.
+ex: I didn't like the film. — Neither did I. | Film menga yoqmadi. — Menga ham.
+q: I love pizza. — So ___ I. | do | do ;; am ;; love | Present Simple → do.
+q: I'm tired. — So ___ I. | am | am ;; do ;; is | be → am.
+q: I can't drive. — ___ can I. | Neither | Neither ;; So ;; Either | Inkorga — Neither.
+q: She went to Paris. — So ___ her sister. | did | did ;; went ;; was | Past → did.
+q: I haven't finished. — Neither ___ I. | have | have ;; did ;; am | Present Perfect → have.
+q: We will be there. — So ___ they. | will | will ;; are ;; do | will → will.
+order: I don't eat meat. Neither does my wife. | Men goʻsht yemayman. Xotinim ham.
+order: My brother plays chess and so do I. | Akam shaxmat oʻynaydi, men ham.
+t: I'm not ready. — ___ am I. | Neither / Nor | Inkorga — Neither am I.
+t: He has a dog. — So ___ I. | do | have (asosiy feʼl) → do.
+
+=== b1-indirect
+type: grammar
+title: Muloyim savollar: Could you tell me where…?
+intro: Muloyim savolda ikkinchi qismdagi tartib oddiy gapdagidek boʻladi (savol tartibi emas).
+rule: Where is the bank? → Could you tell me where the bank is?
+rule: do / does / did tushib qoladi: What time does it open? → Do you know what time it opens?
+rule: Ha/yoʻq savolida if / whether: Is he here? → Do you know if he is here?
+ex: Do you know where the station is? | Bekat qayerdaligini bilasizmi?
+ex: Can you tell me how much this costs? | Bu qancha turishini ayta olasizmi?
+q: Could you tell me where ___? | the toilet is | the toilet is ;; is the toilet ;; does the toilet | Oddiy tartib.
+q: Do you know what time ___? | the film starts | the film starts ;; does the film start ;; starts the film | do tushib qoladi.
+q: I wonder ___ she is coming. | if | if ;; that ;; what | Ha/yoʻq savol — if.
+q: Can you tell me how old ___? | he is | he is ;; is he ;; he does | Oddiy tartib.
+q: Do you know where ___? | he lives | he lives ;; does he live ;; lives he | does tushib qoladi.
+q: I'd like to know why ___ late. | you were | you were ;; were you ;; did you | Oddiy tartib.
+order: Do you know where my phone is? | Telefonim qayerdaligini bilasizmi?
+order: Could you tell me when the bus leaves? | Avtobus qachon joʻnashini ayta olasizmi?
+t: Can you tell me where ___ (the museum / be)? | the museum is | Ega + feʼl.
+t: Do you know ___ he is married? (ha/yoʻq) | if / whether | if yoki whether.
+
+@unit b1-possible | 🎲 | Ehtimollik va umumiy faktlar | B1
+
+=== b1-might
+type: grammar
+title: may / might / could — ehtimol
+intro: Ehtimolni bildirish uchun modal feʼllar: aniq emas, lekin mumkin.
+rule: might / may / could + feʼl: It might rain later.
+rule: Inkor: might not / may not (could not emas!): He may not come.
+rule: will — aniq; might — ehtimol: I'll call. / I might call.
+ex: I might go to the party, but I'm not sure. | Bazmga borarman, lekin aniq emas.
+ex: Take an umbrella. It could rain. | Soyabon oling. Yomgʻir yogʻishi mumkin.
+q: Take a coat. It ___ be cold later. | might | might ;; must ;; is | Ehtimol — might.
+q: I'm not sure, but she ___ be at home. | may | may ;; will ;; does | Ehtimol — may.
+q: He ___ not come today. He's ill. | might | might ;; could ;; doesn't | Inkor ehtimol — might not.
+q: We might ___ to Spain this summer. | go | go ;; to go ;; going | might + oddiy feʼl.
+q: Don't touch it! It ___ be dangerous. | could | could ;; can't ;; did | Ehtimol — could.
+q: I ___ call you tonight, I promise. | will | will ;; might ;; may | Vaʼda — aniq: will.
+order: They might be late because of the traffic. | Tirbandlik sababli ular kechikishi mumkin.
+order: She may not know the answer. | U javobni bilmasligi mumkin.
+t: I ___ (ehtimol) buy a new car next year. | might / may | Ehtimol — might/may.
+t: He ___ not like it. (ehtimol) | might / may | Inkor — might not / may not.
+
+=== b1-cond0
+type: grammar
+title: Zero Conditional: If you heat ice, it melts
+intro: Har doim rost boʻladigan holatlar, qonunlar va odatlar uchun.
+rule: If + Present Simple, Present Simple: If you heat water, it boils.
+rule: If oʻrniga when ham boʻladi: When I'm tired, I drink coffee.
+rule: Buyruq bilan: If you feel ill, stay at home.
+ex: If you mix red and blue, you get purple. | Qizil va koʻkni aralashtirsangiz, binafsha chiqadi.
+ex: If I drink coffee at night, I can't sleep. | Kechasi qahva ichsam, uxlay olmayman.
+q: If you heat ice, it ___. | melts | melts ;; will melt ;; melted | Zero — Present Simple.
+q: If it rains, the grass ___ wet. | gets | gets ;; got ;; would get | Doimiy natija.
+q: Water ___ at 100 degrees if you heat it. | boils | boils ;; boiled ;; would boil | Fakt.
+q: If you ___ plants, they die. | don't water | don't water ;; won't water ;; didn't water | If + Present Simple.
+q: When I ___ stressed, I go for a walk. | feel | feel ;; will feel ;; felt | When = if (odat).
+q: If you are tired, ___ a rest. | take | take ;; you took ;; taking | Buyruq.
+order: If you press this button, the machine starts. | Bu tugmani bossangiz, mashina ishga tushadi.
+order: When I travel, I always take a book. | Sayohat qilganimda, doim kitob olaman.
+t: If you ___ (not / sleep), you feel tired. | don't sleep / do not sleep | If + Present Simple inkor.
+t: Ice ___ (melt) if the temperature is above zero. | melts | Fakt — melts.
+
+=== b1-reflexive
+type: grammar
+title: myself, yourself, themselves
+intro: Harakat bajaruvchining oʻziga qaytsa yoki “oʻzi, mustaqil” maʼnosida.
+rule: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves
+rule: I cut myself. — oʻzimni kesib oldim; Enjoy yourselves! — maza qilinglar!
+rule: by myself — yolgʻiz, yordamsiz; each other — bir-birini
+ex: She taught herself to play the guitar. | U gitara chalishni oʻzi oʻrgandi.
+ex: We painted the house ourselves. | Uyni oʻzimiz boʻyadik.
+q: Be careful! Don't hurt ___. | yourself | yourself ;; you ;; yours | Oʻziga qaytadi.
+q: He made the cake ___. | himself | himself ;; hisself ;; him | he → himself.
+q: They enjoyed ___ at the party. | themselves | themselves ;; theirselves ;; them | they → themselves.
+q: I live by ___. | myself | myself ;; me ;; mine | by myself — yolgʻiz.
+q: The door opened by ___. | itself | itself ;; it ;; its | it → itself.
+q: Ali and Vali help ___ with homework. | each other | each other ;; themselves ;; itself | Bir-biriga — each other.
+order: She looked at herself in the mirror. | U koʻzguda oʻziga qaradi.
+order: We built this house ourselves. | Bu uyni oʻzimiz qurdik.
+t: Did you make this dress ___? (you — birlik) | yourself | you → yourself.
+t: We need to believe in ___. | ourselves | we → ourselves.
+
 # ============================ B2 ============================
 
 @unit b2-tenses | 🕰️ | Murakkab zamonlar | B2
@@ -796,6 +1108,152 @@ order: I am having my phone repaired. | Telefonimni taʼmirlatyapman.
 t: The house ___ (paint) right now. | is being painted | Hozir → is being + V3.
 t: All the tickets ___ (sell) already. | have been sold | Present Perfect majhul.
 
+@unit b2-future | 🚀 | Kelasi zamonning murakkab shakllari | B2
+
+=== b2-futcont
+type: grammar
+title: Future Continuous va Future Perfect
+intro: Kelajakdagi maʼlum paytda davom etayotgan ish yoki shu paytgacha tugagan ish.
+rule: Future Continuous: will be + -ing — This time tomorrow I'll be flying to London.
+rule: Future Perfect: will have + V3 — By 2030, I will have finished university.
+rule: by + vaqt — “…gacha” (Future Perfect bilan tez-tez)
+ex: Don't call at 8 — I'll be having dinner. | Soat 8 da qoʻngʻiroq qilmang — kechki ovqatda boʻlaman.
+ex: By the time you arrive, we will have eaten. | Siz kelguningizcha ovqatlanib boʻlgan boʻlamiz.
+q: This time next week, I ___ on a beach. | will be lying | will be lying ;; will lie ;; will have lain | Kelajakda davom etayotgan ish.
+q: By June, she ___ her course. | will have finished | will have finished ;; will be finishing ;; finishes | by + vaqt — tugagan ish.
+q: At 10 p.m. we ___ the match. | will be watching | will be watching ;; will have watched ;; watch | Maʼlum paytda jarayon.
+q: By the end of the year, they ___ 100 houses. | will have built | will have built ;; will be building ;; build | Natija — Future Perfect.
+q: ___ you be using the car tonight? | Will | Will ;; Are ;; Have | Future Continuous savol.
+q: By the time we get there, the film ___. | will have started | will have started ;; will start ;; starts | Oldin tugagan boʻladi.
+order: I will be working all day tomorrow. | Ertaga kun boʻyi ishlayotgan boʻlaman.
+order: By next year, I will have saved enough money. | Kelasi yilgacha yetarli pul yiqqan boʻlaman.
+t: In two hours, we ___ (land) in Dubai. (tugagan) | will have landed / 'll have landed | will have + V3.
+t: Tomorrow at noon, I ___ (sit) in an exam. | will be sitting / 'll be sitting | will be + -ing.
+
+=== b2-causative
+type: grammar
+title: have something done — xizmat buyurish
+intro: Ishni oʻzimiz emas, boshqa odamga (usta, sartarosh) qildirganimizda.
+rule: have + narsa + V3: I had my hair cut. (sartaroshda)
+rule: get + narsa + V3 — ogʻzaki: I need to get my car repaired.
+rule: Barcha zamonlarda: I'm having my house painted. / I've had my phone fixed.
+ex: We had the windows cleaned yesterday. | Kecha derazalarni tozalatdik.
+ex: You should get your eyes tested. | Koʻzingizni tekshirtirishingiz kerak.
+q: I ___ my hair cut every month. | have | have ;; make ;; do | have + narsa + V3.
+q: She had her car ___ last week. | repaired | repaired ;; repair ;; repairing | V3 shakl.
+q: We are having our kitchen ___. | painted | painted ;; paint ;; to paint | V3 shakl.
+q: Where did you get your photos ___? | printed | printed ;; print ;; to print | get + narsa + V3.
+q: I need to ___ my eyes tested. | have | have ;; make ;; let | have + narsa + V3.
+q: He has just had his phone ___. | fixed | fixed ;; fix ;; fixing | V3 shakl.
+order: We had our house painted last summer. | Oʻtgan yozda uyimizni boʻyatdik.
+order: I'm going to get my suit cleaned. | Kostyumimni tozalatmoqchiman.
+t: I ___ (have) my teeth checked yesterday. | had | Oʻtmish — had.
+t: You should have your car ___ (service). | serviced | V3: serviced.
+
+=== b2-getused
+type: grammar
+title: be used to / get used to
+intro: used to + feʼl (oʻtmishdagi odat) bilan adashtirmang! be/get used to + -ing — “koʻnikkan / koʻnikmoq”.
+rule: be used to + -ing / ot: I'm used to getting up early. (koʻnikkanman)
+rule: get used to + -ing: I'm getting used to living alone. (koʻnikyapman)
+rule: used to + oddiy feʼl: I used to smoke. (ilgari chekardim)
+ex: She is used to working at night. | U tunda ishlashga koʻnikkan.
+ex: You'll soon get used to the weather. | Ob-havoga tez koʻnikasiz.
+q: I'm used to ___ in a big city. | living | living ;; live ;; lived | be used to + -ing.
+q: He ___ play football, but now he doesn't. | used to | used to ;; is used to ;; gets used to | Oʻtmish odat.
+q: It took me a year to get used ___ English food. | to | to ;; for ;; with | get used to.
+q: She isn't used to ___ so early. | getting up | getting up ;; get up ;; got up | be used to + -ing.
+q: Don't worry, you'll ___ used to it. | get | get ;; be using ;; use | get used to — koʻnikmoq.
+q: We ___ used to the noise now. | are | are ;; use ;; were using | be used to.
+order: I'm not used to driving on the left. | Chap tomonda haydashga koʻnikmaganman.
+order: She soon got used to her new job. | U yangi ishiga tez koʻnikdi.
+t: I'm used to ___ (work) long hours. | working | be used to + -ing.
+t: When I was a child, I ___ (odat) hate vegetables. | used to | Oʻtmish odat — used to.
+
+@unit b2-modals2 | 🤔 | Oʻtmishga baho va shartlar | B2
+
+=== b2-modalpast
+type: grammar
+title: should have / could have / needn't have
+intro: Oʻtmishdagi ishga baho berish: afsus, tanqid, imkoniyat.
+rule: should have + V3 — qilish kerak edi (lekin qilinmadi): You should have told me.
+rule: could have + V3 — qilish mumkin edi: We could have won.
+rule: shouldn't have + V3 — qilmaslik kerak edi: I shouldn't have eaten so much.
+ex: You should have called me. | Menga qoʻngʻiroq qilishingiz kerak edi.
+ex: He could have been killed! | U oʻlib ketishi mumkin edi!
+q: I failed. I ___ studied harder. | should have | should have ;; must have ;; should | Afsus — should have.
+q: You ___ told her the secret. Now she's angry. | shouldn't have | shouldn't have ;; couldn't have ;; mustn't | Tanqid.
+q: We ___ won the match, but we were unlucky. | could have | could have ;; should have ;; must have | Imkoniyat bor edi.
+q: You should have ___ me earlier. | told | told ;; tell ;; telling | have + V3.
+q: Why didn't you ask? I ___ helped you. | could have | could have ;; should ;; must | Yordam bera olardim.
+q: She ___ driven so fast. It was dangerous. | shouldn't have | shouldn't have ;; couldn't ;; didn't have | Qilmaslik kerak edi.
+order: I should have listened to my mother. | Onamning gapiga quloq solishim kerak edi.
+order: We could have taken a taxi. | Taksi olsak boʻlardi.
+t: You ___ (should / bring) a coat. It's cold! | should have brought | should have + V3.
+t: He ___ (could / be) a great musician. | could have been | could have + V3.
+
+=== b2-unless
+type: grammar
+title: unless, provided that, as long as
+intro: “if” oʻrnida ishlatiladigan shart bogʻlovchilari.
+rule: unless = if … not: I won't go unless you come. (sen kelmasang, bormayman)
+rule: provided (that) / as long as — faqat … sharti bilan: You can go as long as you're back by ten.
+rule: in case — ehtimolga qarshi: Take an umbrella in case it rains.
+ex: You'll miss the bus unless you hurry. | Shoshilmasangiz, avtobusdan qolasiz.
+ex: I'll lend you the car provided that you drive carefully. | Ehtiyot boʻlib haydash sharti bilan mashinani beraman.
+q: I won't help you ___ you say sorry. | unless | unless ;; if ;; provided | if … not = unless.
+q: You can borrow it ___ you give it back tomorrow. | as long as | as long as ;; unless ;; in case | Shart bilan.
+q: Take some money ___ you need a taxi. | in case | in case ;; unless ;; as long as | Ehtimolga qarshi.
+q: ___ it rains, we'll play outside. | Unless | Unless ;; As long as ;; Provided | Yomgʻir yogʻmasa.
+q: You can stay ___ that you are quiet. | provided | provided ;; unless ;; in case | provided that.
+q: He'll fail ___ he studies more. | unless | unless ;; as long as ;; in case | Koʻproq oʻqimasa.
+order: We will go unless it snows. | Qor yogʻmasa, boramiz.
+order: You can use my phone as long as you are careful. | Ehtiyot boʻlsangiz, telefonimdan foydalanishingiz mumkin.
+t: Write the number down ___ you forget it. (ehtimolga qarshi) | in case | Ehtimolga qarshi — in case.
+t: Don't call me ___ it's urgent. | unless | if … not = unless.
+
+@unit b2-clauses | 🔗 | Ergash gaplar va miqdor | B2
+
+=== b2-nondef
+type: grammar
+title: Qoʻshimcha maʼlumot beruvchi nisbiy gaplar
+intro: Vergul bilan ajratilgan nisbiy gap qoʻshimcha maʼlumot beradi; olib tashlansa ham maʼno saqlanadi.
+rule: Vergul bilan: My brother, who lives in Seoul, is a doctor.
+rule: Bunday gaplarda that ishlatilmaydi — faqat who / which / whose / where
+rule: which butun gapga ishora qilishi mumkin: He passed, which surprised everyone.
+ex: Samarkand, which is very old, attracts many tourists. | Juda qadimiy Samarqand koʻp sayyohlarni jalb qiladi.
+ex: My teacher, whose son is a pilot, lives near me. | Oʻgʻli uchuvchi boʻlgan oʻqituvchim yaqinimda yashaydi.
+q: My car, ___ is ten years old, still works well. | which | which ;; that ;; who | Vergul bilan — which (that emas).
+q: Mr Karimov, ___ teaches us maths, is very kind. | who | who ;; which ;; that | Odam — who.
+q: Tashkent, ___ I was born, is a big city. | where | where ;; which ;; that | Joy — where.
+q: She lost her keys, ___ made her angry. | which | which ;; what ;; that | Butun gapga — which.
+q: Our neighbour, ___ dog barks all night, is rude. | whose | whose ;; who ;; which | Egalik — whose.
+q: My sister, ___ you met yesterday, is a nurse. | whom | whom ;; which ;; whose | Rasmiy toʻldiruvchi — whom (yoki who).
+order: My father, who is sixty, still works. | Oltmish yoshli otam hali ham ishlaydi.
+order: He didn't call, which was strange. | U qoʻngʻiroq qilmadi, bu gʻalati edi.
+t: The Amu Darya, ___ flows into the Aral Sea, is very long. | which | Narsa — which.
+t: Navoi, ___ poems are famous, lived in Herat. | whose | Egalik — whose.
+
+=== b2-quant
+type: grammar
+title: both, either, neither, each, every, all
+intro: Ikki yoki undan ortiq narsa haqida gapirishda miqdor soʻzlari.
+rule: Ikkita: both (ikkalasi), either (ikkisidan biri), neither (hech biri)
+rule: either … or / neither … nor / both … and
+rule: each — har biri alohida; every — har bir (3+ va umumiy); all — hammasi
+ex: Both my parents are teachers. | Ota-onamning ikkalasi ham oʻqituvchi.
+ex: Neither answer is correct. | Javoblarning hech biri toʻgʻri emas.
+q: ___ of my brothers are married. | Both | Both ;; Either ;; Neither | Ikkalasi — both (are).
+q: You can choose ___ tea or coffee. | either | either ;; neither ;; both | either … or.
+q: ___ of the two hotels was good. Both were terrible. | Neither | Neither ;; Either ;; Both | Hech biri.
+q: ___ student has a laptop. | Every | Every ;; All ;; Both | every + birlik.
+q: He gave a present to ___ of the five children. | each | each ;; every ;; both | each of — har biriga.
+q: She speaks neither English ___ French. | nor | nor ;; or ;; and | neither … nor.
+order: Both films were very interesting. | Ikkala film ham juda qiziqarli edi.
+order: Neither of us knew the answer. | Ikkalamiz ham javobni bilmasdik.
+t: I like ___ of them — they are both great. | both | Ikkalasi — both.
+t: We can meet ___ on Monday or on Tuesday. | either | either … or.
+
 # ============================ C1 ============================
 
 @unit c1-advanced | 🎓 | Ilgʻor tuzilmalar | C1
@@ -901,6 +1359,130 @@ order: Although he is young, he is very wise. | U yosh boʻlsa-da, juda dono.
 t: ___ the fact that it was expensive, they bought it. | Despite / In spite of | despite the fact that + gap.
 t: The test was hard. ___, most students passed. | However / Nevertheless | Yangi gap → However.
 
+@unit c1-style | 🖋️ | Ixcham va rasmiy uslub | C1
+
+=== c1-ellipsis
+type: grammar
+title: Ellipsis va almashtirish: I hope so, I'd love to
+intro: Takrorlanishdan qochish uchun gapning bir qismi tushirib qoldiriladi yoki so / not / one / do so bilan almashtiriladi.
+rule: so / not — butun gap oʻrnida: Will it rain? — I hope not. / I think so.
+rule: to — feʼl oʻrnida: Would you like to come? — I'd love to.
+rule: one / ones — ot oʻrnida; do so — feʼl birikmasi oʻrnida (rasmiy)
+ex: Is he coming? — I don't think so. | U keladimi? — Menimcha, yoʻq.
+ex: I asked him to leave, and he did so immediately. | Undan ketishni soʻradim, u darhol shunday qildi.
+q: Will you pass the exam? — I hope ___. | so | so ;; it ;; yes | I hope so.
+q: Is it going to rain? — I hope ___. | not | not ;; no ;; don't | Salbiy umid — I hope not.
+q: Do you want to join us? — I'd love ___. | to | to ;; it ;; so | to — feʼl oʻrnida.
+q: I don't like the red shirt. I prefer the blue ___. | one | one ;; ones ;; it | Birlik — one.
+q: He promised to help, and he did ___. | so | so ;; it ;; that | did so.
+q: She can speak French, but I ___. | can't | can't ;; don't ;; not | Yordamchi feʼl bilan qisqartirish.
+order: I asked her to wait, but she didn't want to. | Undan kutishni soʻradim, lekin u istamadi.
+order: These shoes are nicer than the old ones. | Bu poyabzal eskilaridan chiroyliroq.
+t: Are they leaving? — I'm afraid ___. (ha) | so | I'm afraid so.
+t: Are you angry? — Of course ___! | not | Of course not.
+
+=== c1-nominal
+type: grammar
+title: Nominalizatsiya: akademik uslub
+intro: Akademik va rasmiy matnlarda feʼl va sifatlar koʻpincha otga aylantiriladi — matn ixcham va obyektiv boʻladi.
+rule: feʼl → ot: decide → decision, develop → development, analyse → analysis
+rule: sifat → ot: important → importance, difficult → difficulty
+rule: The government decided… → The government's decision…
+ex: The increase in prices worried people. | Narxlarning oshishi odamlarni xavotirga soldi.
+ex: The analysis of the data took months. | Maʼlumotlarni tahlil qilish oylab davom etdi.
+q: The ___ of the new bridge took three years. | construction | construction ;; construct ;; constructed | Ot shakli.
+q: There has been a sharp ___ in unemployment. | increase | increase ;; increasing ;; increased | Ot — an increase.
+q: The ___ of education cannot be overestimated. | importance | importance ;; important ;; importantly | Sifat → ot.
+q: Her ___ to resign surprised everyone. | decision | decision ;; decide ;; decisive | feʼl → ot.
+q: The ___ of the city has changed rapidly. | development | development ;; develop ;; developing | Ot shakli.
+q: We had great ___ finding the hotel. | difficulty | difficulty ;; difficult ;; difficultly | Sifat → ot.
+order: The reduction in costs was significant. | Xarajatlarning qisqarishi sezilarli boʻldi.
+order: The failure of the project disappointed investors. | Loyihaning muvaffaqiyatsizligi investorlarning hafsalasini pir qildi.
+t: The ___ (arrive) of the train was delayed. | arrival | arrive → arrival.
+t: His ___ (explain) was very clear. | explanation | explain → explanation.
+
+=== c1-deppreps
+type: grammar
+title: Feʼl + predlog: accuse of, insist on, rely on
+intro: Koʻp feʼl, sifat va otlar maʼlum predlog bilan qoʻllanadi; ularni birikma sifatida yodlash kerak.
+rule: feʼl + of: accuse of, consist of, approve of
+rule: feʼl + on: insist on, rely on, concentrate on, depend on
+rule: Predlogdan keyin feʼl -ing oladi: She insisted on paying.
+ex: They accused him of stealing the money. | Uni pulni oʻgʻirlashda ayblashdi.
+ex: You can always rely on me. | Har doim menga tayanishingiz mumkin.
+q: She insisted ___ paying for dinner. | on | on ;; to ;; for | insist on.
+q: The police accused him ___ lying. | of | of ;; for ;; with | accuse of.
+q: The team consists ___ eleven players. | of | of ;; from ;; in | consist of.
+q: I'm not very good ___ remembering names. | at | at ;; in ;; on | good at.
+q: She apologised ___ being late. | for | for ;; about ;; of | apologise for.
+q: He succeeded ___ passing the exam. | in | in ;; at ;; on | succeed in + -ing.
+order: My parents don't approve of my choice. | Ota-onam tanlovimni maʼqullamaydi.
+order: We are responsible for our decisions. | Biz qarorlarimiz uchun javobgarmiz.
+t: She is interested ___ modern art. | in | interested in.
+t: I'm tired ___ waiting. | of | tired of + -ing.
+
+@unit c1-nuance | 🎯 | Maʼno nozikliklari | C1
+
+=== c1-futpast
+type: grammar
+title: Oʻtmishdagi kelasi: was going to, was about to
+intro: Oʻtmishdan qaraganda kelajak boʻlgan, koʻpincha amalga oshmagan rejalar.
+rule: was / were going to — reja bor edi (lekin…): I was going to call you, but I forgot.
+rule: was about to — endi … moqchi edi: I was about to leave when he arrived.
+rule: would — oʻtmishdagi bashorat: I knew she would win.
+ex: We were going to buy a house, but prices went up. | Uy olmoqchi edik, lekin narxlar oshib ketdi.
+ex: The film was about to start. | Film endi boshlanmoqchi edi.
+q: I ___ call you, but my phone died. | was going to | was going to ;; am going to ;; will | Amalga oshmagan reja.
+q: I was ___ go to bed when the phone rang. | about to | about to ;; going ;; would | Endi … moqchi edi.
+q: He promised that he ___ help us. | would | would ;; will ;; is going to | Oʻtmishdagi vaʼda.
+q: They ___ to get married, but they changed their minds. | were going | were going ;; are going ;; would | Reja oʻtmishda.
+q: I knew you ___ like this book. | would | would ;; will ;; are going to | Oʻtmishdan qaraganda bashorat.
+q: The train was about ___ when we arrived. | to leave | to leave ;; leaving ;; leave | about to + feʼl.
+order: I was going to tell you yesterday. | Kecha sizga aytmoqchi edim.
+order: She was about to cry. | U yigʻlay deb turgan edi.
+t: We ___ (going to) travel, but we didn't have money. | were going to | were going to — amalga oshmagan.
+t: I was ___ to leave when it started raining. | about | about to.
+
+=== c1-whatever
+type: grammar
+title: whatever, wherever, however, whoever
+intro: -ever qoʻshimchali soʻzlar “qanday boʻlmasin / farqi yoʻq” maʼnosini beradi.
+rule: whatever — nima boʻlsa ham: Whatever happens, I'll support you.
+rule: wherever / whenever / whoever — qayerda / qachon / kim boʻlsa ham
+rule: however + sifat — qanchalik … boʻlmasin: However hard I try, I can't do it.
+ex: You can sit wherever you like. | Xohlagan joyingizga oʻtirishingiz mumkin.
+ex: However tired she is, she always smiles. | Qanchalik charchagan boʻlmasin, u doim jilmayadi.
+q: ___ happens, don't give up. | Whatever | Whatever ;; However ;; Whoever | Nima boʻlsa ham.
+q: You can call me ___ you need help. | whenever | whenever ;; whatever ;; however | Qachon boʻlsa ham.
+q: ___ difficult it is, I'll finish it. | However | However ;; Whatever ;; Whenever | However + sifat.
+q: ___ wins the race will get a prize. | Whoever | Whoever ;; Whatever ;; Wherever | Kim boʻlsa ham.
+q: I'll follow you ___ you go. | wherever | wherever ;; whatever ;; whoever | Qayerga boʻlsa ham.
+q: Take ___ you want from the fridge. | whatever | whatever ;; whoever ;; however | Nima xohlasangiz.
+order: Whatever you decide, I will help you. | Nima qaror qilmang, sizga yordam beraman.
+order: However much he eats, he never gets fat. | Qancha yemasin, u hech semirmaydi.
+t: ___ (qanchalik) fast you run, you won't catch him. | However | However + ravish.
+t: Invite ___ (kim boʻlsa ham) you like. | whoever | whoever.
+
+=== c1-rather
+type: grammar
+title: would rather, had better, prefer
+intro: Afzallik va maslahatni ifodalash; keyingi feʼl shakliga eʼtibor bering.
+rule: would rather + oddiy feʼl: I'd rather stay at home.
+rule: would rather + ega + Past Simple: I'd rather you didn't smoke here.
+rule: had better + oddiy feʼl — kuchli maslahat: You'd better hurry. / prefer + -ing / to + feʼl
+ex: I'd rather walk than take the bus. | Avtobusdan koʻra piyoda borganim maʼqul.
+ex: You'd better not be late again. | Yana kechikmaganingiz maʼqul.
+q: I'd rather ___ at home tonight. | stay | stay ;; to stay ;; staying | would rather + oddiy feʼl.
+q: I'd rather you ___ tell anyone. | didn't | didn't ;; don't ;; won't | rather + ega + Past.
+q: You ___ see a doctor about that cough. | had better | had better ;; would rather ;; prefer | Kuchli maslahat.
+q: We'd better ___ now, or we'll miss the train. | leave | leave ;; to leave ;; leaving | had better + oddiy feʼl.
+q: I prefer tea ___ coffee. | to | to ;; than ;; from | prefer A to B.
+q: She'd rather read ___ watch TV. | than | than ;; to ;; from | would rather A than B.
+order: I would rather go by train. | Poyezdda borganim maʼqul.
+order: You had better tell the truth. | Haqiqatni aytganingiz maʼqul.
+t: I'd rather you ___ (not / call) me so late. | didn't call / did not call | rather + ega + Past Simple.
+t: You ___ (better) not touch that. | 'd better / had better | had better not + feʼl.
+
 # ============================ C2 ============================
 
 @unit c2-mastery | 💎 | Nozik uslub | C2
@@ -965,3 +1547,85 @@ order: Much as I love you, I cannot stay. | Seni qanchalik sevmayin, qola olmaym
 order: It was such a long day. | Juda uzun kun boʻldi.
 t: He ___ (do / look) tired, doesn't he? | does look | Urgʻuli: does + feʼl.
 t: There were ___ many people that we couldn't get in. | so | so many + ot.
+
+@unit c2-precision | 🔬 | Aniqlik va nafislik | C2
+
+=== c2-neednt
+type: grammar
+title: needn't have done yoki didn't need to?
+intro: Ikkalasi ham “kerak emas edi”, lekin maʼnosi farq qiladi.
+rule: needn't have + V3 — qilindi, lekin keraksiz ekan: I needn't have cooked — they'd already eaten.
+rule: didn't need to + feʼl — kerak emas edi (odatda qilinmagan): I didn't need to cook, so I relaxed.
+rule: was supposed to / was meant to — kutilgan edi, lekin…
+ex: You needn't have brought a gift, but thank you! | Sovgʻa olib kelishingiz shart emasdi, lekin rahmat!
+ex: We didn't need to queue because we had tickets. | Chiptamiz bor edi, shuning uchun navbatda turishimiz shart boʻlmadi.
+q: I ___ taken an umbrella — it didn't rain at all. | needn't have | needn't have ;; didn't need ;; mustn't have | Olib ketgan, lekin keraksiz ekan.
+q: She ___ to wake up early, so she slept until ten. | didn't need | didn't need ;; needn't have ;; needn't | Qilmagan, kerak ham emasdi.
+q: You needn't have ___ so much food. | bought | bought ;; buy ;; buying | needn't have + V3.
+q: The meeting ___ to start at nine, but it began at ten. | was supposed | was supposed ;; needn't ;; had | Kutilgan edi.
+q: We ___ hurried — the train was late anyway. | needn't have | needn't have ;; didn't need to ;; hadn't | Shoshildik, lekin bekor.
+q: He ___ to show his passport because he was a citizen. | didn't need | didn't need ;; needn't have ;; mustn't | Kerak boʻlmadi.
+order: You needn't have worried about me. | Men haqimda xavotir olishingiz shart emasdi.
+order: I didn't need to take a taxi. | Taksi olishim shart boʻlmadi.
+t: I ___ (needn't / study) so hard — the exam was easy. | needn't have studied | needn't have + V3.
+t: The parcel was meant ___ arrive yesterday. | to | was meant to + feʼl.
+
+=== c2-asif
+type: grammar
+title: as if / as though — real va noreal
+intro: as if / as though — “goʻyo”. Noreal (haqiqatga zid) holatda zamon bir pogʻona orqaga suriladi.
+rule: Ehtimoli bor: It looks as if it's going to rain.
+rule: Noreal hozir: He talks as if he knew everything. (aslida bilmaydi)
+rule: Noreal oʻtmish: She looked as though she had seen a ghost.
+ex: He behaves as if he were the boss. | U oʻzini xuddi boshliqdek tutadi.
+ex: I felt as though I had known her for years. | Uni yillardan beri taniydigandek his qildim.
+q: He spends money as if he ___ a millionaire. | were | were ;; is ;; has been | Noreal — were.
+q: It looks as if it ___ to snow. | is going | is going ;; went ;; had gone | Real ehtimol.
+q: She looked as though she ___ a ghost. | had seen | had seen ;; saw ;; has seen | Noreal oʻtmish.
+q: Don't treat me as if I ___ a child! | were | were ;; am being ;; had | Noreal hozir.
+q: He talked as though he ___ there, but he wasn't. | had been | had been ;; was ;; has been | Noreal oʻtmish.
+q: You look as if you ___ some sleep. | need | need ;; had needed ;; needing | Real holat.
+order: She speaks as if she were an expert. | U xuddi mutaxassisdek gapiradi.
+order: It feels as though summer has already started. | Yoz allaqachon boshlangandek tuyulyapti.
+t: He acts as if he ___ (own) the place. (noreal) | owned | Noreal hozir — Past.
+t: I felt as if I ___ (fly). (noreal, jarayon) | were flying | were + -ing.
+
+=== c2-themore
+type: grammar
+title: The more…, the better; by far, nowhere near
+intro: Murakkab qiyoslash tuzilmalari — aniq va taʼsirchan fikr ifodalash uchun.
+rule: The + qiyosiy …, the + qiyosiy: The more you practise, the better you get.
+rule: Kuchaytirish: by far the best, far / much / a lot + qiyosiy
+rule: Kuchsizlantirish: not nearly as / nowhere near as … as, slightly / marginally
+ex: The sooner we start, the sooner we finish. | Qancha tez boshlasak, shuncha tez tugatamiz.
+ex: This is by far the best book I've read. | Bu men oʻqigan eng zoʻr kitob, solishtirib boʻlmaydi.
+q: The more you read, ___ your vocabulary becomes. | the richer | the richer ;; richer ;; the more rich | The + qiyosiy.
+q: ___ I think about it, the less I like it. | The more | The more ;; More ;; The most | The more …, the less.
+q: She is ___ the best player in the team. | by far | by far ;; very ;; far more | by far + orttirma.
+q: The test was ___ as difficult as I expected. | nowhere near | nowhere near ;; nowhere ;; near not | nowhere near as … as.
+q: Prices are ___ higher than last year. | much | much ;; very ;; most | much + qiyosiy.
+q: The older he gets, ___ he becomes. | the wiser | the wiser ;; wiser ;; the wisest | The + qiyosiy.
+order: The harder you work, the more you earn. | Qancha koʻp ishlasangiz, shuncha koʻp topasiz.
+order: This is by far the most expensive hotel. | Bu eng qimmat mehmonxona, gap yoʻq.
+t: The ___ (soon), the better. | sooner | The sooner, the better.
+t: The film was ___ near as good as the book. | nowhere | nowhere near as … as.
+
+=== c2-formal
+type: grammar
+title: Rasmiy bogʻlovchilar: albeit, notwithstanding, lest
+intro: Ilmiy va rasmiy matnlarda uchraydigan nozik bogʻlovchilar.
+rule: albeit — garchi … boʻlsa-da (qisqa ibora bilan): a small, albeit important, change
+rule: notwithstanding — qaramasdan (= despite): Notwithstanding the cost, the plan was approved.
+rule: lest — … qilmasin deb (rasmiy): He spoke quietly lest he wake the baby. / whereby — orqali, unga koʻra
+ex: The results were positive, albeit limited. | Natijalar ijobiy, garchi cheklangan boʻlsa-da.
+ex: They signed an agreement whereby both sides would reduce prices. | Ular ikkala tomon narxlarni pasaytirishi haqidagi kelishuvni imzoladi.
+q: It was a useful, ___ short, meeting. | albeit | albeit ;; despite ;; whereas | albeit + qisqa ibora.
+q: ___ the bad weather, the event was a success. | Notwithstanding | Notwithstanding ;; Albeit ;; Lest | = Despite.
+q: She wrote it down ___ she forget. | lest | lest ;; unless ;; albeit | … unutmasin deb.
+q: They created a system ___ customers can track orders. | whereby | whereby ;; whereas ;; albeit | Orqali / unga koʻra.
+q: He accepted the offer, ___ reluctantly. | albeit | albeit ;; although he ;; lest | albeit + ravish.
+q: ___ some objections, the law was passed. | Notwithstanding | Notwithstanding ;; Whereby ;; Lest | = Despite.
+order: The project succeeded, albeit with some delays. | Loyiha muvaffaqiyatli boʻldi, garchi biroz kechikishlar bilan boʻlsa-da.
+order: They spoke quietly lest anyone hear them. | Hech kim eshitmasin deb, ular past ovozda gaplashishdi.
+t: The plan, ___ (garchi) ambitious, is realistic. | albeit | albeit.
+t: A rule ___ (orqali) students may retake exams. | whereby | whereby.

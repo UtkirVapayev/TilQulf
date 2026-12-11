@@ -21,7 +21,8 @@ class GrammarTest {
         assertTrue(grammar.all { it.level in levels })
         assertEquals(levels, grammar.map { it.level }.distinct())
         val lessons = grammar.flatMap { it.lessons }
-        assertTrue("mavzular: ${lessons.size}", lessons.size >= 40)
+        assertTrue("mavzular: ${lessons.size}", lessons.size >= 75)
+        for (lv in levels) assertTrue(lv, lessons.count { l -> grammar.first { l in it.lessons }.level == lv } >= 7)
         assertEquals(lessons.size, lessons.map { it.id }.toSet().size)
         // Starter dars id lari bilan toʻqnashmaydi.
         assertTrue(lessons.none { l -> starter.flatMap { it.lessons }.any { it.id == l.id } })

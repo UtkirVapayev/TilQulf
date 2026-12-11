@@ -51,5 +51,6 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 
 - ✅ **B1 lugʻati** (0.18.0) — 30 → 628 soʻz: 15 mavzu (yangi: Sport va hobbi, Jamiyat va yangiliklar, Madaniyat va sanʼat), har biri oʻzbekcha tarjima va misol gap bilan.
 - ✅ **Hikoyalar B1–B2** (0.19.0) — 11 → 19 hikoya: 4 ta yangi B1 (koʻngillilik, imtihon, Chorsu bozori, togʻdagi boʻron) va 4 ta B2 (Orol dengizi, masofaviy ish, Ulugʻbek rasadxonasi, startap saboqlari).
+- ✅ **Grammatika 77 mavzu** (0.20.0) — +32 mavzu: A1 14, A2 15, B1 15, B2 14, C1 11, C2 7 (+ Pre-A1 dagi 3 ta).
 
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.
