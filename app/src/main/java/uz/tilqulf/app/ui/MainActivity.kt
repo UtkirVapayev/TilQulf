@@ -76,6 +76,7 @@ import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TimeUtil
 import uz.tilqulf.app.data.AppSettings
 import uz.tilqulf.app.data.CourseRepository
+import uz.tilqulf.app.data.GrammarRepository
 import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
@@ -111,7 +112,7 @@ private fun MainScreen(tick: Int) {
     // null = yopiq, "" = matnlar roʻyxati, aks holda ochiq matn id si.
     var reading by rememberSaveable { mutableStateOf<String?>(null) }
     var listening by rememberSaveable { mutableStateOf<String?>(null) }
-    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking" / "badges"
+    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking" / "badges" / "grammar"
     var courseRoute by rememberSaveable { mutableStateOf<String?>(null) }
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
@@ -123,6 +124,8 @@ private fun MainScreen(tick: Int) {
             if (aiScreen == "badges") {
                 BackHandler { aiScreen = null }
                 AchievementsScreen(modifier = m, onBack = { aiScreen = null })
+            } else if (aiScreen == "grammar") {
+                GrammarHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "writing") {
                 WritingHost(modifier = m, onExit = { aiScreen = null })
             } else {
@@ -328,6 +331,10 @@ private fun HomeTab(
         CourseCard(tick, onCourse)
         OutlinedButton(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("🔁  Erkin mashq (tanlangan mavzular)")
+        }
+        val grammarDue = remember(tick) { GrammarRepository(context).due().size }
+        FilledTonalButton(onClick = { onAi("grammar") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("📐  Grammatika 0 → C2" + if (grammarDue > 0) "  ·  🔁 $grammarDue" else "")
         }
         FilledTonalButton(onClick = onReading, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("📖  IELTS Reading mashqi")

@@ -1,0 +1,967 @@
+# NowEnglish — grammatika A1 → C2.
+# Format starter.txt bilan bir xil, @unit da 4-maydon — CEFR darajasi.
+#   rule: qoida   ex: inglizcha | oʻzbekcha
+#   q: gap ___ | javob | variant ;; variant | izoh          — tanlash
+#   order: toʻgʻri gap | oʻzbekcha tarjimasi                — soʻzlardan gap tuzish
+#   t: gap ___ (yordam) | javob / muqobil javob | izoh      — shaklni yozish
+
+# ============================ A1 ============================
+
+@unit a1-present | ⏰ | Present Simple | A1
+
+=== a1-ps1
+type: grammar
+title: Present Simple: I work, she works
+intro: Present Simple — odatlar, doimiy holatlar va faktlar uchun: I drink tea every day.
+rule: I / you / we / they + feʼl: I work, they live
+rule: he / she / it + feʼl + -s: she works, it lives
+rule: -s, -sh, -ch, -x, -o dan keyin → -es: watches, goes, does
+rule: undosh + y → -ies: study → studies (lekin play → plays)
+ex: I live in Tashkent. | Men Toshkentda yashayman.
+ex: She works in a hospital. | U kasalxonada ishlaydi.
+ex: The sun rises in the east. | Quyosh sharqdan chiqadi.
+q: She ___ English every day. | studies | study ;; studies ;; studys | undosh + y → -ies.
+q: My brother ___ football. | plays | play ;; plays ;; playes | unli + y → faqat -s.
+q: They ___ in London. | live | live ;; lives ;; living | they → feʼl -s siz.
+q: He ___ to school by bus. | goes | go ;; gos ;; goes | go → goes.
+q: The shop ___ at 9 o'clock. | opens | open ;; opens ;; opening | the shop = it → -s.
+q: We ___ TV in the evening. | watch | watch ;; watches ;; watchs | we → -s siz.
+order: She drinks coffee every morning. | U har tong qahva ichadi.
+order: My parents live in Samarkand. | Ota-onam Samarqandda yashaydi.
+t: Anna ___ (teach) maths. | teaches | -ch → -es: teaches.
+t: He ___ (have) two sisters. | has | he/she/it bilan have → has.
+
+=== a1-ps2
+type: grammar
+title: Present Simple: inkor va savol (do / does)
+intro: Inkor va savolda yordamchi feʼl kerak: do (I/you/we/they) yoki does (he/she/it). “does” dan keyin feʼl -s olmaydi!
+rule: Inkor: I don't like… / She doesn't like…
+rule: Savol: Do you like…? / Does she like…?
+rule: Qisqa javob: Yes, I do. / No, she doesn't.
+rule: does bor joyda asosiy feʼl oddiy shaklda: Does he play? (plays emas)
+ex: I don't eat meat. | Men goʻsht yemayman.
+ex: Does your sister speak English? | Opangiz inglizcha gapiradimi?
+q: He ___ like coffee. | doesn't | don't ;; doesn't ;; isn't | he → doesn't.
+q: ___ you live here? | Do | Do ;; Does ;; Are | you → Do.
+q: ___ she work on Sundays? | Does | Do ;; Does ;; Is | she → Does.
+q: Does he ___ tennis? | play | play ;; plays ;; playing | does dan keyin — oddiy shakl.
+q: We ___ have a car. | don't | don't ;; doesn't ;; aren't | we → don't.
+q: Do they speak Russian? — Yes, they ___. | do | do ;; does ;; are | Qisqa javob: Yes, they do.
+order: Do you speak English? | Siz inglizcha gapirasizmi?
+order: My father doesn't drink tea. | Otam choy ichmaydi.
+t: Where ___ (do) your brother work? | does | brother = he → does.
+t: I ___ (not / like) cold weather. | don't like / do not like | I → don't + feʼl.
+
+@unit a1-havecan | 🧰 | have · there is · can | A1
+
+=== a1-have
+type: grammar
+title: have / has
+intro: “have” — ega boʻlmoq (“mening … bor”). he/she/it bilan → has.
+rule: I / you / we / they have: I have a car.
+rule: he / she / it has: She has a cat.
+rule: Inkor va savol: I don't have… / Does he have…?
+ex: I have two brothers. | Mening ikki akam bor.
+ex: She has long hair. | Uning sochi uzun.
+q: She ___ a new phone. | has | have ;; has ;; haves | she → has.
+q: We ___ a big family. | have | have ;; has ;; is | we → have.
+q: My dog ___ a red ball. | has | have ;; has ;; are | my dog = it → has.
+q: ___ you have a pen? | Do | Do ;; Does ;; Have | Savol: Do you have…?
+q: He doesn't ___ a car. | have | have ;; has ;; having | doesn't dan keyin → have.
+q: ___ your sister have children? | Does | Do ;; Does ;; Has | sister = she → Does.
+order: I have a small house. | Mening kichkina uyim bor.
+order: Does she have a brother? | Uning akasi bormi?
+t: Tom ___ (have) a blue bike. | has | Tom = he → has.
+t: They ___ (not / have) any money. | don't have / do not have | they → don't have.
+
+=== a1-there
+type: grammar
+title: there is / there are
+intro: “there is / there are” — biror joyda nimadir “bor” ekanini aytish uchun.
+rule: there is + birlik: There is a book on the table.
+rule: there are + koʻplik: There are two cats in the garden.
+rule: Inkor: there isn't / there aren't; savol: Is there…? Are there…?
+ex: There is a park near my house. | Uyim yaqinida park bor.
+ex: There are 30 students in our class. | Sinfimizda 30 ta oʻquvchi bor.
+q: There ___ a cat on the sofa. | is | is ;; are | a cat — birlik.
+q: There ___ three apples. | are | is ;; are | three apples — koʻplik.
+q: ___ there a bank near here? | Is | Is ;; Are | a bank — birlik.
+q: ___ there any shops? | Are | Is ;; Are | shops — koʻplik.
+q: There ___ any milk in the fridge. | isn't | isn't ;; aren't | milk sanalmaydi → isn't.
+q: Is there a TV in your room? — Yes, there ___. | is | is ;; are ;; has | Yes, there is.
+order: There is a big park in our city. | Shahrimizda katta park bor.
+order: Are there any eggs in the fridge? | Muzlatgichda tuxum bormi?
+t: There ___ (be) two beds in the room. | are | two beds → are.
+t: There ___ (not / be) a hospital in my village. | isn't / is not | birlik inkor → isn't.
+
+=== a1-can
+type: grammar
+title: can / can't
+intro: “can” — qobiliyat (qila olaman) va ruxsat. Barcha shaxslarda bir xil: I can, she can. Keyingi feʼl “to” siz!
+rule: can + feʼl: She can swim. (cans, can to swim — xato)
+rule: Inkor: can't (cannot): I can't drive.
+rule: Savol: Can you…? — Yes, I can. / No, I can't.
+ex: I can speak three languages. | Men uch tilda gapira olaman.
+ex: Can I open the window? | Derazani ochsam boʻladimi?
+q: She ___ play the piano. | can | can ;; cans ;; can to | can — barcha shaxslarda bir xil.
+q: I can ___ English. | speak | speak ;; speaks ;; to speak | can dan keyin oddiy feʼl.
+q: ___ you help me? | Can | Can ;; Do ;; Are | Iltimos qilish: Can you…?
+q: Penguins ___ fly. | can't | can ;; can't ;; don't can | Pingvinlar ucha olmaydi.
+q: Can he drive? — No, he ___. | can't | can't ;; doesn't ;; isn't | No, he can't.
+q: My grandmother can ___ very well. | cook | cook ;; cooks ;; cooking | can + oddiy feʼl.
+order: Can you swim? | Suzishni bilasizmi?
+order: My little brother can't read. | Ukam oʻqiy olmaydi.
+t: I ___ (can / not) come today. | can't / cannot | Inkor: can't.
+t: ___ I use your phone? (ruxsat soʻrash) | Can / May | Can I…? — ruxsat soʻrash.
+
+@unit a1-nouns | 🧺 | Otlar va olmoshlar | A1
+
+=== a1-plural
+type: grammar
+title: Koʻplik: books, boxes, children
+intro: Koʻplik koʻpincha -s bilan yasaladi, lekin istisnolar ham bor.
+rule: Odatda + s: book → books, car → cars
+rule: -s, -sh, -ch, -x → -es: bus → buses, box → boxes
+rule: undosh + y → -ies: city → cities; -f/-fe → -ves: knife → knives
+rule: Notoʻgʻri: man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice
+ex: I have two children. | Mening ikki farzandim bor.
+ex: There are many people here. | Bu yerda odamlar koʻp.
+q: one box, two ___ | boxes | boxs ;; boxes ;; boxies | -x → -es.
+q: one child, three ___ | children | childs ;; children ;; childrens | Notoʻgʻri koʻplik.
+q: one city, many ___ | cities | citys ;; cities ;; cityes | undosh + y → -ies.
+q: one man, two ___ | men | mans ;; men ;; mens | man → men.
+q: one tooth, two ___ | teeth | tooths ;; teeth ;; teeths | tooth → teeth.
+q: one knife, three ___ | knives | knifes ;; knives ;; knive | -fe → -ves.
+order: These women are teachers. | Bu ayollar oʻqituvchilar.
+order: My feet are cold. | Oyoqlarim sovqotdi.
+t: one person, ten ___ | people | person → people.
+t: one baby, two ___ | babies | undosh + y → -ies.
+
+=== a1-poss
+type: grammar
+title: Egalik 's va me / him / her
+intro: “Kimniki” ekanini bildirish uchun ot + 's: Ali's book (Alining kitobi). Feʼldan keyin olmosh “obyekt” shaklida keladi: I love her.
+rule: Ali's car, my mother's name; koʻplikda: my parents' house
+rule: Obyekt olmoshlari: I → me, he → him, she → her, we → us, they → them, you → you, it → it
+rule: Feʼl va predlogdan keyin: Call me. Look at them.
+ex: This is Malika's bag. | Bu Malikaning sumkasi.
+ex: Can you help us? | Bizga yordam bera olasizmi?
+q: This is ___ phone. (Aziz) | Aziz's | Aziz ;; Aziz's ;; Azizs | Egalik: Aziz's.
+q: I know ___. (u, ayol) | her | she ;; her ;; hers | Feʼldan keyin: her.
+q: Please call ___. (men) | me | I ;; me ;; my | Feʼldan keyin: me.
+q: Look at ___! (ular) | them | they ;; them ;; their | Predlogdan keyin: them.
+q: My ___ house is big. (ota-onam) | parents' | parent's ;; parents' ;; parents | Koʻplik egalik: parents'.
+q: He likes ___. (biz) | us | we ;; us ;; our | Feʼldan keyin: us.
+order: This is my brother's car. | Bu akamning mashinasi.
+order: Can you help me? | Menga yordam bera olasizmi?
+t: I don't know ___ (he). | him | he → him.
+t: What is your ___ (teacher) name? | teacher's | Egalik: teacher's.
+
+@unit a1-prep | 📍 | Predloglar: joy va vaqt | A1
+
+=== a1-place
+type: grammar
+title: in · on · under · next to · between
+intro: Joy predloglari narsa qayerda ekanini koʻrsatadi.
+rule: in — ichida: in the box, in the room
+rule: on — ustida (sirtda): on the table, on the wall
+rule: under — tagida; next to — yonida; between — orasida; behind — orqasida; in front of — oldida
+ex: The cat is under the bed. | Mushuk karavot tagida.
+ex: The bank is between the shop and the cafe. | Bank doʻkon va kafe orasida.
+q: The keys are ___ my bag. (ichida) | in | in ;; on ;; under | ichida → in.
+q: The picture is ___ the wall. | on | in ;; on ;; at | Devor sirtida → on.
+q: The dog is ___ the table. (tagida) | under | on ;; under ;; between | tagida → under.
+q: I sit ___ Ali. (yonida) | next to | next to ;; between ;; in | yonida → next to.
+q: The park is ___ the school and the hospital. | between | between ;; next ;; behind | ikki narsa orasida → between.
+q: The car is ___ the house. (oldida) | in front of | in front of ;; behind ;; on | oldida → in front of.
+order: The book is on the table. | Kitob stol ustida.
+order: My house is next to the school. | Uyim maktab yonida.
+t: The milk is ___ the fridge. (ichida) | in | ichida → in.
+t: The garden is ___ the house. (orqasida) | behind | orqasida → behind.
+
+=== a1-time
+type: grammar
+title: at · on · in (vaqt)
+intro: Vaqt predloglari: at — aniq vaqt, on — kun/sana, in — oy, yil, fasl, kun qismi.
+rule: at: at 5 o'clock, at night, at the weekend
+rule: on: on Monday, on 5 May, on my birthday
+rule: in: in May, in 2025, in summer, in the morning
+ex: The lesson starts at 9 o'clock. | Dars soat 9 da boshlanadi.
+ex: My birthday is in June. | Tugʻilgan kunim iyunda.
+q: I get up ___ 7 o'clock. | at | at ;; on ;; in | Aniq vaqt → at.
+q: We have English ___ Monday. | on | at ;; on ;; in | Hafta kuni → on.
+q: It's cold ___ winter. | in | at ;; on ;; in | Fasl → in.
+q: I was born ___ 2010. | in | at ;; on ;; in | Yil → in.
+q: I read ___ night. | at | at ;; on ;; in | at night — turgʻun ibora.
+q: I study ___ the morning. | in | at ;; on ;; in | in the morning.
+order: The shop opens at nine o'clock. | Doʻkon soat toʻqqizda ochiladi.
+order: We go to the park on Sundays. | Biz yakshanba kunlari parkka boramiz.
+t: My exam is ___ Friday. | on | Hafta kuni → on.
+t: The film starts ___ 8 pm. | at | Aniq vaqt → at.
+
+@unit a1-cont | 🎬 | Present Continuous | A1
+
+=== a1-pc
+type: grammar
+title: Present Continuous: I am working
+intro: Present Continuous — hozir, ayni paytda boʻlayotgan ish: I am reading now.
+rule: am / is / are + feʼl-ing: She is cooking.
+rule: Inkor: I'm not working. Savol: Are you listening?
+rule: Yozilishi: make → making, sit → sitting, run → running, lie → lying
+rule: Belgi soʻzlar: now, right now, at the moment, Look!, Listen!
+ex: I'm watching TV now. | Hozir televizor koʻryapman.
+ex: Look! It's raining. | Qarang! Yomgʻir yogʻyapti.
+q: She ___ a book now. | is reading | reads ;; is reading ;; read | now → Present Continuous.
+q: They ___ football at the moment. | are playing | are playing ;; is playing ;; play | they → are.
+q: I ___ to music right now. | am listening | am listening ;; listen ;; listening | I → am + -ing.
+q: Listen! The baby ___. | is crying | cries ;; is crying ;; cry | Listen! → hozir boʻlyapti.
+q: run → ___ | running | runing ;; running ;; runeing | Qisqa unli + undosh → harf ikkilanadi.
+q: ___ you working now? | Are | Are ;; Do ;; Is | Savol: Are you…-ing?
+order: We are learning English now. | Biz hozir ingliz tilini oʻrganyapmiz.
+order: What are you doing? | Nima qilyapsan?
+t: He ___ (write) an email now. | is writing | write → writing (e tushadi).
+t: I ___ (not / sleep), I'm reading. | 'm not sleeping / am not sleeping / m not sleeping | I → am not + -ing.
+
+# ============================ A2 ============================
+
+@unit a2-past | ⏪ | Past Simple | A2
+
+=== a2-was
+type: grammar
+title: was / were
+intro: “to be” ning oʻtgan zamoni: was (I/he/she/it) va were (you/we/they).
+rule: I / he / she / it was: I was at home.
+rule: you / we / they were: They were happy.
+rule: Inkor: wasn't / weren't; savol: Was he…? Were you…?
+ex: I was tired yesterday. | Kecha charchagan edim.
+ex: Were you at school on Monday? | Dushanba kuni maktabda edingmi?
+q: I ___ at home yesterday. | was | was ;; were ;; am | I → was.
+q: They ___ in Bukhara last week. | were | was ;; were ;; are | they → were.
+q: ___ she at the party? | Was | Was ;; Were ;; Did | she → Was.
+q: We ___ late. | weren't | wasn't ;; weren't ;; didn't | we → weren't.
+q: The film ___ very good. | was | was ;; were | the film = it → was.
+q: Were you tired? — Yes, I ___. | was | was ;; were ;; did | Yes, I was.
+order: Where were you last night? | Kecha kechqurun qayerda eding?
+order: The weather was very cold. | Havo juda sovuq edi.
+t: My parents ___ (be) in Tashkent in 2020. | were | parents = they → were.
+t: It ___ (not / be) my fault. | wasn't / was not | it → wasn't.
+
+=== a2-past-reg
+type: grammar
+title: Past Simple: worked, played, studied
+intro: Oʻtgan zamonda tugagan ish uchun. Toʻgʻri feʼllar -ed oladi. Barcha shaxslarda bir xil!
+rule: work → worked, play → played, live → lived (+d)
+rule: study → studied (undosh + y → -ied); stop → stopped
+rule: Belgi soʻzlar: yesterday, last week, ago, in 2019
+ex: I watched a film yesterday. | Kecha film koʻrdim.
+ex: She studied English two years ago. | U ikki yil oldin ingliz tilini oʻrgandi.
+q: Yesterday I ___ football. | played | play ;; played ;; plaied | play → played.
+q: She ___ in London in 2015. | lived | lives ;; lived ;; liveed | live → lived.
+q: We ___ for the exam last night. | studied | studyed ;; studied ;; study | study → studied.
+q: The bus ___ near my house. | stopped | stoped ;; stopped ;; stops | stop → stopped.
+q: They ___ the house last week. | cleaned | cleaned ;; clean ;; cleaning | last week → past.
+q: I ___ my friend two days ago. | visited | visit ;; visited ;; visitted | visit → visited.
+order: I cooked dinner last night. | Kecha kechki ovqat tayyorladim.
+order: They arrived two hours ago. | Ular ikki soat oldin yetib kelishdi.
+t: He ___ (work) late yesterday. | worked | work → worked.
+t: She ___ (try) to call you. | tried | undosh + y → -ied.
+
+=== a2-past-irr
+type: grammar
+title: Notoʻgʻri feʼllar: went, saw, ate
+intro: Koʻp ishlatiladigan feʼllarning oʻtgan zamon shakli -ed emas — ularni yodlash kerak.
+rule: go → went, see → saw, eat → ate, have → had, do → did, make → made
+rule: buy → bought, take → took, come → came, get → got, write → wrote, give → gave
+rule: say → said, know → knew, think → thought, find → found, leave → left
+ex: We went to Samarkand last summer. | Oʻtgan yozda Samarqandga bordik.
+ex: I saw your brother yesterday. | Kecha akangni koʻrdim.
+q: I ___ to the cinema yesterday. | went | goed ;; went ;; gone | go → went.
+q: She ___ a new dress. | bought | buyed ;; bought ;; brought | buy → bought.
+q: We ___ pizza for dinner. | ate | eated ;; ate ;; eat | eat → ate.
+q: He ___ me a present. | gave | gived ;; gave ;; given | give → gave.
+q: I ___ a letter to my friend. | wrote | writed ;; wrote ;; written | write → wrote.
+q: They ___ home at 10 pm. | came | comed ;; came ;; come | come → came.
+order: I saw a great film last week. | Oʻtgan hafta ajoyib film koʻrdim.
+order: She took a lot of photos. | U koʻp suratga oldi.
+t: I ___ (think) about you yesterday. | thought | think → thought.
+t: We ___ (have) a great time. | had | have → had.
+
+=== a2-past-q
+type: grammar
+title: Past Simple: didn't va Did you…?
+intro: Oʻtgan zamon inkori va savolida “did” ishlatiladi, asosiy feʼl esa oddiy shaklga qaytadi.
+rule: Inkor: I didn't go. (didn't went — xato)
+rule: Savol: Did you see…? — Yes, I did. / No, I didn't.
+rule: Soʻroq soʻz bilan: Where did you go? What did she say?
+ex: I didn't sleep well. | Yaxshi uxlamadim.
+ex: Did you call your mother? | Onangga qoʻngʻiroq qildingmi?
+q: I ___ see him yesterday. | didn't | don't ;; didn't ;; wasn't | Past inkor → didn't.
+q: Did you ___ the email? | read | read ;; readed ;; reads | did dan keyin oddiy shakl.
+q: She didn't ___ to school. | go | go ;; went ;; goes | didn't + oddiy feʼl.
+q: Where ___ you go last summer? | did | do ;; did ;; were | Past savol → did.
+q: Did they win? — No, they ___. | didn't | didn't ;; don't ;; weren't | No, they didn't.
+q: What ___ she say? | did | did ;; does ;; was | What did she say?
+order: Did you enjoy the party? | Bazm senga yoqdimi?
+order: We didn't watch the match. | Biz oʻyinni koʻrmadik.
+t: He ___ (not / come) to the lesson. | didn't come / did not come | didn't + oddiy feʼl.
+t: What time ___ you get up yesterday? | did | Past savol → did.
+
+@unit a2-future | 🔮 | Kelasi zamon | A2
+
+=== a2-going
+type: grammar
+title: be going to
+intro: “be going to” — oldindan rejalashtirilgan niyat va hozirgi belgilarga asoslangan bashorat.
+rule: am / is / are + going to + feʼl: I'm going to visit my aunt.
+rule: Bashorat (koʻrinib turibdi): Look at the clouds! It's going to rain.
+rule: Inkor: I'm not going to… Savol: Are you going to…?
+ex: We're going to buy a new car. | Biz yangi mashina olmoqchimiz.
+ex: Be careful! You're going to fall! | Ehtiyot boʻl! Yiqilasan!
+q: I ___ going to study tonight. | am | am ;; is ;; are | I → am.
+q: She is going ___ a doctor. | to be | to be ;; be ;; being | going to + feʼl.
+q: Look at the sky! It ___ rain. | is going to | is going to ;; will be ;; goes to | Belgi bor → going to.
+q: ___ you going to call him? | Are | Are ;; Do ;; Will | Savol: Are you going to…?
+q: They ___ going to sell the house. | aren't | aren't ;; don't ;; isn't | they → aren't.
+q: What are you going to ___ at the weekend? | do | do ;; doing ;; did | going to + oddiy feʼl.
+order: I am going to learn French. | Men frantsuz tilini oʻrganmoqchiman.
+order: Are you going to watch the match? | Oʻyinni koʻrmoqchimisan?
+t: We ___ (visit) Grandma on Sunday. (reja) | are going to visit / 're going to visit / re going to visit | Reja → are going to.
+t: He ___ (not / be) happy about this. | isn't going to be / is not going to be | Bashorat inkori.
+
+=== a2-will
+type: grammar
+title: will / won't
+intro: “will” — shu zahoti qabul qilingan qaror, vaʼda, taklif va fikrga asoslangan bashorat.
+rule: will + feʼl (barcha shaxslarda): I will help you. (I'll)
+rule: Inkor: won't (will not): It won't take long.
+rule: Belgi: I think…, probably, maybe, tomorrow, next year
+ex: I'm thirsty. — I'll get you some water. | Chanqadim. — Senga suv olib kelaman.
+ex: I think it will be sunny tomorrow. | Menimcha, ertaga quyoshli boʻladi.
+q: The phone is ringing. — I ___ answer it. | 'll | 'll ;; am going to ;; am | Shu zahoti qaror → will.
+q: I think she ___ pass the exam. | will | will ;; is ;; does | Fikr/bashorat → will.
+q: Don't worry, I ___ tell anyone. | won't | won't ;; don't ;; willn't | Vaʼda inkori → won't.
+q: Will you ___ me? | help | help ;; to help ;; helping | will + oddiy feʼl.
+q: It ___ probably rain tomorrow. | will | will ;; is ;; does | probably → will.
+q: ___ you marry me? | Will | Will ;; Do ;; Are | Taklif/soʻrov → Will you…?
+order: I will call you tomorrow. | Ertaga senga qoʻngʻiroq qilaman.
+order: It won't be easy. | Bu oson boʻlmaydi.
+t: I'm sure you ___ (like) this film. | will like / 'll like / ll like | Ishonch bilan bashorat → will.
+t: I ___ (not / forget) your birthday. | won't forget / will not forget | Vaʼda → won't.
+
+@unit a2-compare | 📏 | Taqqoslash | A2
+
+=== a2-comp
+type: grammar
+title: Qiyosiy daraja: bigger, more expensive
+intro: Ikki narsani taqqoslash: X is bigger than Y.
+rule: Qisqa sifat + -er + than: tall → taller, big → bigger, easy → easier
+rule: Uzun sifat: more + sifat + than: more expensive, more interesting
+rule: Notoʻgʻri: good → better, bad → worse, far → further
+ex: My brother is taller than me. | Akam mendan baland.
+ex: This book is more interesting than that one. | Bu kitob anavisidan qiziqroq.
+q: An elephant is ___ than a horse. | bigger | biger ;; bigger ;; more big | big → bigger.
+q: Gold is ___ than silver. | more expensive | expensiver ;; more expensive ;; most expensive | Uzun sifat → more.
+q: Today is ___ than yesterday. | better | gooder ;; better ;; more good | good → better.
+q: English is ___ than Chinese. | easier | easyer ;; easier ;; more easy | y → -ier.
+q: My car is older ___ yours. | than | than ;; then ;; that | Taqqoslashda → than.
+q: This test is ___ than the last one. | worse | badder ;; worse ;; worst | bad → worse.
+order: Moscow is colder than Tashkent. | Moskva Toshkentdan sovuqroq.
+order: This phone is more expensive than that one. | Bu telefon anavisidan qimmatroq.
+t: A plane is ___ (fast) than a train. | faster | fast → faster.
+t: Your idea is ___ (good) than mine. | better | good → better.
+
+=== a2-super
+type: grammar
+title: Orttirma daraja: the biggest, the most beautiful
+intro: Guruhdagi eng … narsa: the + -est yoki the most.
+rule: the + qisqa sifat + -est: the tallest, the biggest, the happiest
+rule: the most + uzun sifat: the most beautiful
+rule: Notoʻgʻri: good → the best, bad → the worst, far → the furthest
+ex: Everest is the highest mountain in the world. | Everest dunyodagi eng baland togʻ.
+ex: She is the best student in our class. | U sinfimizdagi eng yaxshi oʻquvchi.
+q: It's the ___ day of my life. | happiest | happyest ;; happiest ;; most happy | y → -iest.
+q: This is the ___ film I've ever seen. | worst | baddest ;; worst ;; worse | bad → the worst.
+q: Who is the ___ person in your family? | oldest | older ;; oldest ;; most old | the + -est.
+q: It's the ___ city in the country. | most beautiful | beautifulest ;; most beautiful ;; more beautiful | Uzun sifat → the most.
+q: He is ___ best player in the team. | the | a ;; the ;; — | Orttirma darajada → the.
+q: The Nile is the ___ river in the world. | longest | longer ;; longest ;; most long | the longest.
+order: This is the best restaurant in town. | Bu shahardagi eng yaxshi restoran.
+order: Summer is the hottest season. | Yoz — eng issiq fasl.
+t: Russia is the ___ (big) country in the world. | biggest | big → biggest.
+t: That was the ___ (difficult) question. | most difficult | Uzun sifat → most difficult.
+
+@unit a2-quant | ⚖️ | Miqdor va chastota | A2
+
+=== a2-some
+type: grammar
+title: some / any / much / many
+intro: Sanaladigan (apples) va sanalmaydigan (water, money) otlar bilan miqdor soʻzlari.
+rule: some — darak gapda; any — inkor va savolda: I have some milk. Do you have any milk?
+rule: many + sanaladigan koʻplik: many books; much + sanalmaydigan: much water
+rule: How many apples? How much money? a lot of — ikkalasi bilan
+ex: There isn't any sugar. | Shakar yoʻq.
+ex: How much does it cost? | Bu qancha turadi?
+q: I'd like ___ water, please. | some | some ;; any ;; many | Darak gap/taklif → some.
+q: Are there ___ eggs? | any | some ;; any ;; much | Savol → any.
+q: How ___ brothers do you have? | many | much ;; many ;; any | brothers — sanaladigan.
+q: I don't have ___ time. | much | many ;; much ;; some | time — sanalmaydi.
+q: There aren't ___ students today. | many | many ;; much ;; some | students — sanaladigan, inkor.
+q: How ___ is this bag? | much | many ;; much ;; any | Narx → How much.
+order: Do you have any questions? | Savollaringiz bormi?
+order: We don't have much money. | Bizda pul koʻp emas.
+t: How ___ people live in your city? | many | people — sanaladigan.
+t: I need ___ help, please. | some | Soʻrov → some.
+
+=== a2-freq
+type: grammar
+title: always · usually · often · sometimes · never
+intro: Chastota ravishlari qanchalik tez-tez ekanini bildiradi.
+rule: always 100% → usually → often → sometimes → rarely → never 0%
+rule: Asosiy feʼldan oldin: I often drink tea.
+rule: “to be” dan keyin: She is always late.
+ex: I usually get up at seven. | Odatda yettida turaman.
+ex: He is never tired. | U hech qachon charchamaydi.
+q: Joylashuvi toʻgʻri: | I always drink coffee. | I always drink coffee. ;; I drink always coffee. ;; Always I drink coffee. | Asosiy feʼldan oldin.
+q: Joylashuvi toʻgʻri: | She is often late. | She is often late. ;; She often is late. ;; Often she late is. | “be” dan keyin.
+q: 0% = ? | never | never ;; sometimes ;; rarely | never — hech qachon.
+q: I ___ eat meat. I'm a vegetarian. | never | never ;; always ;; often | Vegetarian → never.
+q: How ___ do you go to the gym? | often | often ;; many ;; much | How often…?
+q: They ___ go to the cinema — about once a month. | sometimes | always ;; sometimes ;; never | Oyda bir marta → sometimes.
+order: I usually walk to work. | Odatda ishga piyoda boraman.
+order: He is always happy. | U doim xursand.
+t: My brother ___ (hech qachon) eats breakfast. | never | 0% → never.
+t: We ___ (odatda) have dinner at 7. | usually | Odatda → usually.
+
+@unit a2-modals | 🚦 | Majburiyat va maslahat | A2
+
+=== a2-must
+type: grammar
+title: must · have to · should
+intro: Majburiyat, zarurat va maslahat feʼllari.
+rule: must — qatʼiy majburiyat (koʻpincha soʻzlovchining fikri): You must stop.
+rule: have to / has to — tashqi qoida/zarurat: I have to wear a uniform.
+rule: mustn't — taqiq; don't have to — shart emas (ixtiyoriy)
+rule: should — maslahat: You should see a doctor.
+ex: You mustn't smoke here. | Bu yerda chekish mumkin emas.
+ex: You don't have to come. | Kelishing shart emas.
+q: You ___ see a doctor. (maslahat) | should | should ;; must to ;; have | Maslahat → should.
+q: She ___ get up early for work. | has to | have to ;; has to ;; must to | she → has to.
+q: You ___ touch that! It's dangerous. | mustn't | mustn't ;; don't have to ;; shouldn't to | Taqiq → mustn't.
+q: Tomorrow is Sunday. I ___ go to work. | don't have to | mustn't ;; don't have to ;; haven't | Shart emas → don't have to.
+q: You must ___ your homework. | do | do ;; to do ;; doing | must + oddiy feʼl.
+q: ___ I bring anything? | Should | Should ;; Must to ;; Have | Maslahat soʻrash: Should I…?
+order: You should drink more water. | Koʻproq suv ichishing kerak.
+order: Students have to wear a uniform. | Oʻquvchilar forma kiyishi shart.
+t: You ___ (should / not) eat so much sugar. | shouldn't / should not | Salbiy maslahat → shouldn't.
+t: He ___ (have to) work on Saturdays. | has to | he → has to.
+
+# ============================ B1 ============================
+
+@unit b1-perfect | ✅ | Present Perfect | B1
+
+=== b1-pp1
+type: grammar
+title: Present Perfect: have done, ever, never
+intro: Present Perfect oʻtmish va hozirni bogʻlaydi: hayot tajribasi, natijasi hozir koʻrinadigan ish.
+rule: have / has + V3 (past participle): I have seen, she has gone
+rule: Tajriba: Have you ever been to London? — No, I've never been there.
+rule: just / already / yet: I've just eaten. She's already left. Have you finished yet?
+rule: V3: go → gone, see → seen, do → done, eat → eaten, write → written, be → been
+ex: I have visited Paris twice. | Men Parijda ikki marta boʻlganman.
+ex: She has lost her keys. | U kalitlarini yoʻqotib qoʻydi (hozir yoʻq).
+q: I have ___ this film before. | seen | saw ;; seen ;; see | have + V3: seen.
+q: ___ you ever eaten sushi? | Have | Did ;; Have ;; Has | Tajriba → Have you ever…?
+q: She ___ already finished her work. | has | have ;; has ;; is | she → has.
+q: I've ___ been to Japan. | never | never ;; ever ;; yet | Inkor tajriba → never.
+q: Have you done your homework ___? | yet | already ;; yet ;; just | Savol oxirida → yet.
+q: They have ___ to Bukhara. | gone | went ;; gone ;; go | go → gone.
+order: Have you ever been to Khiva? | Hech Xivada boʻlganmisan?
+order: I have just finished my homework. | Uy vazifamni hozirgina tugatdim.
+t: He has ___ (write) three books. | written | write → written.
+t: We ___ (not / finish) yet. | haven't finished / have not finished | Inkor + yet.
+
+=== b1-pp2
+type: grammar
+title: Present Perfect yoki Past Simple?
+intro: Aniq oʻtgan vaqt aytilsa (yesterday, in 2019, ago) — Past Simple. Vaqt aniq emas yoki hozirgacha davom etsa — Present Perfect.
+rule: Past Simple: I saw him yesterday. (aniq vaqt)
+rule: Present Perfect: I have seen him. (qachonligi muhim emas)
+rule: for + muddat (for 3 years), since + boshlanish nuqtasi (since 2020): I have lived here since 2020.
+ex: I've lived here for ten years. | Bu yerda oʻn yildan beri yashayman.
+ex: I lived in Bukhara in 2015. | 2015-yilda Buxoroda yashaganman.
+q: I ___ him yesterday. | saw | saw ;; have seen ;; see | yesterday → Past Simple.
+q: I ___ in this city since 2018. | have lived | lived ;; have lived ;; live | since → Present Perfect.
+q: She has worked here ___ five years. | for | for ;; since ;; ago | Muddat → for.
+q: We have known each other ___ 2010. | since | for ;; since ;; from | Boshlanish nuqtasi → since.
+q: When ___ you arrive? | did | did ;; have ;; has | When…? → Past Simple.
+q: I ___ to Turkey three times. | have been | went ;; have been ;; was | Tajriba, vaqt aytilmagan.
+order: I have known her for many years. | Uni koʻp yillardan beri taniyman.
+order: We moved here two years ago. | Biz bu yerga ikki yil oldin koʻchib keldik.
+t: She ___ (start) the course last month. | started | last month → Past Simple.
+t: They have been married ___ 2015. | since | Boshlanish nuqtasi → since.
+
+@unit b1-past2 | 🎞️ | Past Continuous va used to | B1
+
+=== b1-pastc
+type: grammar
+title: Past Continuous: I was reading when…
+intro: Oʻtmishda maʼlum paytda davom etayotgan ish. Koʻpincha qisqa ish (Past Simple) uni “boʻlib” qoʻyadi.
+rule: was / were + V-ing: I was sleeping at 11 pm.
+rule: when + Past Simple: I was cooking when the phone rang.
+rule: while + Past Continuous: While I was walking, it started to rain.
+ex: At 8 o'clock I was having dinner. | Soat 8 da kechki ovqat qilayotgan edim.
+ex: She was driving when she saw the accident. | U avariyani koʻrganida mashina haydayotgan edi.
+q: I ___ TV when you called. | was watching | watched ;; was watching ;; am watching | Davom etayotgan ish → Past Continuous.
+q: They were playing when it ___ to rain. | started | was starting ;; started ;; starts | Qisqa ish → Past Simple.
+q: ___ I was cooking, he was cleaning. | While | While ;; When ;; During | Ikki parallel ish → while.
+q: What ___ you doing at 10 last night? | were | were ;; did ;; was | you → were.
+q: She ___ when I came in. | was sleeping | slept ;; was sleeping ;; sleeps | “came in” paytida davom etayotgan.
+q: We ___ dinner at 7 yesterday. | were having | had ;; were having ;; are having | Aniq paytda davom etayotgan.
+order: I was reading when the lights went out. | Chiroq oʻchganda kitob oʻqiyotgan edim.
+order: What were you doing yesterday at noon? | Kecha tushda nima qilayotgan eding?
+t: He ___ (run) when he fell. | was running | Davom etayotgan ish → was running.
+t: While we ___ (wait), we talked. | were waiting | we → were + -ing.
+
+=== b1-usedto
+type: grammar
+title: used to
+intro: “used to” — oʻtmishdagi odat yoki holat, hozir esa yoʻq: I used to play football (endi oʻynamayman).
+rule: used to + feʼl: She used to live in Kazan.
+rule: Inkor: didn't use to; savol: Did you use to…?
+rule: be used to + -ing — “koʻnikkan boʻlmoq” (boshqa maʼno!): I'm used to getting up early.
+ex: I used to be shy. | Oldin uyatchan edim.
+ex: Did you use to have long hair? | Ilgari sochingiz uzunmidi?
+q: I ___ play the guitar, but now I don't. | used to | used to ;; use to ;; am used to | Oʻtmishdagi odat → used to.
+q: Did you ___ live here? | use to | used to ;; use to ;; using to | did dan keyin → use to.
+q: There ___ be a cinema here. | used to | used to ;; was used ;; uses to | Oʻtmishdagi holat.
+q: I'm used to ___ in the city. | living | live ;; living ;; lived | be used to + -ing.
+q: She didn't ___ like vegetables. | use to | use to ;; used to ;; used | didn't + use to.
+q: My grandfather used to ___ a teacher. | be | be ;; being ;; been | used to + oddiy feʼl.
+order: We used to go fishing every summer. | Biz har yozi baliq oviga borardik.
+order: I am used to working at night. | Men kechasi ishlashga koʻnikkanman.
+t: He ___ (used to / smoke), but he stopped. | used to smoke | used to + feʼl.
+t: I'm not used to ___ (drive) on the left. | driving | be used to + -ing.
+
+@unit b1-cond | 🔀 | Shart gaplar 1 va 2 | B1
+
+=== b1-cond1
+type: grammar
+title: First Conditional: If it rains, I'll stay
+intro: Real, ehtimoli katta kelajak sharti.
+rule: If + Present Simple, will + feʼl: If you study, you will pass.
+rule: “if” qismida will ishlatilmaydi! (If it will rain — xato)
+rule: unless = if not: Unless you hurry, you'll be late.
+ex: If it rains, we'll stay at home. | Yomgʻir yogʻsa, uyda qolamiz.
+ex: If you heat ice, it melts. | Muzni isitsangiz, eriydi (zero conditional — doimiy fakt).
+q: If it ___ tomorrow, we'll go to the beach. | is sunny | will be sunny ;; is sunny ;; was sunny | if qismida Present Simple.
+q: If you study hard, you ___ the exam. | will pass | pass ;; will pass ;; passed | Natija → will.
+q: I'll call you if I ___ time. | have | have ;; will have ;; had | if qismida Present.
+q: ___ you leave now, you'll miss the bus. | Unless | Unless ;; If ;; When | Agar hozir ketmasang → unless.
+q: If she ___ come, I'll be sad. | doesn't | won't ;; doesn't ;; didn't | if + Present inkor.
+q: What will you do if you ___ the job? | don't get | won't get ;; don't get ;; didn't get | if qismida Present.
+order: If you need help, I will help you. | Yordam kerak boʻlsa, yordam beraman.
+order: We will be late unless we hurry. | Shoshmasak, kechikamiz.
+t: If he ___ (come), we'll start. | comes | if + Present Simple.
+t: If you don't eat, you ___ (be) hungry. | will be / 'll be / ll be | Natija → will.
+
+=== b1-cond2
+type: grammar
+title: Second Conditional: If I had…, I would…
+intro: Hozirgi yoki kelajakdagi xayoliy, ehtimoli kam vaziyat.
+rule: If + Past Simple, would + feʼl: If I had money, I would travel.
+rule: If I were you… — maslahat (barcha shaxslarda “were” afzal)
+rule: would = 'd; inkor: wouldn't
+ex: If I were rich, I would buy a house. | Boy boʻlganimda, uy sotib olardim.
+ex: If I were you, I'd apologise. | Sening oʻrningda boʻlsam, uzr soʻrardim.
+q: If I ___ a car, I'd drive to work. | had | have ;; had ;; would have | Xayoliy → if + Past.
+q: If she knew the answer, she ___ tell us. | would | will ;; would ;; did | Natija → would.
+q: If I ___ you, I would take the job. | were | am ;; were ;; would be | If I were you.
+q: What ___ you do if you won the lottery? | would | will ;; would ;; did | Xayoliy savol → would.
+q: I would help you if I ___ time. | had | have ;; had ;; would have | if + Past.
+q: If we lived by the sea, we ___ swim every day. | would | will ;; would ;; are | would + feʼl.
+order: If I were you, I would study more. | Sening oʻrningda boʻlsam, koʻproq oʻqirdim.
+order: What would you do if you were rich? | Boy boʻlsang nima qilarding?
+t: If I ___ (know) his number, I would call him. | knew | if + Past Simple.
+t: If she studied, she ___ (pass). | would pass / 'd pass / d pass | would + feʼl.
+
+@unit b1-struct | 🏗️ | Majhul nisbat va nisbiy gaplar | B1
+
+=== b1-passive
+type: grammar
+title: Passive: is made, was built
+intro: Majhul nisbat — ishni kim qilgani emas, ishning oʻzi muhim boʻlganda.
+rule: Present: am / is / are + V3: English is spoken here.
+rule: Past: was / were + V3: The bridge was built in 1990.
+rule: Bajaruvchi kerak boʻlsa → by: The book was written by Navoi.
+ex: Cotton is grown in Uzbekistan. | Oʻzbekistonda paxta yetishtiriladi.
+ex: My phone was stolen. | Telefonim oʻgʻirlandi.
+q: English ___ all over the world. | is spoken | speaks ;; is spoken ;; is speaking | Majhul → is + V3.
+q: The Registan ___ in the 15th–17th centuries. | was built | built ;; was built ;; is built | Oʻtmish majhul → was + V3.
+q: These cars ___ in Asaka. | are made | are made ;; make ;; is made | koʻplik → are + V3.
+q: The letter was written ___ my grandfather. | by | by ;; from ;; with | Bajaruvchi → by.
+q: The windows ___ every week. | are cleaned | clean ;; are cleaned ;; cleaned | Muntazam, majhul.
+q: When ___ the telephone invented? | was | was ;; did ;; is | Past majhul savol.
+order: The museum was opened in 2005. | Muzey 2005-yilda ochilgan.
+order: Bread is made from flour. | Non undan tayyorlanadi.
+t: The thief ___ (catch) yesterday. | was caught | Past majhul: was + caught.
+t: Rice ___ (grow) in many countries. | is grown | Present majhul: is + grown.
+
+=== b1-relative
+type: grammar
+title: who / which / that / where
+intro: Nisbiy olmoshlar gaplarni bogʻlab, ot haqida qoʻshimcha maʼlumot beradi.
+rule: who — odamlar uchun: the man who lives next door
+rule: which — narsa/hayvon uchun: the book which I bought
+rule: that — odam ham, narsa ham (norasmiy); where — joy: the city where I was born
+ex: She's the teacher who helped me. | U menga yordam bergan oʻqituvchi.
+ex: This is the house where I grew up. | Bu men oʻsgan uy.
+q: The woman ___ called you is my aunt. | who | who ;; which ;; where | Odam → who.
+q: The phone ___ I bought is broken. | which | who ;; which ;; where | Narsa → which.
+q: That's the school ___ I studied. | where | which ;; where ;; who | Joy → where.
+q: I have a friend ___ speaks five languages. | who | who ;; which ;; whose | Odam → who.
+q: The film ___ we saw was boring. | that | that ;; who ;; where | Narsa → that/which.
+q: He's the man ___ car was stolen. | whose | who ;; whose ;; which | Egalik → whose.
+order: The man who lives next door is a doctor. | Qoʻshnimiz boʻlgan odam shifokor.
+order: This is the city where I was born. | Bu men tugʻilgan shahar.
+t: The cake ___ you made was delicious. (narsa) | which / that | Narsa → which / that.
+t: I know a girl ___ plays the violin. (odam) | who / that | Odam → who.
+
+=== b1-gerund
+type: grammar
+title: -ing yoki to + feʼl?
+intro: Baʼzi feʼllardan keyin -ing, baʼzilaridan keyin to + feʼl keladi — ularni juft holda yodlang.
+rule: + -ing: enjoy, finish, mind, avoid, keep, suggest, practise; predlogdan keyin ham: good at swimming
+rule: + to: want, decide, hope, plan, need, agree, promise, would like
+rule: Ikkalasi (maʼno deyarli bir xil): like, love, start, begin
+ex: I enjoy reading. | Kitob oʻqishni yoqtiraman.
+ex: She decided to leave. | U ketishga qaror qildi.
+q: I enjoy ___ to music. | listening | listening ;; to listen ;; listen | enjoy + -ing.
+q: We decided ___ a new car. | to buy | buying ;; to buy ;; buy | decide + to.
+q: He finished ___ the report. | writing | writing ;; to write ;; write | finish + -ing.
+q: I want ___ English. | to learn | learning ;; to learn ;; learn | want + to.
+q: She's good at ___. | drawing | drawing ;; to draw ;; draw | Predlogdan keyin → -ing.
+q: Would you mind ___ the door? | closing | closing ;; to close ;; close | mind + -ing.
+order: I hope to see you soon. | Tez orada koʻrishamiz deb umid qilaman.
+order: They avoided talking about it. | Ular bu haqda gapirishdan qochishdi.
+t: I'm planning ___ (visit) Khiva. | to visit | plan + to.
+t: Stop ___ (talk), please! | talking | stop + -ing (gapirishni toʻxtating).
+
+# ============================ B2 ============================
+
+@unit b2-tenses | 🕰️ | Murakkab zamonlar | B2
+
+=== b2-ppc
+type: grammar
+title: Present Perfect Continuous: I've been waiting
+intro: Oʻtmishda boshlanib, hozirgacha davom etayotgan (yoki hozirgina tugagan) jarayon. Davomiylikka urgʻu beriladi.
+rule: have / has been + V-ing: I've been studying for three hours.
+rule: How long have you been…? — for / since bilan
+rule: State feʼllar (know, like, believe) continuous boʻlmaydi: I've known him for years.
+ex: It has been raining all day. | Kun boʻyi yomgʻir yogʻyapti.
+ex: You look tired. — I've been working hard. | Charchagan koʻrinasan. — Qattiq ishlayapman.
+q: I ___ for you for an hour! | have been waiting | waited ;; have been waiting ;; am waiting | Hozirgacha davom etayotgan → PPC.
+q: How long ___ you been learning English? | have | have ;; has ;; did | you → have.
+q: She ___ him since childhood. | has known | has been knowing ;; has known ;; knows | know — state feʼl.
+q: My hands are dirty because I ___ the garden. | have been working in | have been working in ;; worked ;; work | Natija koʻrinib turibdi.
+q: It ___ since morning. | has been snowing | is snowing ;; has been snowing ;; snowed | since → PPC.
+q: We've been living here ___ 2019. | since | for ;; since ;; from | Boshlanish → since.
+order: How long have you been working here? | Bu yerda qancha vaqtdan beri ishlayapsiz?
+order: She has been crying all morning. | U ertalabdan beri yigʻlayapti.
+t: They ___ (play) tennis for two hours. | have been playing / 've been playing / ve been playing | have been + -ing.
+t: I ___ (know) her for ten years. | have known / 've known / ve known | know — state feʼl.
+
+=== b2-pastperf
+type: grammar
+title: Past Perfect: had done
+intro: Oʻtmishdagi boshqa ishdan ham OLDIN boʻlgan ish: “…gan edi”.
+rule: had + V3: When I arrived, the train had left.
+rule: Ikkita oʻtmish ishi: avvalgisi — Past Perfect, keyingisi — Past Simple
+rule: by the time, already, before, after bilan koʻp keladi
+ex: When we got to the cinema, the film had started. | Kinoteatrga yetib borganimizda film boshlangan edi.
+ex: I had never seen the sea before 2018. | 2018-yilgacha dengizni hech koʻrmagan edim.
+q: When I got home, my sister ___ dinner. | had cooked | cooked ;; had cooked ;; has cooked | Avvalroq tugagan → had + V3.
+q: By the time we arrived, the shop ___. | had closed | closed ;; had closed ;; has closed | by the time → Past Perfect.
+q: She ___ Paris before, so she knew the way. | had visited | visited ;; had visited ;; has visited | Avvalgi tajriba (oʻtmishga nisbatan).
+q: After he ___ his homework, he went out. | had finished | had finished ;; has finished ;; finishes | Ketma-ketlik: avval tugatdi.
+q: I realised I ___ my keys. | had lost | lost ;; had lost ;; have lost | Anglashdan oldin yoʻqotilgan.
+q: They ___ married for ten years when they had a baby. | had been | were ;; had been ;; have been | Oʻtmishgacha davom etgan holat.
+order: The train had left before we arrived. | Biz kelgunimizcha poyezd ketib boʻlgan edi.
+order: I had never flown before that trip. | Oʻsha safargacha hech samolyotda uchmagan edim.
+t: When I woke up, everyone ___ (go) out. | had gone | had + V3.
+t: He was nervous because he ___ (not / drive) before. | hadn't driven / had not driven | had not + V3.
+
+@unit b2-cond | 🧠 | Uchinchi shart va istaklar | B2
+
+=== b2-cond3
+type: grammar
+title: Third Conditional: If I had known…
+intro: Oʻtmishdagi xayoliy shart — boʻlmagan voqea va uning natijasi (afsus, tanqid).
+rule: If + had + V3, would have + V3: If I had studied, I would have passed.
+rule: could have / might have ham mumkin: …we might have won.
+rule: Qisqartma: If I'd known, I'd have come.
+ex: If you had told me, I would have helped you. | Menga aytganingda, yordam bergan boʻlardim.
+ex: If it hadn't rained, we would have gone out. | Yomgʻir yogʻmaganida, tashqariga chiqqan boʻlardik.
+q: If I ___ the alarm, I wouldn't have been late. | had heard | heard ;; had heard ;; would hear | if + had + V3.
+q: If she had asked me, I ___ her. | would have helped | would help ;; would have helped ;; had helped | would have + V3.
+q: We ___ the match if we had played better. | would have won | would win ;; would have won ;; won | Oʻtmishdagi xayoliy natija.
+q: If they ___ the bus, they'd have arrived on time. | hadn't missed | didn't miss ;; hadn't missed ;; wouldn't miss | Inkor shart.
+q: If I'd known you were ill, I ___ visited you. | would have | would have ;; will have ;; had | would have + V3.
+q: Toʻgʻri gap: | If he had left earlier, he would have caught the train. | If he had left earlier, he would have caught the train. ;; If he would have left earlier, he had caught the train. ;; If he left earlier, he would catch the train yesterday. | if qismida had + V3.
+order: If I had known, I would have come. | Bilganimda, kelgan boʻlardim.
+order: She would have passed if she had studied. | Oʻqiganida, imtihondan oʻtgan boʻlardi.
+t: If we ___ (leave) earlier, we wouldn't have missed the plane. | had left / 'd left / d left | if + had + V3.
+t: If you had asked, I ___ (tell) you. | would have told / 'd have told / d have told | would have + V3.
+
+=== b2-wish
+type: grammar
+title: I wish / If only
+intro: Afsus va istak: hozirgi holatdan (wish + Past) yoki oʻtmishdan (wish + Past Perfect) noroziligimizni bildiradi.
+rule: Hozir haqida: I wish I had more time. (afsuski, vaqtim kam)
+rule: Oʻtmish haqida: I wish I had studied harder. (oʻqimaganimdan afsusdaman)
+rule: Boshqalarning odati: I wish you would stop talking.
+ex: I wish I could speak Japanese. | Yapon tilida gapira olsaydim.
+ex: If only I hadn't said that! | Qaniydi, buni aytmagan boʻlsam!
+q: I wish I ___ taller. | were | am ;; were ;; would be | Hozir haqida → were.
+q: I wish I ___ that cake. (yeb qoʻydim, afsus) | hadn't eaten | didn't eat ;; hadn't eaten ;; wouldn't eat | Oʻtmish → had + V3.
+q: If only I ___ his number now! | knew | know ;; knew ;; had known | Hozir → Past.
+q: I wish you ___ making that noise! | would stop | would stop ;; stopped ;; stop | Boshqaning harakati → would.
+q: She wishes she ___ go to the party yesterday. | could have gone | could go ;; could have gone ;; can go | Oʻtmish → could have + V3.
+q: I wish it ___ so cold today. | weren't | isn't ;; weren't ;; hadn't been | Hozir → Past (inkor).
+order: I wish I had more free time. | Qaniydi, boʻsh vaqtim koʻproq boʻlsa.
+order: If only I had listened to you! | Qaniydi, seni tinglagan boʻlsam!
+t: I wish I ___ (live) near the sea. | lived | Hozir → Past.
+t: I wish I ___ (not / buy) this phone. | hadn't bought / had not bought | Oʻtmish afsusi.
+
+@unit b2-report | 🗣️ | Oʻzlashtirma gap va modallar | B2
+
+=== b2-reported
+type: grammar
+title: Reported speech: He said that…
+intro: Birovning soʻzini oʻzlashtirib aytganda zamon odatda bir pogʻona orqaga suriladi.
+rule: Present → Past: “I am tired.” → He said he was tired.
+rule: Past / Present Perfect → Past Perfect: “I saw it.” → She said she had seen it.
+rule: will → would, can → could; here → there, tomorrow → the next day
+rule: Savol: She asked where I lived. (soʻz tartibi darak gapdek!)
+ex: “I'm busy,” he said. → He said (that) he was busy. | U band ekanini aytdi.
+ex: “Do you like tea?” → She asked if I liked tea. | U choy yoqtirishimni soʻradi.
+q: “I live in Tashkent.” → He said he ___ in Tashkent. | lived | lives ;; lived ;; has lived | Present → Past.
+q: “I will call you.” → She said she ___ call me. | would | will ;; would ;; can | will → would.
+q: “I lost my bag.” → He said he ___ his bag. | had lost | lost ;; had lost ;; has lost | Past → Past Perfect.
+q: “Where do you work?” → She asked me where ___. | I worked | did I work ;; I worked ;; do I work | Oʻzlashtirma savolda darak tartibi.
+q: “Are you OK?” → He asked ___ I was OK. | if | if ;; that ;; do | Ha/yoʻq savol → if / whether.
+q: “I can swim.” → She said she ___ swim. | could | can ;; could ;; would | can → could.
+order: She told me that she was tired. | U menga charchaganini aytdi.
+order: He asked me where I lived. | U mendan qayerda yashashimni soʻradi.
+t: “I am hungry.” → She said she ___ hungry. | was | am → was.
+t: “We have finished.” → They said they ___ finished. | had | have → had.
+
+=== b2-deduction
+type: grammar
+title: must / might / can't (taxmin)
+intro: Modal feʼllar bilan taxmin: qanchalik ishonchli ekanimizni bildiramiz.
+rule: must — deyarli aniq (ha): He must be tired.
+rule: might / may / could — balki: She might be at home.
+rule: can't — deyarli aniq (yoʻq): That can't be true.
+rule: Oʻtmish haqida: must have / might have / can't have + V3: He must have forgotten.
+ex: The lights are off. They must be asleep. | Chiroqlar oʻchiq. Ular uxlayotgan boʻlsa kerak.
+ex: She can't have seen us — she didn't say hello. | U bizni koʻrmagan boʻlsa kerak — salom bermadi.
+q: He's been working all day. He ___ be exhausted. | must | must ;; can't ;; might not | Deyarli aniq → must.
+q: That ___ be Ali — he's in London now. | can't | must ;; can't ;; might | Imkonsiz → can't.
+q: I'm not sure where she is. She ___ be at the library. | might | must ;; might ;; can't | Ishonch yoʻq → might.
+q: The ground is wet. It ___ rained last night. | must have | must have ;; can't have ;; must | Oʻtmish taxmini → must have.
+q: He ___ have taken the bus — there are no buses on Sunday. | can't | can't ;; must ;; might | Imkonsiz oʻtmish → can't have.
+q: I can't find my keys. I ___ have left them at work. | might | might ;; must not ;; can | Balki → might have.
+order: She must be at home now. | U hozir uyda boʻlsa kerak.
+order: They might have missed the train. | Ular poyezdga ulgurmagan boʻlishi mumkin.
+t: He didn't answer. He ___ (must / sleep) — it was 3 am. | must have been sleeping / must have slept | Oʻtmish taxmini: must have + V3.
+t: You ___ (can't / be) serious! | can't be / cannot be | Ishonmaslik → can't be.
+
+=== b2-passive2
+type: grammar
+title: Murakkab majhul nisbat
+intro: Barcha zamonlarda va modal feʼllar bilan majhul nisbat; “it is said that…” tuzilmasi.
+rule: has been done, is being done, will be done, must be done
+rule: It is said / believed that…; He is said to be…
+rule: have something done — ishni boshqaga qildirish: I had my hair cut.
+ex: The road is being repaired. | Yoʻl taʼmirlanmoqda.
+ex: She is believed to be the best doctor in the city. | Uni shahardagi eng yaxshi shifokor deyishadi.
+q: The bridge ___ since last year. | has been closed | was closed ;; has been closed ;; is closing | since → Present Perfect majhul.
+q: A new school ___ next year. | will be built | will build ;; will be built ;; is built | Kelasi majhul.
+q: The room ___ at the moment. | is being cleaned | is cleaning ;; is being cleaned ;; has cleaned | Hozir davom etayotgan majhul.
+q: I ___ my car repaired yesterday. | had | had ;; did ;; made | have something done.
+q: He is said ___ very rich. | to be | to be ;; being ;; be | be said + to.
+q: This work must ___ today. | be finished | finish ;; be finished ;; finished | Modal + be + V3.
+order: The results will be announced tomorrow. | Natijalar ertaga eʼlon qilinadi.
+order: I am having my phone repaired. | Telefonimni taʼmirlatyapman.
+t: The house ___ (paint) right now. | is being painted | Hozir → is being + V3.
+t: All the tickets ___ (sell) already. | have been sold | Present Perfect majhul.
+
+# ============================ C1 ============================
+
+@unit c1-advanced | 🎓 | Ilgʻor tuzilmalar | C1
+
+=== c1-inversion
+type: grammar
+title: Inversiya: Never have I…
+intro: Rasmiy va taʼsirchan uslubda inkor ravishlar gap boshiga chiqsa, savoldagidek tartib ishlatiladi.
+rule: Never / Rarely / Seldom + yordamchi + ega: Never have I seen such beauty.
+rule: Not only … but also: Not only did he lie, but he also stole.
+rule: No sooner … than / Hardly … when: No sooner had I arrived than it started raining.
+rule: Only then / Under no circumstances / Little did he know…
+ex: Rarely do we see such talent. | Bunday isteʼdodni kamdan-kam koʻramiz.
+ex: Little did she know what was coming. | U nima kutayotganini bilmasdi ham.
+q: Never ___ such a beautiful sunset. | have I seen | I have seen ;; have I seen ;; I saw | Never + yordamchi + ega.
+q: Not only ___ late, but he also forgot the tickets. | was he | he was ;; was he ;; he is | Not only + inversiya.
+q: No sooner had we sat down ___ the phone rang. | than | than ;; when ;; that | No sooner … than.
+q: Under no circumstances ___ open this door. | should you | you should ;; should you ;; you must | Inversiya: should you.
+q: Hardly ___ the house when it began to snow. | had I left | I had left ;; had I left ;; did I leave | Hardly + had + ega.
+q: Little ___ that he would become famous. | did he know | he knew ;; did he know ;; he did know | Little + did + ega.
+order: Rarely do we get such an opportunity. | Bunday imkoniyat kamdan-kam beriladi.
+order: Not only is she clever, but she is also kind. | U nafaqat aqlli, balki mehribon hamdir.
+t: Seldom ___ (he / complain) about his job. | does he complain | Seldom + does + ega + feʼl.
+t: Only later ___ (I / realise) my mistake. | did I realise / did I realize | Only later + did + ega.
+
+=== c1-cleft
+type: grammar
+title: Cleft gaplar: What I need is…
+intro: Gapning bir qismiga urgʻu berish uchun uni “ajratib” koʻrsatamiz.
+rule: It is/was … that/who …: It was Ali who broke the window. (aynan Ali)
+rule: What + ega + feʼl + is/was …: What I need is a holiday.
+rule: All I want is…; The reason why … is that…; The thing that…
+ex: It was in 2010 that we first met. | Biz ilk bor aynan 2010-yilda tanishganmiz.
+ex: What surprised me was his honesty. | Meni hayratga solgan narsa — uning halolligi.
+q: ___ I really want is some peace and quiet. | What | What ;; That ;; Which | What-cleft.
+q: It was my sister ___ told me the news. | who | who ;; what ;; which | It was + odam + who.
+q: It ___ in Bukhara that I met him. | was | was ;; is been ;; were | Oʻtmish → It was.
+q: All I need ___ a cup of tea. | is | is ;; are ;; be | All I need is…
+q: The reason ___ I left is that I was tired. | why | why ;; because ;; what | The reason why…
+q: What he did ___ call the police. | was | was ;; is to ;; did | What he did was (to) + feʼl.
+order: What I like most is the weather. | Menga eng yoqadigani — ob-havo.
+order: It was John who called you. | Senga aynan Jon qoʻngʻiroq qildi.
+t: ___ I don't understand is why he left. | What | What-cleft.
+t: It ___ (be) the noise that woke me up. | was | It was … that.
+
+=== c1-mixed
+type: grammar
+title: Aralash shart gaplar
+intro: Oʻtmishdagi shart — hozirgi natija, yoki hozirgi xususiyat — oʻtmishdagi natija.
+rule: Oʻtmish → hozir: If I had studied medicine, I would be a doctor now.
+rule: Hozir → oʻtmish: If I were more careful, I wouldn't have lost my phone.
+rule: Shuningdek: Were I…, Had I known…, Should you need… (if siz rasmiy shakllar)
+ex: If I hadn't missed the flight, I would be in Paris now. | Reysdan qolmaganimda, hozir Parijda boʻlardim.
+ex: Had I known, I would have called. | Bilganimda, qoʻngʻiroq qilardim.
+q: If I had taken that job, I ___ rich now. | would be | would be ;; would have been ;; will be | Oʻtmish shart → hozirgi natija.
+q: If she ___ so shy, she would have spoken to him. | weren't | weren't ;; hadn't been ;; isn't | Hozirgi xususiyat → oʻtmish natija.
+q: ___ I known, I would have come earlier. | Had | Had ;; If ;; Would | if siz inversiya: Had I known.
+q: ___ you need any help, call me. | Should | Should ;; Would ;; Were | Rasmiy: Should you need…
+q: If we had left earlier, we ___ stuck in traffic now. | wouldn't be | wouldn't be ;; wouldn't have been ;; won't be | Hozirgi natija.
+q: ___ I in your position, I would accept. | Were | Were ;; Was ;; Had | Were I… = If I were…
+order: If I had saved money, I would be on holiday now. | Pul yiqqanimda, hozir taʼtilda boʻlardim.
+order: Had she known, she would have helped. | Bilganida, yordam bergan boʻlardi.
+t: If he ___ (not / eat) so much, he wouldn't feel sick now. | hadn't eaten / had not eaten | Oʻtmish shart → had + V3.
+t: ___ you have any questions, please ask. (rasmiy) | Should | Should you…
+
+=== c1-participle
+type: grammar
+title: Participle clauses: Having finished…
+intro: Rasmiy va qisqa uslub: ikki gapni sifatdosh oborot bilan birlashtiramiz.
+rule: V-ing — bir vaqtdagi/sabab: Feeling tired, I went to bed.
+rule: Having + V3 — oldin tugagan ish: Having finished the work, she left.
+rule: V3 — majhul maʼno: Built in 1900, the house is very old.
+ex: Not knowing what to do, he called his father. | Nima qilishni bilmay, otasiga qoʻngʻiroq qildi.
+ex: Written in simple English, the book is easy to read. | Oddiy inglizchada yozilgani uchun kitobni oʻqish oson.
+q: ___ the letter, she started crying. | Having read | Having read ;; Read ;; Being read | Oldin tugagan ish → Having + V3.
+q: ___ in 1889, the tower is a symbol of Paris. | Built | Building ;; Built ;; Having building | Majhul maʼno → V3.
+q: ___ tired, I decided to stay home. | Feeling | Feeling ;; Felt ;; Having feel | Sabab → V-ing.
+q: Not ___ the answer, he remained silent. | knowing | knowing ;; known ;; know | Inkor: Not + V-ing.
+q: The man ___ next to me was very loud. | sitting | sitting ;; sat ;; having sit | the man who was sitting → sitting.
+q: ___ by his success, he started a new project. | Encouraged | Encouraging ;; Encouraged ;; Having encouraging | Majhul maʼno → V3.
+order: Having finished dinner, we went for a walk. | Kechki ovqatni tugatib, sayrga chiqdik.
+order: Feeling hungry, she made a sandwich. | Qorni ochib, u sendvich tayyorladi.
+t: ___ (have / finish) the exam, I felt relieved. | Having finished | Having + V3.
+t: The products ___ (make) in this factory are exported. | made | Majhul → V3.
+
+=== c1-linking
+type: grammar
+title: Despite, although, whereas, however
+intro: Akademik yozuvda (IELTS Writing!) qarama-qarshilik va bogʻlanishni toʻgʻri ifodalash juda muhim.
+rule: although / even though + toʻliq gap: Although it rained, we went out.
+rule: despite / in spite of + ot yoki -ing: Despite the rain, … / Despite being tired, …
+rule: however / nevertheless — yangi gap boshida, vergul bilan; whereas / while — ikki narsani solishtirish
+ex: Despite having little money, they were happy. | Pullari kam boʻlsa-da, ular baxtli edi.
+ex: Some people prefer cities, whereas others prefer villages. | Baʼzilar shaharni, boshqalar esa qishloqni afzal koʻradi.
+q: ___ the rain, the match continued. | Despite | Although ;; Despite ;; However | Ot oldidan → despite.
+q: ___ he was ill, he went to work. | Although | Although ;; Despite ;; In spite | Toʻliq gap → although.
+q: The plan was good. ___, it failed. | However | However ;; Although ;; Despite | Yangi gap boshida → However.
+q: In spite ___ tired, she kept working. | of being | of being ;; being ;; of she was | in spite of + -ing.
+q: My brother loves sport, ___ I prefer books. | whereas | whereas ;; despite ;; however | Solishtirish → whereas.
+q: Despite ___ hard, he failed the exam. | studying | studying ;; he studied ;; study | despite + -ing.
+order: Despite the bad weather, we enjoyed the trip. | Yomon ob-havoga qaramay, sayohat bizga yoqdi.
+order: Although he is young, he is very wise. | U yosh boʻlsa-da, juda dono.
+t: ___ the fact that it was expensive, they bought it. | Despite / In spite of | despite the fact that + gap.
+t: The test was hard. ___, most students passed. | However / Nevertheless | Yangi gap → However.
+
+# ============================ C2 ============================
+
+@unit c2-mastery | 💎 | Nozik uslub | C2
+
+=== c2-subjunctive
+type: grammar
+title: Subjunctive va “It's time…”
+intro: Rasmiy talablar va tavsiyalarda feʼl oddiy shaklda qoladi (subjunctive); “It's (high) time” va “would rather” dan keyin Past ishlatiladi.
+rule: suggest / recommend / insist / demand + that + ega + oddiy feʼl: I suggest that he see a doctor.
+rule: It is essential / vital that he be present.
+rule: It's (high) time + Past: It's time we left.
+rule: would rather + ega + Past: I'd rather you didn't smoke.
+ex: The doctor recommended that she rest for a week. | Shifokor unga bir hafta dam olishni tavsiya qildi.
+ex: It's high time you found a job. | Ish topadigan vaqting allaqachon keldi.
+q: I suggest that he ___ the contract carefully. | read | reads ;; read ;; will read | Subjunctive → oddiy shakl.
+q: It is essential that every student ___ on time. | be | is ;; be ;; will be | Subjunctive → be.
+q: It's time we ___ home. | went | go ;; went ;; will go | It's time + Past.
+q: I'd rather you ___ tell anyone. | didn't | don't ;; didn't ;; won't | would rather + Past.
+q: They insisted that he ___ immediately. | leave | leaves ;; leave ;; left | insist that + oddiy shakl.
+q: It's high time the government ___ action. | took | takes ;; took ;; take | It's high time + Past.
+order: I recommend that she apply for the job. | Unga ishga hujjat topshirishni tavsiya qilaman.
+order: It's time we started the meeting. | Yigʻilishni boshlash vaqti keldi.
+t: The judge demanded that the witness ___ (tell) the truth. | tell | demand that + oddiy feʼl.
+t: I'd rather you ___ (not / call) me so late. | didn't call / did not call | would rather + Past.
+
+=== c2-hedging
+type: grammar
+title: Hedging: ehtiyotkor akademik uslub
+intro: C2 va IELTS 8–9 da fikrni haddan tashqari qatʼiy emas, “yumshatib” bildirish — yuqori uslub belgisi.
+rule: It would appear / seem that…; It could be argued that…
+rule: tend to, appear to, be likely to: Prices tend to rise in winter.
+rule: Modal + ravish: may well, arguably, to some extent, in most cases
+ex: It could be argued that technology isolates people. | Texnologiya odamlarni yolgʻizlatadi, deb aytish mumkin.
+ex: Young people tend to spend more time online. | Yoshlar internetda koʻproq vaqt oʻtkazishga moyil.
+q: Eng ehtiyotkor (hedged) variant: | It would appear that the policy has failed. | The policy failed. ;; It would appear that the policy has failed. ;; Obviously the policy failed. | “It would appear” — yumshoq.
+q: Students ___ to perform better in the morning. | tend | tend ;; are tending ;; tends | tend to + feʼl.
+q: It ___ be argued that cities are safer today. | could | could ;; must ;; will | It could be argued…
+q: This ___ well be the best solution. | may | may ;; must ;; is | may well — ehtimoli katta.
+q: The results are, ___, the most reliable so far. | arguably | arguably ;; certainly not ;; obviously | arguably — munozarali ravishda.
+q: Prices are ___ to rise next year. | likely | likely ;; probably ;; surely | be likely to.
+order: It could be argued that money does not bring happiness. | Pul baxt keltirmaydi, deb aytish mumkin.
+order: Older people tend to prefer traditional media. | Keksalar anʼanaviy OAVni afzal koʻrishga moyil.
+t: It would ___ (seem) that the data is incomplete. | seem / appear | It would seem / appear that…
+t: Children ___ (tend / learn) languages faster than adults. | tend to learn | tend to + feʼl.
+
+=== c2-emphasis
+type: grammar
+title: Urgʻu va fronting: do / such / so
+intro: Ona tilida soʻzlashuvchilardek taʼsirchan gapirish uchun urgʻu vositalari.
+rule: Urgʻuli do/does/did: I do like it! She did call you.
+rule: so + sifat / such (a) + sifat + ot: It was so cold. It was such a cold day.
+rule: Fronting: Strange as it may seem, … / Try as he might, … / Much as I like him, …
+ex: I do understand your point. | Fikringizni rostdan ham tushunaman.
+ex: Much as I admire her, I can't agree. | Uni qanchalik hurmat qilmayin, rozi boʻla olmayman.
+q: I ___ want to help you, believe me! | do | do ;; am ;; does | Urgʻu: I do want…
+q: It was ___ a boring film that I fell asleep. | such | so ;; such ;; very | such a + sifat + ot.
+q: The coffee was ___ hot that I couldn't drink it. | so | so ;; such ;; too | so + sifat + that.
+q: ___ as it may seem, I've never been abroad. | Strange | Strange ;; Strangely ;; Strangeness | Fronting: Adjective as it may seem.
+q: Try as he ___, he couldn't open the door. | might | might ;; would ;; did | Try as he might…
+q: She ___ tell you about it — you just forgot! | did | did ;; does ;; was | Oʻtmishda urgʻu → did + feʼl.
+order: Much as I love you, I cannot stay. | Seni qanchalik sevmayin, qola olmayman.
+order: It was such a long day. | Juda uzun kun boʻldi.
+t: He ___ (do / look) tired, doesn't he? | does look | Urgʻuli: does + feʼl.
+t: There were ___ many people that we couldn't get in. | so | so many + ot.

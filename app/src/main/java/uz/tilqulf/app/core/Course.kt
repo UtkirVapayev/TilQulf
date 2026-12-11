@@ -50,22 +50,29 @@ object Course {
     /**
      * Soʻzlardan kurs boʻlimlarini quradi (fayldagi tartib = chastota tartibi saqlanadi).
      * [starter] berilsa, "PRE" darajasi uning tartibida quriladi: maxsus darslar + `@words` lugʻat boʻlimlari.
+     * [grammar] boʻlimlari oʻz darajasidagi lugʻat boʻlimlari orasiga teng taqsimlab qoʻyiladi.
      */
-    fun build(words: List<Word>, starter: List<StarterUnit> = emptyList()): List<CourseUnit> {
+    fun build(
+        words: List<Word>,
+        starter: List<StarterUnit> = emptyList(),
+        grammar: List<StarterUnit> = emptyList(),
+    ): List<CourseUnit> {
         val units = mutableListOf<CourseUnit>()
-        var lessonIndex = 0
 
-        fun addWordUnits(level: String, topic: String, list: List<Word>, title: String? = null, emoji: String? = null) {
+        fun wordUnits(level: String, topic: String, list: List<Word>, title: String? = null, emoji: String? = null): List<CourseUnit> {
             val parts = list.chunked(LESSON_SIZE).chunked(MAX_LESSONS_PER_UNIT)
-            parts.forEachIndexed { pi, chunk ->
+            return parts.mapIndexed { pi, chunk ->
                 val unitId = "$level-$topic-${pi + 1}"
                 val name = (title ?: Topics.label(topic)) + if (parts.size > 1) " ${pi + 1}" else ""
-                val ls = chunk.mapIndexed { li, ws ->
-                    CourseLesson("$unitId-${li + 1}", lessonIndex++, "Dars ${li + 1}", ws)
-                }
-                units += CourseUnit(unitId, level, name, emoji ?: emojis[topic] ?: "📗", ls)
+                val ls = chunk.mapIndexed { li, ws -> CourseLesson("$unitId-${li + 1}", 0, "Dars ${li + 1}", ws) }
+                CourseUnit(unitId, level, name, emoji ?: emojis[topic] ?: "📗", ls)
             }
         }
+
+        fun specialUnit(prefix: String, level: String, su: StarterUnit) = CourseUnit(
+            "$prefix-${su.key}", level, su.title, su.emoji,
+            su.lessons.map { sl -> CourseLesson("$prefix-${sl.id}", 0, sl.title, emptyList(), sl) },
+        )
 
         val topicOrder = Topics.keys.toList()
         for (level in levels.map { it.code }) {
@@ -76,19 +83,37 @@ object Course {
                     if (topic != null) {
                         val list = ofLevel.filter { it.topic == topic }
                         ofLevel = ofLevel - list.toSet()
-                        addWordUnits(level, topic, list, su.title, su.emoji)
+                        units += wordUnits(level, topic, list, su.title, su.emoji)
                     } else if (su.lessons.isNotEmpty()) {
-                        val unitId = "PRE-${su.key}"
-                        val ls = su.lessons.map { sl -> CourseLesson("PRE-${sl.id}", lessonIndex++, sl.title, emptyList(), sl) }
-                        units += CourseUnit(unitId, level, su.title, su.emoji, ls)
+                        units += specialUnit("PRE", level, su)
                     }
                 }
             }
             val byTopic = ofLevel.groupBy { it.topic }.toList()
                 .sortedBy { (t, _) -> topicOrder.indexOf(t).let { if (it < 0) Int.MAX_VALUE else it } }
-            for ((topic, list) in byTopic) addWordUnits(level, topic, list)
+            val wordList = byTopic.flatMap { (topic, list) -> wordUnits(level, topic, list) }
+            val gram = grammar.filter { it.level.equals(level, ignoreCase = true) && it.lessons.isNotEmpty() }
+                .map { specialUnit("G", level, it) }
+            units += interleave(wordList, gram)
         }
-        return units
+        var i = 0
+        return units.map { u -> u.copy(lessons = u.lessons.map { it.copy(index = i++) }) }
+    }
+
+    /** Grammatika boʻlimlarini lugʻat boʻlimlari orasiga teng qadam bilan joylaydi (lugʻat bilan boshlanadi). */
+    internal fun <T> interleave(main: List<T>, extra: List<T>): List<T> {
+        if (extra.isEmpty()) return main
+        if (main.isEmpty()) return extra
+        // e-chi grammatika boʻlimi taxminan (e+1)/(extra+1) ulushdan keyin, lekin kamida bitta lugʻat boʻlimidan soʻng.
+        val after = extra.indices.map { e -> maxOf(1, Math.round((e + 1).toDouble() * main.size / (extra.size + 1)).toInt()) }
+        val out = mutableListOf<T>()
+        var e = 0
+        main.forEachIndexed { idx, m ->
+            out += m
+            while (e < extra.size && after[e] <= idx + 1) out += extra[e++]
+        }
+        while (e < extra.size) out += extra[e++]
+        return out
     }
 
     fun lessons(units: List<CourseUnit>): List<CourseLesson> = units.flatMap { it.lessons }

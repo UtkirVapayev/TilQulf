@@ -14,11 +14,39 @@ class CourseRepository(context: Context) {
     private val sp = app.getSharedPreferences("course", Context.MODE_PRIVATE)
     private val words = WordRepository(app)
 
-    val units: List<CourseUnit> by lazy { Course.build(words.words, starter(app)) }
+    val units: List<CourseUnit> by lazy { Course.build(words.words, starter(app), grammar(app)) }
     val lessons: List<CourseLesson> by lazy { Course.lessons(units) }
 
     init {
         migratePre()
+        migrateInserted()
+    }
+
+    /**
+     * Kursga yangi darslar qoʻshilganda (masalan, 0.12.0 da grammatika), foydalanuvchi allaqachon oʻtgan
+     * joydan oldinga qoʻyilgan yangi darslar “oʻtkazilgan” deb belgilanadi — u orqaga tortilmaydi,
+     * lekin xohlasa ularni xaritadan ochib oʻtishi mumkin. Har bir yangi dars bir marta tekshiriladi.
+     */
+    private fun migrateInserted() {
+        val seen = sp.getStringSet("seen_lessons", null)
+        val ids = lessons.map { it.id }.toSet()
+        if (seen == null) {
+            // Birinchi ishga tushirish (yoki 0.12.0 gacha boʻlgan versiyadan yangilanish).
+            val fresh = !sp.all.keys.any { it.startsWith("s:") } && words.states().isEmpty()
+            if (!fresh) skipBeforeProgress(lessons.filter { it.id.startsWith("G-") })
+        } else {
+            skipBeforeProgress(lessons.filter { it.id !in seen })
+        }
+        if (seen == null || !seen.containsAll(ids)) sp.edit().putStringSet("seen_lessons", ids).apply()
+    }
+
+    private fun skipBeforeProgress(added: List<CourseLesson>) {
+        if (added.isEmpty()) return
+        val p = progress()
+        val lastDone = lessons.lastOrNull { p.isDone(it) && it !in added }?.index ?: return
+        val e = sp.edit()
+        for (l in added) if (l.index < lastDone && !sp.contains("s:${l.id}")) e.putInt("s:${l.id}", 0)
+        e.apply()
     }
 
     /**
@@ -35,6 +63,11 @@ class CourseRepository(context: Context) {
 
     companion object {
         @Volatile private var cachedStarter: List<StarterUnit>? = null
+        @Volatile private var cachedGrammar: List<StarterUnit>? = null
+
+        fun grammar(context: Context): List<StarterUnit> = cachedGrammar ?: StarterParser.parse(
+            context.applicationContext.assets.open("grammar.txt").bufferedReader().use { it.readText() },
+        ).also { cachedGrammar = it }
 
         fun starter(context: Context): List<StarterUnit> = cachedStarter ?: StarterParser.parse(
             context.applicationContext.assets.open("starter.txt").bufferedReader().use { it.readText() },

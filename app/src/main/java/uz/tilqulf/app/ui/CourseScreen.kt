@@ -106,7 +106,8 @@ private fun CourseMap(modifier: Modifier, onBack: () -> Unit, onLesson: (CourseL
                         } else {
                             Text("$done / ${all.size} dars", style = MaterialTheme.typography.bodyMedium)
                             LinearProgressIndicator(progress = { done.toFloat() / all.size }, modifier = Modifier.fillMaxWidth())
-                            if (done < all.size) {
+                            // Oʻtkazish testi lugʻatga asoslangan: soʻzlar yetarli boʻlgan darajalardagina.
+                            if (done < all.size && all.sumOf { it.words.size } >= 15) {
                                 TextButton(onClick = { onTest(level.code) }) { Text("⏭ Bilaman — test bilan oʻtkazib yuborish") }
                             }
                         }

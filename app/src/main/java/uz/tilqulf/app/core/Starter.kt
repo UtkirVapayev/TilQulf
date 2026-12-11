@@ -13,6 +13,12 @@ data class GrammarExample(val en: String, val uz: String)
 
 data class GrammarItem(val sentence: String, val answer: String, val options: List<String>, val explain: String)
 
+/** Soʻzlardan gap tuzish: [en] — toʻgʻri gap, [uz] — tarjimasi (vazifa sifatida koʻrsatiladi). */
+data class OrderItem(val en: String, val uz: String)
+
+/** Shaklni yozish: [sentence] da "___", [answers] — qabul qilinadigan javoblar, [hint] — qavs ichidagi yordam. */
+data class TypeItem(val sentence: String, val answers: List<String>, val explain: String)
+
 data class StarterLesson(
     val id: String,
     val type: StarterType,
@@ -24,15 +30,21 @@ data class StarterLesson(
     val rules: List<String> = emptyList(),
     val examples: List<GrammarExample> = emptyList(),
     val items: List<GrammarItem> = emptyList(),
+    val orders: List<OrderItem> = emptyList(),
+    val typed: List<TypeItem> = emptyList(),
 )
 
-/** Boʻlim: yoki maxsus darslar ([lessons]), yoki PRE darajali [wordsTopic] mavzusidagi lugʻat darslari. */
+/**
+ * Boʻlim: yoki maxsus darslar ([lessons]), yoki PRE darajali [wordsTopic] mavzusidagi lugʻat darslari.
+ * [level] — CEFR darajasi (`@unit kalit | emoji | nom | A2`; koʻrsatilmasa — PRE).
+ */
 data class StarterUnit(
     val key: String,
     val emoji: String,
     val title: String,
     val lessons: List<StarterLesson> = emptyList(),
     val wordsTopic: String? = null,
+    val level: String = "PRE",
 )
 
 object StarterParser {
@@ -63,7 +75,10 @@ object StarterParser {
                     flushUnit()
                     val p = line.substringAfter(' ').split('|').map { it.trim() }
                     val key = p[0]
-                    val u = StarterUnit(key, p.getOrElse(1) { "📗" }, p.getOrElse(2) { key })
+                    val u = StarterUnit(
+                        key, p.getOrElse(1) { "📗" }, p.getOrElse(2) { key },
+                        level = p.getOrNull(3)?.takeIf { it.isNotEmpty() }?.uppercase() ?: "PRE",
+                    )
                     if (line.startsWith("@words ")) units += u.copy(wordsTopic = key) else unit = u
                 }
                 line.startsWith("=== ") -> {
@@ -105,6 +120,10 @@ object StarterParser {
                 val opts = p.getOrElse(2) { "" }.split(";;").map { it.trim() }.filter { it.isNotEmpty() }
                 GrammarItem(p[0], p[1], (opts + p[1]).distinct(), p.getOrElse(3) { "" })
             },
+            orders = m["order"].orEmpty().map { parts(it) }.filter { it.size >= 2 }.map { OrderItem(it[0], it[1]) },
+            typed = m["t"].orEmpty().map { parts(it) }.filter { it.size >= 2 }.map { p ->
+                TypeItem(p[0], p[1].split('/').map { it.trim() }.filter { it.isNotEmpty() }, p.getOrElse(2) { "" })
+            },
         )
     }
 }
@@ -126,7 +145,7 @@ object NumberWords {
     }
 }
 
-enum class StarterKind { LISTEN_LETTER, CASE, FIRST_LETTER, LISTEN_WORD, LISTEN_SOUND, LISTEN_NUMBER, READ_NUMBER, CHOICE }
+enum class StarterKind { LISTEN_LETTER, CASE, FIRST_LETTER, LISTEN_WORD, LISTEN_SOUND, LISTEN_NUMBER, READ_NUMBER, CHOICE, ORDER, TYPE }
 
 /**
  * Bitta savol. [display] — katta qilib koʻrsatiladigan matn (boʻlishi mumkin boʻlmasa — boʻsh),
@@ -140,6 +159,8 @@ data class StarterQuestion(
     val options: List<String>,
     val answer: String,
     val explain: String = "",
+    /** TYPE uchun qabul qilinadigan barcha javoblar. */
+    val accepted: List<String> = listOf(answer),
 )
 
 object StarterQuiz {
@@ -157,7 +178,7 @@ object StarterQuiz {
             StarterType.LETTERS -> lesson.letters.map { letterQuestions(it, random) }
             StarterType.PHONICS -> phonicsQuestions(lesson, random)
             StarterType.NUMBERS -> lesson.numbers.map { numberQuestions(it, lesson.numbers, random) }
-            StarterType.GRAMMAR -> return lesson.items.shuffled(random).map { grammarQuestion(it, random) }
+            StarterType.GRAMMAR -> return grammarQuestions(lesson, random)
         }
         val items = perItem.filter { it.isNotEmpty() }
         return interleave(items, random, limit ?: if (items.size > DEFAULT_LIMIT) REVIEW_LIMIT else DEFAULT_LIMIT)
@@ -249,6 +270,34 @@ object StarterQuiz {
         )
     }
 
+    /** Tanlash savollari avval (qoidani tanish), keyin gap tuzish va yozish (faol eslash) — aralashtirilgan. */
+    private fun grammarQuestions(lesson: StarterLesson, random: Random): List<StarterQuestion> {
+        val choice = lesson.items.shuffled(random).map { grammarQuestion(it, random) }
+        val active = lesson.orders.map { o ->
+            StarterQuestion(
+                StarterKind.ORDER, "Soʻzlardan gap tuzing:", o.uz, null,
+                tokens(o.en).shuffled(random), o.en, o.en,
+            )
+        } + lesson.typed.map { t ->
+            StarterQuestion(
+                StarterKind.TYPE, "Boʻsh joyga toʻgʻri shaklni yozing:", t.sentence, null,
+                emptyList(), t.answers.first(), t.explain, accepted = t.answers,
+            )
+        }
+        val half = choice.size / 2
+        return choice.take(half) + (choice.drop(half) + active).shuffled(random)
+    }
+
+    /** Gapni soʻzlarga ajratadi (tinish belgilari soʻzga yopishgan holda qoladi). */
+    fun tokens(sentence: String): List<String> = sentence.split(Regex("\\s+")).filter { it.isNotEmpty() }
+
+    /** Javobni tekshirish: tanlash — aniq moslik, yozish — kichik xatoga chidamli, gap tuzish — tartib. */
+    fun isCorrect(q: StarterQuestion, input: String): Boolean = when (q.kind) {
+        StarterKind.TYPE -> q.accepted.any { TextMatch.isTypedAnswerCorrect(input, it) }
+        StarterKind.ORDER -> TextMatch.normalize(input) == TextMatch.normalize(q.answer)
+        else -> input == q.answer
+    }
+
     private fun grammarQuestion(g: GrammarItem, random: Random) = StarterQuestion(
         StarterKind.CHOICE, "Toʻgʻri variantni tanlang:", g.sentence, null,
         g.options.shuffled(random), g.answer, g.explain,
@@ -284,7 +333,7 @@ class StarterSession(val lesson: StarterLesson, questions: List<StarterQuestion>
     fun answer(option: String): Boolean {
         val q = current ?: return false
         if (lastCorrect != null) return lastCorrect == true
-        val ok = option == q.answer
+        val ok = StarterQuiz.isCorrect(q, option)
         answered++
         if (ok) solved++
         if (ok && q !in wrongOnce) correctFirstTry++
@@ -299,4 +348,21 @@ class StarterSession(val lesson: StarterLesson, questions: List<StarterQuestion>
         if (lastCorrect == false) queue.addLast(q)
         lastCorrect = null
     }
+}
+
+/** Grammatika mavzularini FSRS boʻyicha takrorlash: mavzu bitta karta, baho — dars aniqligidan. */
+object GrammarReview {
+    fun grade(accuracy: Float): Int = when {
+        accuracy >= 0.9f -> Fsrs.GOOD
+        accuracy >= 0.7f -> Fsrs.HARD
+        else -> Fsrs.AGAIN
+    }
+
+    fun update(old: CardState?, accuracy: Float, now: Long): CardState =
+        Fsrs.review(old ?: CardState(), grade(accuracy), now)
+
+    /** Muddati kelgan mavzular (eng eskisi birinchi). */
+    fun due(lessons: List<StarterLesson>, states: Map<String, CardState>, now: Long): List<StarterLesson> =
+        lessons.filter { l -> states[l.id]?.let { it.dueAt <= now } == true }
+            .sortedBy { states.getValue(it.id).dueAt }
 }
