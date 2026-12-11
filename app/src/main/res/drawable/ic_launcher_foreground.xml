@@ -1,18 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- NowEnglish: suhbat pufakchasi ichida “N” va “Now” uchquni. Barcha shakllar 66dp xavfsiz doira ichida. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <group android:translateX="1.5" android:translateY="2">
+        <path android:fillColor="#000000" android:fillAlpha="0.18"
+            android:pathData="M39,37 L63,37 A11,11 0 0 1 74,48 L74,63 A11,11 0 0 1 63,74 L48,74 L38,82 L39,74 A11,11 0 0 1 28,63 L28,48 A11,11 0 0 1 39,37 Z" />
+    </group>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M39,37 L63,37 A11,11 0 0 1 74,48 L74,63 A11,11 0 0 1 63,74 L48,74 L38,82 L39,74 A11,11 0 0 1 28,63 L28,48 A11,11 0 0 1 39,37 Z" />
+    <path android:pathData="M39,66 L39,45 L44.5,45 L57.5,58 L57.5,45 L63,45 L63,66 L57.5,66 L44.5,53 L44.5,66 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="39" android:startY="45"
+                android:endX="63" android:endY="66">
+                <item android:offset="0" android:color="#FF3D5AFE" />
+                <item android:offset="1" android:color="#FF5E35B1" />
+            </gradient>
+        </aapt:attr>
+    </path>
     <path
-        android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="6"
-        android:pathData="M42,50 L42,42 A12,12 0 0 1 66,42 L66,50" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M38,50 L70,50 A4,4 0 0 1 74,54 L74,78 A4,4 0 0 1 70,82 L38,82 A4,4 0 0 1 34,78 L34,54 A4,4 0 0 1 38,50 Z" />
-    <path
-        android:fillColor="#3949AB"
-        android:pathData="M48,74 L51.5,58 L56.5,58 L60,74 L56.5,74 L55.7,70 L52.3,70 L51.5,74 Z M52.9,67 L55.1,67 L54,61.5 Z" />
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M70,25 Q71.4,31.6 78,33 Q71.4,34.4 70,41 Q68.6,34.4 62,33 Q68.6,31.6 70,25 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="62" android:startY="25"
+                android:endX="78" android:endY="41">
+                <item android:offset="0" android:color="#FFFFD54F" />
+                <item android:offset="1" android:color="#FFFF7043" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>
