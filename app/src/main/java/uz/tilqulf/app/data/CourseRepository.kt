@@ -5,6 +5,8 @@ import uz.tilqulf.app.core.Course
 import uz.tilqulf.app.core.CourseLesson
 import uz.tilqulf.app.core.CourseProgress
 import uz.tilqulf.app.core.CourseUnit
+import uz.tilqulf.app.core.StarterParser
+import uz.tilqulf.app.core.StarterUnit
 
 /** Kurs xaritasi va progress (dars → yulduzlar; 0 = test orqali oʻtkazilgan). */
 class CourseRepository(context: Context) {
@@ -12,8 +14,32 @@ class CourseRepository(context: Context) {
     private val sp = app.getSharedPreferences("course", Context.MODE_PRIVATE)
     private val words = WordRepository(app)
 
-    val units: List<CourseUnit> by lazy { Course.build(words.words) }
+    val units: List<CourseUnit> by lazy { Course.build(words.words, starter(app)) }
     val lessons: List<CourseLesson> by lazy { Course.lessons(units) }
+
+    init {
+        migratePre()
+    }
+
+    /**
+     * 0.11.0 dan oldin kursni boshlagan foydalanuvchilar uchun: yangi “0 · Boshlangʻich” darajasi
+     * ularni orqaga qaytarmasligi uchun bir marta “oʻtkazilgan” deb belgilanadi (xaritadan istalgan payt ochsa boʻladi).
+     */
+    private fun migratePre() {
+        if (sp.getBoolean("pre_migrated", false)) return
+        val started = sp.all.keys.any { it.startsWith("s:") && !it.startsWith("s:PRE-") } ||
+            words.states().keys.any { id -> words.words.any { it.id == id && it.level != "PRE" } }
+        if (started) skipLevel("PRE")
+        sp.edit().putBoolean("pre_migrated", true).apply()
+    }
+
+    companion object {
+        @Volatile private var cachedStarter: List<StarterUnit>? = null
+
+        fun starter(context: Context): List<StarterUnit> = cachedStarter ?: StarterParser.parse(
+            context.applicationContext.assets.open("starter.txt").bufferedReader().use { it.readText() },
+        ).also { cachedStarter = it }
+    }
 
     /** Boshlash nuqtasi tanlanganmi (noldan yoki test orqali). */
     var placed: Boolean

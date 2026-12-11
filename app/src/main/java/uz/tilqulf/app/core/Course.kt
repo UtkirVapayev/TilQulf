@@ -5,7 +5,14 @@ import kotlin.random.Random
 /** CEFR darajasi kurs xaritasida. */
 data class CourseLevel(val code: String, val title: String, val description: String)
 
-data class CourseLesson(val id: String, val index: Int, val title: String, val words: List<Word>)
+data class CourseLesson(
+    val id: String,
+    val index: Int,
+    val title: String,
+    val words: List<Word>,
+    /** Boshlangʻich darajadagi maxsus dars (alifbo, tovushlar, raqamlar, grammatika); null — lugʻat darsi. */
+    val starter: StarterLesson? = null,
+)
 
 data class CourseUnit(
     val id: String,
@@ -35,31 +42,51 @@ object Course {
         "nature" to "🌳", "travel" to "✈️", "work" to "💼", "study" to "🎓", "health" to "🩺",
         "shopping" to "🛒", "feelings" to "😊", "tech" to "💻", "academic" to "🧩",
         "ielts" to "📘", "ielts_c1" to "📕", "collocations" to "🔗",
+        "greetings" to "👋", "starter" to "🌱",
     )
 
     fun levelTitle(code: String): String = levels.firstOrNull { it.code == code }?.title ?: code
 
-    /** Soʻzlardan kurs boʻlimlarini quradi (fayldagi tartib = chastota tartibi saqlanadi). */
-    fun build(words: List<Word>): List<CourseUnit> {
+    /**
+     * Soʻzlardan kurs boʻlimlarini quradi (fayldagi tartib = chastota tartibi saqlanadi).
+     * [starter] berilsa, "PRE" darajasi uning tartibida quriladi: maxsus darslar + `@words` lugʻat boʻlimlari.
+     */
+    fun build(words: List<Word>, starter: List<StarterUnit> = emptyList()): List<CourseUnit> {
         val units = mutableListOf<CourseUnit>()
         var lessonIndex = 0
+
+        fun addWordUnits(level: String, topic: String, list: List<Word>, title: String? = null, emoji: String? = null) {
+            val parts = list.chunked(LESSON_SIZE).chunked(MAX_LESSONS_PER_UNIT)
+            parts.forEachIndexed { pi, chunk ->
+                val unitId = "$level-$topic-${pi + 1}"
+                val name = (title ?: Topics.label(topic)) + if (parts.size > 1) " ${pi + 1}" else ""
+                val ls = chunk.mapIndexed { li, ws ->
+                    CourseLesson("$unitId-${li + 1}", lessonIndex++, "Dars ${li + 1}", ws)
+                }
+                units += CourseUnit(unitId, level, name, emoji ?: emojis[topic] ?: "📗", ls)
+            }
+        }
+
+        val topicOrder = Topics.keys.toList()
         for (level in levels.map { it.code }) {
-            val ofLevel = words.filter { it.level.equals(level, ignoreCase = true) }
-            val topicOrder = Topics.keys.toList()
-            val byTopic = ofLevel.groupBy { it.topic }.toList()
-                .sortedBy { (t, _) -> topicOrder.indexOf(t).let { if (it < 0) Int.MAX_VALUE else it } }
-            for ((topic, list) in byTopic) {
-                val lessons = list.chunked(LESSON_SIZE)
-                val parts = lessons.chunked(MAX_LESSONS_PER_UNIT)
-                parts.forEachIndexed { pi, chunk ->
-                    val unitId = "$level-$topic-${pi + 1}"
-                    val title = Topics.label(topic) + if (parts.size > 1) " ${pi + 1}" else ""
-                    val ls = chunk.mapIndexed { li, ws ->
-                        CourseLesson("$unitId-${li + 1}", lessonIndex++, "Dars ${li + 1}", ws)
+            var ofLevel = words.filter { it.level.equals(level, ignoreCase = true) }
+            if (level == "PRE") {
+                for (su in starter) {
+                    val topic = su.wordsTopic
+                    if (topic != null) {
+                        val list = ofLevel.filter { it.topic == topic }
+                        ofLevel = ofLevel - list.toSet()
+                        addWordUnits(level, topic, list, su.title, su.emoji)
+                    } else if (su.lessons.isNotEmpty()) {
+                        val unitId = "PRE-${su.key}"
+                        val ls = su.lessons.map { sl -> CourseLesson("PRE-${sl.id}", lessonIndex++, sl.title, emptyList(), sl) }
+                        units += CourseUnit(unitId, level, su.title, su.emoji, ls)
                     }
-                    units += CourseUnit(unitId, level, title, emojis[topic] ?: "📗", ls)
                 }
             }
+            val byTopic = ofLevel.groupBy { it.topic }.toList()
+                .sortedBy { (t, _) -> topicOrder.indexOf(t).let { if (it < 0) Int.MAX_VALUE else it } }
+            for ((topic, list) in byTopic) addWordUnits(level, topic, list)
         }
         return units
     }
@@ -97,7 +124,7 @@ class CourseProgress(
     private val stars: Map<String, Int>,
     private val learned: Set<String>,
 ) {
-    fun isDone(l: CourseLesson): Boolean = l.id in stars || l.words.all { it.id in learned }
+    fun isDone(l: CourseLesson): Boolean = l.id in stars || (l.words.isNotEmpty() && l.words.all { it.id in learned })
 
     /** 0 = sakrab oʻtilgan, null = bajarilmagan. */
     fun starsOf(l: CourseLesson): Int? = stars[l.id] ?: if (isDone(l)) 1 else null

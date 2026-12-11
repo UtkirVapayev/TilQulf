@@ -42,6 +42,8 @@ object Topics {
 
     /** Mavzu kaliti → oʻzbekcha nomi (koʻrsatish tartibida). */
     val all: List<Pair<String, String>> = listOf(
+        "greetings" to "Salomlashish va tanishuv",
+        "starter" to "Birinchi soʻzlar",
         CORE to "Asosiy",
         "numbers" to "Raqamlar va vaqt",
         "family" to "Oila va odamlar",
@@ -67,6 +69,7 @@ object Topics {
 
     /** CEFR darajasi tartibi: yengildan qiyinga. */
     fun levelRank(level: String): Int = when (level.uppercase()) {
+        "PRE" -> -1
         "A1" -> 0
         "A2" -> 1
         "B1" -> 2

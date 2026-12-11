@@ -27,10 +27,10 @@ class CourseTest {
         assertEquals(words.map { it.id }.toSet(), ids.toSet())
         assertTrue(lessons.all { it.words.size in 1..Course.LESSON_SIZE })
         assertTrue(units.all { it.lessons.size in 1..Course.MAX_LESSONS_PER_UNIT })
-        // Darajalar tartibi: A1 → A2 → B1 → B2 → C1
+        // Darajalar tartibi: PRE → A1 → A2 → B1 → B2 → C1
         val levelOrder = units.map { it.level }.distinct()
-        assertEquals(listOf("A1", "A2", "B1", "B2", "C1"), levelOrder)
-        assertEquals("core", lessons.first().words.first().topic)
+        assertEquals(listOf("PRE", "A1", "A2", "B1", "B2", "C1"), levelOrder)
+        assertEquals("greetings", lessons.first().words.first().topic)
     }
 
     @Test

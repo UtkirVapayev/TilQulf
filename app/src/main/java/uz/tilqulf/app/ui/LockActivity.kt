@@ -42,7 +42,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.ListeningSection
 import uz.tilqulf.app.core.Passage
 import uz.tilqulf.app.core.Xp
@@ -171,7 +170,7 @@ private fun LockScreen(
             if (st.listeningInLock) ListeningRepository(context).next() else null,
         )
     }
-    var done by remember { mutableStateOf<LessonSession?>(null) }
+    var done by remember { mutableStateOf<LessonOutcome?>(null) }
     var stage by remember { mutableIntStateOf(-1) } // -1 = lugʻat natijasi, 0.. = qoʻshimcha bosqichlar
     var unlocked by remember { mutableStateOf(false) }
     var showEmergency by remember { mutableStateOf(false) }
@@ -199,7 +198,7 @@ private fun LockScreen(
                 finished == null -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     val courseLesson = remember { CourseRepository(context).progress().next }
-                    LessonHost(modifier = Modifier.weight(1f), courseLesson = courseLesson) { s ->
+                    CourseLessonHost(courseLesson, Modifier.weight(1f)) { s ->
                         done = s
                         if (extras.isEmpty()) {
                             unlocked = true

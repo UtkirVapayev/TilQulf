@@ -189,7 +189,7 @@ private fun PracticeScreen(onExit: () -> Unit) {
                     done = s
                 }
             } else {
-                ResultView(finished, "Bosh sahifaga qaytish", onExit)
+                ResultView(finished.outcome(), "Bosh sahifaga qaytish", onExit)
             }
         }
     }

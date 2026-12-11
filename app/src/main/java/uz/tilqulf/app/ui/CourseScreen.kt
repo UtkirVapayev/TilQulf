@@ -41,7 +41,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import uz.tilqulf.app.core.Course
 import uz.tilqulf.app.core.CourseLesson
-import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.LevelQuiz
 import uz.tilqulf.app.core.PlacementSession
 import uz.tilqulf.app.core.QuizQuestion
@@ -173,7 +172,7 @@ private fun CourseLessonScreen(lessonId: String, modifier: Modifier, onBack: () 
     val repo = remember { CourseRepository(context) }
     val lesson = remember(lessonId) { repo.lesson(lessonId) }
     val unit = remember(lessonId) { repo.units.firstOrNull { u -> u.lessons.any { it.id == lessonId } } }
-    var done by remember { mutableStateOf<LessonSession?>(null) }
+    var done by remember { mutableStateOf<LessonOutcome?>(null) }
     BackHandler { onBack() }
     Column(modifier) {
         val finished = done
@@ -185,7 +184,7 @@ private fun CourseLessonScreen(lessonId: String, modifier: Modifier, onBack: () 
                 TextButton(onClick = onBack) { Text("← Chiqish") }
                 Text("${unit?.emoji ?: ""} ${unit?.title ?: ""} · ${lesson.title}", style = MaterialTheme.typography.titleMedium)
             }
-            LessonHost(modifier = Modifier.weight(1f), courseLesson = lesson) { s ->
+            CourseLessonHost(lesson, Modifier.weight(1f)) { s ->
                 LockManager.markCompleted(context)
                 done = s
             }

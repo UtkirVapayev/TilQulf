@@ -1,0 +1,288 @@
+# NowEnglish — "0 · Boshlangʻich" (Pre-A1) darajasi.
+# Tartib = kurs xaritasidagi tartib.
+#   @unit kalit | emoji | nom            — dars boʻlimi (quyidagi === darslar unga tegishli)
+#   @words mavzu | emoji | nom           — words.tsv dagi PRE darajali shu mavzu soʻzlaridan lugʻat darslari
+#   === id                               — dars; type: letters | phonics | numbers | grammar
+#   letter: A | harf nomi (oʻzbekcha talaffuz) | misol soʻz | tarjimasi
+#   group: harf(lar) | tovush izohi | soʻz, soʻz, soʻz, soʻz
+#   range: boshi oxiri [qadam]
+#   rule: qoida matni     ex: inglizcha | oʻzbekcha
+#   q: gap ___ | toʻgʻri javob | variant ;; variant ;; variant | izoh
+
+@unit alphabet | 🔤 | Alifbo
+
+=== abc-1
+type: letters
+title: A – G
+intro: Ingliz alifbosida 26 ta harf bor. Har bir harfning nomi (alifboda aytilishi) va soʻz ichidagi tovushi farq qilishi mumkin.
+intro: 🔊 tugmasini bosib har bir harfni tinglang va baland ovozda takrorlang.
+letter: A | ey | apple | olma
+letter: B | bi | ball | koptok
+letter: C | si | cat | mushuk
+letter: D | di | dog | it
+letter: E | i | egg | tuxum
+letter: F | ef | fish | baliq
+letter: G | ji | girl | qiz
+
+=== abc-2
+type: letters
+title: H – N
+intro: Diqqat: “I” harfi “ay” deb, “J” esa “jey” deb aytiladi.
+letter: H | eych | hat | shlyapa
+letter: I | ay | ice | muz
+letter: J | jey | juice | sharbat
+letter: K | key | key | kalit
+letter: L | el | lion | sher
+letter: M | em | milk | sut
+letter: N | en | nose | burun
+
+=== abc-3
+type: letters
+title: O – U
+intro: “Q” deyarli doim “u” bilan birga keladi: queen, question.
+letter: O | ou | orange | apelsin
+letter: P | pi | pen | ruchka
+letter: Q | kyu | queen | qirolicha
+letter: R | ar | red | qizil
+letter: S | es | sun | quyosh
+letter: T | ti | tree | daraxt
+letter: U | yu | umbrella | soyabon
+
+=== abc-4
+type: letters
+title: V – Z
+intro: “W” — “dabl-yu” (ikkita U). “Z” Britaniyada “zed”, Amerikada “zi” deb aytiladi.
+letter: V | vi | van | furgon
+letter: W | dabl-yu | water | suv
+letter: X | eks | box | quti
+letter: Y | uay | yellow | sariq
+letter: Z | zed / zi | zoo | hayvonot bogʻi
+
+=== abc-5
+type: letters
+title: Butun alifbo — takrorlash
+intro: Endi butun alifboni takrorlaymiz. Oʻxshash eshitiladigan harflarga eʼtibor bering: B–D–P–V, M–N, A–H–J–K, I–Y.
+letter: A | ey | apple | olma
+letter: B | bi | ball | koptok
+letter: C | si | cat | mushuk
+letter: D | di | dog | it
+letter: E | i | egg | tuxum
+letter: F | ef | fish | baliq
+letter: G | ji | girl | qiz
+letter: H | eych | hat | shlyapa
+letter: I | ay | ice | muz
+letter: J | jey | juice | sharbat
+letter: K | key | key | kalit
+letter: L | el | lion | sher
+letter: M | em | milk | sut
+letter: N | en | nose | burun
+letter: O | ou | orange | apelsin
+letter: P | pi | pen | ruchka
+letter: Q | kyu | queen | qirolicha
+letter: R | ar | red | qizil
+letter: S | es | sun | quyosh
+letter: T | ti | tree | daraxt
+letter: U | yu | umbrella | soyabon
+letter: V | vi | van | furgon
+letter: W | dabl-yu | water | suv
+letter: X | eks | box | quti
+letter: Y | uay | yellow | sariq
+letter: Z | zed / zi | zoo | hayvonot bogʻi
+
+@unit sounds | 🗣️ | Tovushlar va oʻqish qoidalari
+
+=== ph-1
+type: phonics
+title: Qisqa unlilar
+intro: Yopiq boʻgʻinda (undosh bilan tugagan qisqa soʻzda) unlilar qisqa oʻqiladi.
+intro: Soʻzni tinglang, qaysi tovush ekanini aniqlang. Ogʻiz holatiga eʼtibor bering.
+group: a | [æ] — “a” va “e” oraligʻidagi keng tovush | cat, hat, map, bag
+group: e | [e] — oʻzbekcha “e” ga yaqin | bed, pen, red, ten
+group: i | [ɪ] — qisqa “i” | sit, pig, big, six
+group: o | [ɒ] — qisqa “o” | dog, hot, box, top
+group: u | [ʌ] — qisqa “a” ga oʻxshash | sun, cup, bus, run
+
+=== ph-2
+type: phonics
+title: sh · ch · th
+intro: Ikki harf birga kelib bitta yangi tovush beradi.
+intro: “th” tovushida til uchi tishlar orasiga qoʻyiladi — oʻzbek tilida bunday tovush yoʻq, koʻp mashq qiling!
+group: sh | [ʃ] — oʻzbekcha “sh” | ship, fish, shop, she
+group: ch | [tʃ] — oʻzbekcha “ch” | chair, cheese, lunch, much
+group: th | [θ] / [ð] — til tishlar orasida | think, three, this, mother
+
+=== ph-3
+type: phonics
+title: Uzun unlilar: ee/ea · oo · ay/ai
+intro: Ikki unli birga kelsa koʻpincha bitta uzun tovush beradi.
+group: ee / ea | [iː] — choʻziq “ii” | tree, see, tea, eat
+group: oo | [uː] — choʻziq “uu” | moon, food, school, zoo
+group: ay / ai | [eɪ] — “ey” | day, play, rain, train
+
+=== ph-4
+type: phonics
+title: “Sehrli e” (magic e)
+intro: Soʻz oxiridagi “e” oʻqilmaydi, lekin oldingi unlini harf nomidek oʻqitadi: hat → hate, kit → kite.
+group: a…e | [eɪ] — “ey” | cake, name, make, late
+group: i…e | [aɪ] — “ay” | bike, five, time, nine
+group: o…e | [əʊ] — “ou” | home, nose, bone, phone
+group: u…e | [juː] — “yu” | cute, tube, huge, music
+
+=== ph-5
+type: phonics
+title: ck · ng · wh · ph
+intro: Yana bir nechta muhim harf birikmalari.
+group: ck | [k] — oddiy “k” | duck, back, clock, black
+group: ng | [ŋ] — burundan “ng” | sing, king, long, ring
+group: wh | [w] — lablar dumaloq “u” | what, when, white, where
+group: ph | [f] — oddiy “f” | photo, phone, elephant, alphabet
+
+@words greetings | 👋 | Salomlashish va tanishuv
+
+@unit numbers | 🔢 | Raqamlar
+
+=== num-1
+type: numbers
+title: 0 – 10
+intro: Raqamlarni tinglang va takrorlang. 0 = zero (telefon raqamlarida “oh” ham deyiladi).
+range: 0 10
+
+=== num-2
+type: numbers
+title: 11 – 20
+intro: 13–19 “-teen” bilan tugaydi va urgʻu oxirgi boʻgʻinga tushadi: thir-TEEN.
+range: 11 20
+
+=== num-3
+type: numbers
+title: 20, 30 … 100
+intro: Oʻnliklar “-ty” bilan tugaydi va urgʻu birinchi boʻgʻinga tushadi: THIR-ty. 13 (thirteen) va 30 (thirty) ni adashtirmang!
+range: 20 100 10
+
+=== num-4
+type: numbers
+title: 21 – 99
+intro: Murakkab sonlar chiziqcha bilan yoziladi: 21 = twenty-one, 45 = forty-five.
+range: 21 99
+
+@unit tobe | 🧱 | “To be” feʼli: am · is · are
+
+=== be-1
+type: grammar
+title: I am, you are, he is
+intro: “To be” — “boʻlmoq” feʼli. Oʻzbek tilida “men talabaman” deymiz, ingliz tilida esa bogʻlovchi feʼl shart: I am a student.
+rule: I → am
+rule: he / she / it → is
+rule: you / we / they → are
+rule: Qisqa shakl: I am = I'm, he is = he's, you are = you're
+ex: I am a student. | Men talabaman.
+ex: She is a teacher. | U oʻqituvchi.
+ex: We are friends. | Biz doʻstmiz.
+q: I ___ a student. | am | am ;; is ;; are | “I” bilan doim “am”.
+q: She ___ a teacher. | is | am ;; is ;; are | he / she / it → is.
+q: They ___ my friends. | are | am ;; is ;; are | we / you / they → are.
+q: It ___ a cat. | is | am ;; is ;; are | it → is.
+q: You ___ happy. | are | am ;; is ;; are | you → are.
+q: We ___ from Uzbekistan. | are | am ;; is ;; are | we → are.
+q: He ___ ten. | is | am ;; is ;; are | Yoshni aytishda ham “to be”: He is ten.
+q: ___ am Anna. | I | I ;; She ;; We | “am” faqat “I” bilan keladi.
+q: ___ is my brother. | He | He ;; They ;; You | “is” — he / she / it bilan.
+q: I'm = ? | I am | I am ;; I is ;; I are | I'm — “I am” ning qisqa shakli.
+
+=== be-2
+type: grammar
+title: Inkor: I'm not, isn't, aren't
+intro: Inkor qilish uchun “to be” dan keyin “not” qoʻshamiz.
+rule: I am not = I'm not
+rule: he / she / it is not = isn't
+rule: you / we / they are not = aren't
+ex: I'm not tired. | Men charchamaganman.
+ex: He isn't a doctor. | U shifokor emas.
+ex: They aren't at home. | Ular uyda emas.
+q: I ___ a teacher. | am not | am not ;; is not ;; are not | I → am not.
+q: She ___ at school. | isn't | isn't ;; aren't ;; amn't | she → is not = isn't.
+q: We ___ hungry. | aren't | isn't ;; aren't ;; am not | we → are not = aren't.
+q: It ___ cold today. | isn't | isn't ;; aren't ;; am not | it → isn't.
+q: You ___ late. | aren't | isn't ;; aren't ;; am not | you → aren't.
+q: My parents ___ at work. | aren't | isn't ;; aren't ;; am not | “my parents” = they → aren't.
+q: Tom ___ my brother. | isn't | isn't ;; aren't ;; am not | Tom = he → isn't.
+q: “amn't” degan shakl bormi? | Yoʻq, I'm not | Yoʻq, I'm not ;; Ha, amn't ;; Ha, I amn't | Faqat “I'm not” toʻgʻri.
+
+=== be-3
+type: grammar
+title: Savol: Are you…? Is she…?
+intro: Savol tuzish uchun “am / is / are” ni gap boshiga oʻtkazamiz: You are a student. → Are you a student?
+rule: Am I …?   Is he / she / it …?   Are you / we / they …?
+rule: Qisqa javob: Yes, I am. / No, I'm not.   Yes, she is. / No, she isn't.
+ex: Are you a student? — Yes, I am. | Siz talabamisiz? — Ha.
+ex: Is he your brother? — No, he isn't. | U akangizmi? — Yoʻq.
+q: ___ you a student? | Are | Am ;; Is ;; Are | you → Are you…?
+q: ___ she your sister? | Is | Am ;; Is ;; Are | she → Is she…?
+q: ___ they at home? | Are | Am ;; Is ;; Are | they → Are they…?
+q: ___ I late? | Am | Am ;; Is ;; Are | I → Am I…?
+q: Are you happy? — Yes, I ___. | am | am ;; are ;; is | Qisqa javobda savolga mos: Yes, I am.
+q: Is he a doctor? — No, he ___. | isn't | isn't ;; aren't ;; not | No, he isn't.
+q: Are they friends? — Yes, they ___. | are | are ;; is ;; am | Yes, they are.
+q: ___ it a cat? | Is | Am ;; Is ;; Are | it → Is it…?
+q: Toʻgʻri savolni tanlang: | Where are you from? | Where are you from? ;; Where you are from? ;; Where you from? | Savolda feʼl egadan oldin keladi.
+
+@unit firstgrammar | 🧩 | Birinchi qoidalar
+
+=== gr-aan
+type: grammar
+title: a / an
+intro: “a / an” — “bitta, qandaydir bir” degani. Birlikdagi sanaladigan otdan oldin qoʻyiladi.
+rule: Undosh tovushdan oldin → a: a cat, a book, a university [ju]
+rule: Unli tovushdan oldin → an: an apple, an egg, an hour [aʊ]
+rule: Muhimi — harf emas, tovush!
+ex: a dog, a pen, a teacher | it, ruchka, oʻqituvchi
+ex: an orange, an umbrella, an idea | apelsin, soyabon, gʻoya
+q: ___ apple | an | a ;; an | apple unli tovush [æ] bilan boshlanadi.
+q: ___ book | a | a ;; an | book undosh [b] bilan boshlanadi.
+q: ___ egg | an | a ;; an | egg unli [e] bilan boshlanadi.
+q: ___ cat | a | a ;; an | cat undosh [k] bilan.
+q: ___ umbrella | an | a ;; an | umbrella unli [ʌ] bilan.
+q: ___ university | a | a ;; an | university [juː] — undosh tovush bilan boshlanadi!
+q: ___ hour | an | a ;; an | hour — “h” oʻqilmaydi, unli [aʊ] bilan boshlanadi.
+q: She is ___ teacher. | a | a ;; an | teacher undosh bilan.
+q: It is ___ orange. | an | a ;; an | orange unli bilan.
+
+=== gr-this
+type: grammar
+title: this / that / these / those
+intro: Yaqindagi narsa — this (birlik), these (koʻplik). Uzoqdagi narsa — that (birlik), those (koʻplik).
+rule: this — bu (yaqin, bitta)      these — bular (yaqin, koʻp)
+rule: that — u, ana u (uzoq, bitta)   those — ular, ana ular (uzoq, koʻp)
+ex: This is my book. | Bu mening kitobim.
+ex: That is a car. | Ana u — mashina.
+ex: These are apples. | Bular — olmalar.
+ex: Those are birds. | Ana ular — qushlar.
+q: ___ is my phone. (qoʻlimda) | This | This ;; These ;; Those | Yaqin + birlik → this.
+q: ___ are my friends. (yonimda) | These | This ;; These ;; That | Yaqin + koʻplik → these.
+q: ___ is a bus. (uzoqda) | That | That ;; Those ;; These | Uzoq + birlik → that.
+q: ___ are mountains. (uzoqda) | Those | That ;; Those ;; This | Uzoq + koʻplik → those.
+q: This ___ my bag. | is | is ;; are | this → is.
+q: These ___ my bags. | are | is ;; are | these → are.
+q: Those ___ cats. | are | is ;; are | those → are.
+q: That ___ my house. | is | is ;; are | that → is.
+
+=== gr-my
+type: grammar
+title: my / your / his / her / our / their
+intro: Egalik olmoshlari kimga tegishli ekanini bildiradi va otdan oldin keladi.
+rule: I → my (mening)     you → your (sening / sizning)
+rule: he → his (uning, erkak)     she → her (uning, ayol)     it → its
+rule: we → our (bizning)     they → their (ularning)
+ex: My name is Aziz. | Mening ismim Aziz.
+ex: Her name is Malika. | Uning (qizning) ismi Malika.
+ex: This is our house. | Bu bizning uyimiz.
+q: I am Aziz. ___ name is Aziz. | My | My ;; Your ;; His | I → my.
+q: She is Malika. ___ name is Malika. | Her | His ;; Her ;; Their | she → her.
+q: He is Tom. ___ name is Tom. | His | His ;; Her ;; Its | he → his.
+q: We are students. ___ teacher is nice. | Our | Our ;; Their ;; My | we → our.
+q: They are my friends. ___ house is big. | Their | Their ;; There ;; Our | they → their (there — “u yerda” bilan adashtirmang).
+q: What is ___ name? (siz) | your | you ;; your ;; you're | you → your.
+q: The cat is hungry. ___ bowl is empty. | Its | Its ;; It's ;; His | it → its (it's = it is).
+q: Is this ___ book? (sening) | your | your ;; you ;; yours | Otdan oldin: your book.
+
+@words starter | 🌱 | Birinchi soʻzlar

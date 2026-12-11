@@ -52,6 +52,7 @@ import uz.tilqulf.app.core.Word
 import uz.tilqulf.app.core.Course
 import uz.tilqulf.app.core.CourseLesson
 import uz.tilqulf.app.core.Xp
+import uz.tilqulf.app.core.Reward
 import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.AppSettings
 import uz.tilqulf.app.data.GameStore
@@ -422,8 +423,21 @@ private fun FeedbackCard(ok: Boolean, answer: String, onContinue: () -> Unit) {
     Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Davom etish") }
 }
 
+/** Dars natijasi (lugʻat darsi ham, boshlangʻich dars ham) — natija ekrani uchun. */
+data class LessonOutcome(
+    val accuracy: Float,
+    val stars: Int?,
+    val reward: Reward?,
+    val details: String,
+    val srs: Boolean,
+)
+
+fun LessonSession.outcome() = LessonOutcome(
+    accuracy, courseStars, reward, "Soʻzlar: $wordCount (yangi: $newWordCount)", srs = true,
+)
+
 @Composable
-fun ResultView(session: LessonSession, buttonText: String, onButton: () -> Unit) {
+fun ResultView(outcome: LessonOutcome, buttonText: String, onButton: () -> Unit) {
     val context = LocalContext.current
     val streak = remember { Stats(context).streak }
     Column(
@@ -431,21 +445,23 @@ fun ResultView(session: LessonSession, buttonText: String, onButton: () -> Unit)
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("🎉 Dars tugadi!", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-        session.courseStars?.let {
+        outcome.stars?.let {
             Text("⭐".repeat(it) + "☆".repeat(3 - it), style = MaterialTheme.typography.headlineMedium)
         }
-        RewardCard(session.reward)
+        RewardCard(outcome.reward)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Aniqlik: ${(session.accuracy * 100).toInt()}%", style = MaterialTheme.typography.titleLarge)
-                Text("Soʻzlar: ${session.wordCount} (yangi: ${session.newWordCount})")
+                Text("Aniqlik: ${(outcome.accuracy * 100).toInt()}%", style = MaterialTheme.typography.titleLarge)
+                Text(outcome.details)
                 Text("🔥 Seriya: $streak kun")
             }
         }
-        Text(
-            "Takrorlash vaqtlari oraliqli takrorlash (SRS) algoritmi boʻyicha avtomatik rejalashtirildi.",
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        if (outcome.srs) {
+            Text(
+                "Takrorlash vaqtlari oraliqli takrorlash (SRS) algoritmi boʻyicha avtomatik rejalashtirildi.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
         Button(onClick = onButton, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(buttonText) }
     }
 }
