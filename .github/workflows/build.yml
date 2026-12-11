@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,11 +18,43 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      - name: Imzo kaliti
+        id: key
+        env:
+          KEY_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          KEY_PW: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -n "$KEY_B64" ] && [ -n "$KEY_PW" ]; then
+            echo "$KEY_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/nowenglish.p12"
+            echo "SIGNING_KEYSTORE=$RUNNER_TEMP/nowenglish.p12" >> "$GITHUB_ENV"
+            echo "SIGNING_PASSWORD=$KEY_PW" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SIGNING_KEYSTORE_BASE64 / SIGNING_PASSWORD secrets yoʻq — APK sinov kaliti bilan imzolandi, ustidan yangilab boʻlmaydi."
+          fi
       - name: Unit testlar
         run: ./gradlew --no-daemon testDebugUnitTest
-      - name: Debug APK yigʻish
-        run: ./gradlew --no-daemon assembleDebug
+      - name: APK yigʻish
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Imzoni tekshirish
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/NowEnglish.apk | grep -E "Signer #1 certificate (DN|SHA-256)"
       - uses: actions/upload-artifact@v4
         with:
-          name: NowEnglish-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: NowEnglish
+          path: app/build/outputs/apk/release/NowEnglish.apk
+      - name: GitHub Release (toʻgʻridan-toʻgʻri yuklab olish havolasi)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.key.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" app/build/outputs/apk/release/NowEnglish.apk --clobber
+          else
+            gh release create "$TAG" app/build/outputs/apk/release/NowEnglish.apk \
+              --target "$GITHUB_SHA" --title "NowEnglish $VERSION" --notes "Oʻrnatish: NowEnglish.apk faylini yuklab oling va oching." --latest
+          fi

@@ -19,13 +19,17 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xarita
 - Statistika: 🔥 seriya, o‘rganilgan / mustahkam / takrorlash kerak bo‘lgan so‘zlar.
 
 ## Yigʻish
-**GitHub orqali (eng oson):** loyihani GitHub’ga yuklang → *Actions* → “Android APK” → tayyor
-`NowEnglish-debug-apk` artefaktini yuklab oling.
+**Tayyor APK (eng oson):** [Releases](../../releases/latest) sahifasidan `NowEnglish.apk` ni yuklab oling
+(toʻgʻridan-toʻgʻri havola: `releases/latest/download/NowEnglish.apk`). Har bir yangi versiya oldingisi ustidan oʻrnatiladi.
 
-**Lokal:** Android Studio (Ladybug yoki yangiroq) bilan oching yoki:
+**Imzo kaliti:** CI release APK'ni doimiy kalit bilan imzolaydi. Kalit repo'da emas, GitHub Secrets'da turadi:
+`SIGNING_KEYSTORE_BASE64` (PKCS12 fayl, base64) va `SIGNING_PASSWORD` (alias: `nowenglish`).
+Secrets boʻlmasa APK sinov kaliti bilan imzolanadi va Release yaratilmaydi.
+
+**Lokal:**
 ```bash
-./gradlew testDebugUnitTest assembleDebug
-# APK: app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest assembleRelease
+# APK: app/build/outputs/apk/release/NowEnglish.apk
 ```
 
 ## Telefonda sozlash

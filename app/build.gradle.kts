@@ -12,15 +12,36 @@ android {
         applicationId = "uz.tilqulf.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 26
-        versionName = "0.26.0"
+        versionCode = 27
+        versionName = "0.27.0"
+    }
+
+    // Doimiy imzo kaliti: CI uni GitHub Secrets'dan oladi (SIGNING_KEYSTORE_BASE64 → fayl, SIGNING_PASSWORD).
+    // Kalit boʻlmasa, release APK debug kaliti bilan imzolanadi (faqat sinov uchun — ustidan yangilab boʻlmaydi).
+    val keystorePath = System.getenv("SIGNING_KEYSTORE")
+    val signingPassword = System.getenv("SIGNING_PASSWORD")
+    val hasReleaseKey = !keystorePath.isNullOrBlank() && !signingPassword.isNullOrBlank() && file(keystorePath).exists()
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storeType = "PKCS12"
+                storePassword = signingPassword
+                keyAlias = "nowenglish"
+                keyPassword = signingPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
         }
+    }
+    lint {
+        checkReleaseBuilds = false
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -31,6 +52,12 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    @Suppress("DEPRECATION")
+    applicationVariants.all {
+        outputs.all {
+            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = "NowEnglish.apk"
+        }
     }
     packaging {
         resources {
