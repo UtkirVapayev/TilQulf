@@ -43,7 +43,7 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 4. ✅ **Grammatika A1→C2** (0.12.0) — 45 mavzu (A1 10, A2 10, B1 9, B2 7, C1 5, C2 3 + Pre-A1 dagi 3 ta), oʻzbekcha qoida va misollar, 3 xil mashq (tanlash, soʻzlardan gap tuzish, shaklni yozish), kurs xaritasida lugʻat boʻlimlari orasida, alohida “📐 Grammatika” boʻlimi va FSRS takrorlash. Keyin: ~80 mavzugacha kengaytirish.
 5. ✅ **Mini oʻyinlar** (0.13.0) — 🧩 Juftini top, ⚡ Tezkor tanlov, 👂 Eshit va top, 🔠 Soʻz yasash, ✅ Toʻgʻri yoki xato (grammatika); vaqtga qarshi, kombo ball, shaxsiy rekordlar, XP va 3 ta yangi nishon.
 6. ✅ **Darajalangan hikoyalar A1–B1** (0.14.0) — 11 ta hikoya (A1 4, A2 4, B1 3), har soʻzga bosib tarjima (lemma: went → go), soʻzni FSRS takrorlashga qoʻshish, abzasni 🔊 tinglash, tushunish savollari, XP va 2 nishon. Keyin: hikoyalar sonini koʻpaytirish.
-7. **Talaffuz** — shadowing, minimal juftliklar, diktant.
+7. ✅ **Talaffuz** (0.15.0) — 12 ta minimal juft toʻplami (ship/sheep, think/sink, west/vest…, oʻzbek tilida soʻzlashuvchilar uchun), eshitish testi + gapirib tekshirish, shadowing (38 gap, A1–C1, soʻzma-soʻz natija), diktant (darajangizdagi misol gaplardan).
 8. **C1–C2 kontent** — phrasal verbs, idiomalar, 300+ kollokatsiya, nozik grammatika.
 9. **Diagnostika** — har daraja oxirida test, 4 koʻnikma boʻyicha profil.
 

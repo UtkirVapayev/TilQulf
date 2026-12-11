@@ -49,6 +49,7 @@ class GameStore(context: Context) {
             games = sp.getInt("games", 0),
             bestCombo = sp.getInt("best_combo", 0),
             stories = sp.getInt("stories", 0),
+            pron = sp.getInt("pron", 0),
         )
     }
 

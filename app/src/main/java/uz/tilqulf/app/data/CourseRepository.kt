@@ -86,6 +86,12 @@ class CourseRepository(context: Context) {
 
     fun lesson(id: String): CourseLesson? = lessons.firstOrNull { it.id == id }
 
+    /** Joriy daraja: navbatdagi dars qaysi darajada (kurs tugagan boʻlsa — eng yuqorisi). */
+    fun currentLevel(): String {
+        val next = progress().next ?: return units.lastOrNull()?.level ?: "C1"
+        return units.firstOrNull { u -> u.lessons.any { it.id == next.id } }?.level ?: "A1"
+    }
+
     /** Dars natijasini saqlaydi (eng yaxshi yulduz qoladi). */
     fun complete(lessonId: String, stars: Int) {
         val old = sp.getInt("s:$lessonId", -1)

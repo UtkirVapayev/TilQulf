@@ -1,0 +1,195 @@
+# NowEnglish — talaffuz.
+#   === id                     — minimal juftlar toʻplami (oʻzbek tilida soʻzlashuvchilar uchun qiyin farqlar)
+#   title: nomi   sounds: [a] — [b]
+#   tip: ogʻiz/til holati boʻyicha maslahat (bir necha qator boʻlishi mumkin)
+#   pair: 1-soʻz | 2-soʻz
+#   @shadow DARAJA | inglizcha gap | oʻzbekcha tarjima — shadowing (tinglab takrorlash) gaplari
+
+=== ih-ee
+title: ship / sheep
+sounds: [ɪ] — [iː]
+tip: [ɪ] qisqa va boʻshashgan: ogʻiz biroz ochiq, xuddi “i” bilan “e” orasida.
+tip: [iː] uzun va tarang: lablar tabassumdagidek choʻziladi — “iii”.
+pair: ship | sheep
+pair: sit | seat
+pair: live | leave
+pair: hit | heat
+pair: fill | feel
+pair: bit | beat
+pair: chip | cheap
+pair: still | steal
+
+=== th-s
+title: think / sink
+sounds: [θ] — [s]
+tip: [θ] da til uchi ustki va pastki tishlar orasiga chiqadi va havo til ustidan chiqadi. Tishlar ortida qolsa — [s] boʻlib qoladi.
+tip: Koʻzguga qarab mashq qiling: til uchi koʻrinishi kerak!
+pair: think | sink
+pair: thick | sick
+pair: mouth | mouse
+pair: path | pass
+pair: thank | sank
+pair: worth | worse
+pair: faith | face
+pair: theme | seem
+
+=== th-t
+title: three / tree
+sounds: [θ] — [t]
+tip: [t] da til tishlar ortidagi milkka tegib, havo “portlab” chiqadi. [θ] da til tishlar orasida, havo uzluksiz oqadi.
+pair: three | tree
+pair: thin | tin
+pair: thought | taught
+pair: both | boat
+pair: tenth | tent
+pair: thank | tank
+pair: thigh | tie
+
+=== dh-d
+title: they / day
+sounds: [ð] — [d]
+tip: [ð] — [θ] ning jarangli varianti: til tishlar orasida, tomoq titraydi (this, mother). [d] da til milkka tegadi.
+pair: they | day
+pair: then | den
+pair: those | doze
+pair: breathe | breed
+pair: though | dough
+pair: there | dare
+pair: worthy | wordy
+
+=== w-v
+title: west / vest
+sounds: [w] — [v]
+tip: [w] da lablar dumaloq, oldinga choʻziladi (“u” kabi), tishlar ishlatilmaydi.
+tip: [v] da ustki tishlar pastki labga tegadi. Oʻzbek tilidagi “v” koʻpincha ikkalasining oʻrtasida — farqlashga eʼtibor bering!
+pair: west | vest
+pair: wine | vine
+pair: wet | vet
+pair: worse | verse
+pair: while | vile
+pair: wail | veil
+pair: wiper | viper
+
+=== ae-e
+title: bad / bed
+sounds: [æ] — [e]
+tip: [æ] uchun ogʻizni keng oching, jagʻ pastga tushadi — “a” bilan “e” aralash.
+tip: [e] da ogʻiz kamroq ochiladi, oʻzbekcha “e” ga yaqin.
+pair: bad | bed
+pair: man | men
+pair: pan | pen
+pair: sad | said
+pair: bag | beg
+pair: had | head
+pair: sat | set
+pair: band | bend
+
+=== uh-ar
+title: cut / cart
+sounds: [ʌ] — [ɑː]
+tip: [ʌ] qisqa, ogʻiz oʻrtacha ochiq (cup, but). [ɑː] uzun va chuqur, ogʻiz keng ochiladi (car, father).
+pair: cut | cart
+pair: hut | heart
+pair: much | march
+pair: bun | barn
+pair: cup | carp
+pair: duck | dark
+pair: come | calm
+
+=== u-oo
+title: full / fool
+sounds: [ʊ] — [uː]
+tip: [ʊ] qisqa va boʻshashgan (book, good). [uː] uzun, lablar dumaloq va tarang (food, moon).
+pair: full | fool
+pair: pull | pool
+pair: look | Luke
+pair: should | shooed
+pair: could | cooed
+pair: wood | wooed
+
+=== n-ng
+title: thin / thing
+sounds: [n] — [ŋ]
+tip: [n] da til uchi milkka tegadi. [ŋ] da tilning orqa qismi tanglayga tegadi, havo burundan chiqadi. “ng” oxirida “g” aniq aytilmaydi: sing = [sɪŋ].
+pair: thin | thing
+pair: sin | sing
+pair: ran | rang
+pair: win | wing
+pair: ban | bang
+pair: kin | king
+pair: run | rung
+
+=== final-s-z
+title: rice / rise
+sounds: [s] — [z]
+tip: Soʻz oxiridagi [z] jarangli — tomoq titraydi, oldingi unli biroz uzunroq. Oʻzbek tilida oxiridagi jarangli undoshlar jarangsizlashadi — ingliz tilida bunga yoʻl qoʻymang!
+pair: rice | rise
+pair: place | plays
+pair: price | prize
+pair: loose | lose
+pair: bus | buzz
+pair: peace | peas
+pair: ice | eyes
+
+=== final-t-d
+title: bet / bed
+sounds: [t] — [d] (oxirida)
+tip: Oxirgi [d] jarangli va oldingi unli uzunroq: bed > bet. Oʻzbekcha odat boʻyicha “bet” deb aytib qoʻymang.
+pair: bet | bed
+pair: hat | had
+pair: write | ride
+pair: seat | seed
+pair: cart | card
+pair: neat | need
+pair: white | wide
+
+=== h-x
+title: hat / at
+sounds: [h] — tovushsiz
+tip: Ingliz [h] — oʻzbekcha “h” dek yengil nafas, “x” emas! Baʼzi soʻzlarda “h” umuman oʻqilmaydi: hour, honest.
+pair: hat | at
+pair: hair | air
+pair: heat | eat
+pair: hold | old
+pair: hill | ill
+pair: hand | and
+pair: harm | arm
+
+@shadow A1 | Hello, my name is Anna. | Salom, mening ismim Anna.
+@shadow A1 | Nice to meet you. | Tanishganimdan xursandman.
+@shadow A1 | Where are you from? | Qayerdansiz?
+@shadow A1 | I'm from Uzbekistan. | Men Oʻzbekistondanman.
+@shadow A1 | What time is it? | Soat necha?
+@shadow A1 | I like tea with milk. | Men sutli choyni yoqtiraman.
+@shadow A1 | Can I have some water, please? | Iltimos, suv bera olasizmi?
+@shadow A1 | This is my brother. | Bu mening akam.
+@shadow A1 | It's cold today. | Bugun sovuq.
+@shadow A1 | See you tomorrow! | Ertaga koʻrishguncha!
+@shadow A2 | What did you do at the weekend? | Dam olish kunlari nima qilding?
+@shadow A2 | I went to the cinema with my friends. | Doʻstlarim bilan kinoga bordim.
+@shadow A2 | Could you speak more slowly, please? | Iltimos, sekinroq gapira olasizmi?
+@shadow A2 | How much does it cost? | Bu qancha turadi?
+@shadow A2 | I'm going to visit my grandparents. | Buvim va bobomni koʻrgani boraman.
+@shadow A2 | It was the best day of my life. | Bu hayotimdagi eng yaxshi kun edi.
+@shadow A2 | Excuse me, where is the bus stop? | Kechirasiz, avtobus bekati qayerda?
+@shadow A2 | I'd like a cup of coffee, please. | Bir chashka qahva olsam boʻladimi.
+@shadow A2 | What are you doing this evening? | Bugun kechqurun nima qilyapsan?
+@shadow A2 | I think it's going to rain. | Menimcha, yomgʻir yogʻadi.
+@shadow B1 | I've been learning English for two years. | Ikki yildan beri ingliz tilini oʻrganyapman.
+@shadow B1 | If I had more time, I'd travel the world. | Vaqtim koʻproq boʻlsa, dunyoni kezardim.
+@shadow B1 | Have you ever been to London? | Hech Londonda boʻlganmisan?
+@shadow B1 | I'm not sure, but I think you're right. | Ishonchim komil emas, lekin menimcha, haqsan.
+@shadow B1 | It depends on the weather. | Bu ob-havoga bogʻliq.
+@shadow B1 | I'm looking forward to seeing you. | Seni koʻrishni intiqlik bilan kutyapman.
+@shadow B1 | What do you think about this idea? | Bu gʻoya haqida nima deb oʻylaysan?
+@shadow B1 | I used to live in a small village. | Ilgari kichik qishloqda yashardim.
+@shadow B2 | To be honest, I didn't expect that. | Rostini aytsam, buni kutmagandim.
+@shadow B2 | It's not as easy as it looks. | Bu koʻringanidek oson emas.
+@shadow B2 | I would have called you if I had known. | Bilganimda, senga qoʻngʻiroq qilgan boʻlardim.
+@shadow B2 | On the one hand, it's cheap; on the other hand, it's slow. | Bir tomondan arzon, ikkinchi tomondan sekin.
+@shadow B2 | There's no point in worrying about it. | Bundan xavotirlanishning maʼnosi yoʻq.
+@shadow B2 | I couldn't agree more. | Toʻliq qoʻshilaman.
+@shadow C1 | It goes without saying that practice makes perfect. | Mashq mahoratga olib borishi oʻz-oʻzidan tushunarli.
+@shadow C1 | Had I known about the problem, I would have acted sooner. | Muammo haqida bilganimda, tezroq harakat qilgan boʻlardim.
+@shadow C1 | By and large, the results were better than expected. | Umuman olganda, natijalar kutilganidan yaxshi boʻldi.
+@shadow C1 | Not only is it effective, but it's also affordable. | U nafaqat samarali, balki hamyonbop hamdir.

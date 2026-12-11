@@ -130,6 +130,8 @@ private fun MainScreen(tick: Int) {
                 GamesHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "stories") {
                 StoriesHost(modifier = m, onExit = { aiScreen = null })
+            } else if (aiScreen == "pron") {
+                PronunciationHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "writing") {
                 WritingHost(modifier = m, onExit = { aiScreen = null })
             } else {
@@ -338,6 +340,9 @@ private fun HomeTab(
         }
         FilledTonalButton(onClick = { onAi("stories") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("📚  Hikoyalar A1 → B1")
+        }
+        FilledTonalButton(onClick = { onAi("pron") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("🗣️  Talaffuz: juftlar, shadowing, diktant")
         }
         FilledTonalButton(onClick = { onAi("games") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("🎮  Mini oʻyinlar")

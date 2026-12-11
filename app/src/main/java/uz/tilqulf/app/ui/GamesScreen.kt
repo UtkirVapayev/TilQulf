@@ -149,10 +149,7 @@ private fun GamePlay(game: MiniGame, speaker: Speaker, modifier: Modifier, onQui
     val random = remember { Random(System.nanoTime()) }
     val pool = remember {
         val wr = WordRepository(context)
-        val course = CourseRepository(context)
-        val next = course.progress().next
-        val level = next?.let { n -> course.units.firstOrNull { u -> u.lessons.any { it.id == n.id } }?.level } ?: "C1"
-        GamePool.words(wr.words, wr.states().keys, level, random)
+        GamePool.words(wr.words, wr.states().keys, CourseRepository(context).currentLevel(), random)
     }
     val score = remember { ScoreKeeper() }
     var tick by remember { mutableIntStateOf(0) } // ScoreKeeper oʻzgarganda qayta chizish uchun
