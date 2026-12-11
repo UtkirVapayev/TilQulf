@@ -75,6 +75,22 @@ class CoreTest {
         assertEquals(listOf("easy", "mid", "hard"), plan.newWords.map { it.en })
     }
 
+    @Test fun gapFill() {
+        val w = Word("consist of", "iborat", "The course will consist of ten lessons.", "u")
+        assertTrue(Gap.canGap(w))
+        assertEquals("The course will _____ ten lessons.", Gap.blank(w))
+        assertFalse(Gap.canGap(Word("export", "e", "Uzbekistan exports cotton.", "u")))
+    }
+
+    @Test fun gapFillAppearsForNewWordsWhenPossible() {
+        val list = (1..6).map { Word("w$it", "u$it", "I like w$it a lot.", "x") }
+        val s = LessonSession(LessonPlan(list.take(2), emptyList()), list, speakingEnabled = false, random = Random(1))
+        val types = mutableListOf<ExerciseType>()
+        while (!s.isFinished) { types += s.current!!.type; s.submit(true) }
+        assertEquals(2, types.count { it == ExerciseType.GAP_FILL })
+        assertEquals(12, types.size) // 2 soʻz × 6 bosqich (gapirishsiz)
+    }
+
     @Test fun plannerFallbackWhenNothingDue() {
         val states = words.associate { it.id to CardState(3, 20, 2.5, Long.MAX_VALUE, 0) }
         val plan = LessonPlanner.plan(words, states, now = 100, newCount = 5, maxReviews = 10, random = Random(1))

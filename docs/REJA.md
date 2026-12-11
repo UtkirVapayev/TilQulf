@@ -46,6 +46,9 @@ ui/     — MainActivity (Bosh sahifa / Jadval / Ruxsatlar / Mashq), LockActivit
 - [ ] **5-bosqich**: AI suhbatdosh (gapirish amaliyoti, xatolarni tushuntirish), talaffuz baholash.
 - [ ] **6-bosqich**: ota-ona paneli, bulutli sinxronlash, Play Market’ga chiqarish (siyosatga moslash).
 
+## IELTS maqsadi
+Asosiy maqsad — IELTS 9.0. Batafsil yo‘l xaritasi: [IELTS_REJA.md](IELTS_REJA.md).
+
 ## 5. Muhim cheklovlar
 - Android oddiy ilovaga telefonni **to‘liq** qulflashga ruxsat bermaydi; eng kuchli variant — Device Owner rejimi.
 - Google Play Accessibility API va `USE_EXACT_ALARM` dan foydalanishni qat’iy tekshiradi — Play’ga chiqarishda

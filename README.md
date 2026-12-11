@@ -3,11 +3,11 @@
 Ingliz tilini **majburiy kunlik intizom** bilan o‘rgatadigan Android ilova: belgilangan vaqtda
 telefon qulflanadi va faqat dars muvaffaqiyatli tugagach ochiladi.
 
-Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md)
+Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xaritasi: [docs/IELTS_REJA.md](docs/IELTS_REJA.md)
 
 ## Imkoniyatlar
-- 6 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, gap tuzish, gapirish (nutqni tanish).
-- SM-2 oraliqli takrorlash, chastotali lug‘at (489 ta so‘z/ibora, 14 mavzu, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
+- 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, bo‘sh joyni to‘ldirish (IELTS uslubi), gap tuzish, gapirish.
+- SM-2 oraliqli takrorlash, chastotali lug‘at (544 ta so‘z/ibora, 15 mavzu, jumladan IELTS Academic Word List, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
 - Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
 - Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
 - Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.

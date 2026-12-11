@@ -1,0 +1,54 @@
+# TilQulf → IELTS 9.0 yo‘l xaritasi
+
+## Halol baho: IELTS 9 nima degani
+| IELTS band | CEFR | Taxminiy so‘z boyligi* | Kerakli o‘quv soatlari (noldan)** |
+|---|---|---|---|
+| 4.0–5.0 | B1 | ~2 000 | 350–400 |
+| 5.5–6.5 | B2 | ~4 000 | 500–600 |
+| 7.0–8.0 | C1 | ~8 000 | 700–800 |
+| 8.5–9.0 | C2 | 10 000+ (+ kollokatsiyalar, idiomalar) | 1 000–1 200 |
+
+\* so‘z oilalari (word families), taxminiy. \** Cambridge “guided learning hours” bo‘yicha taxminiy ko‘rsatkich.
+
+**Xulosa:** kuniga 2 × 15 daqiqa qulf-darsi ≈ yiliga 180 soat. Bu **asos va intizom** uchun juda yaxshi,
+lekin 9.0 uchun **kuniga 1.5–2 soat** faol ishlash kerak (ilova + ko‘p o‘qish/tinglash). Ilova
+shu vaqtni tartibga solishi, o‘lchashi va bo‘sh qolgan joylarni ko‘rsatishi kerak.
+
+IELTS 4 ko‘nikmani alohida baholaydi: **Listening, Reading, Writing, Speaking**. 9.0 uchun to‘rttalasi kerak,
+shuning uchun ilova faqat lug‘at emas — 4 modulli tizimga aylanadi.
+
+## Bosqichlar
+### A. Akademik lug‘at — boshlandi ✅
+- [x] Academic Word List 1-kichik ro‘yxat (55 so‘z), B2 daraja.
+- [x] “Bo‘sh joyni to‘ldiring” mashqi (IELTS Reading/Writing’dagi kabi so‘zni kontekstda qo‘llash).
+- [x] Chalg‘ituvchi variantlar shu mavzudan — tanlov qiyinroq va foydaliroq.
+- [ ] AWL to‘liq: 570 so‘z oilasi (10 kichik ro‘yxat).
+- [ ] So‘z oilalari: analyse → analysis, analytical, analyst (band 7+ uchun muhim).
+- [ ] Kollokatsiyalar: *make a decision, heavy traffic, a significant increase* (Lexical Resource 8–9).
+- [ ] IELTS mavzu lug‘ati: atrof-muhit, ta’lim, texnologiya, sog‘liq, jinoyat, globallashuv, shahar hayoti.
+
+### B. FSRS algoritmi
+Minglab so‘zda SM-2 ortiqcha takrorlash beradi. FSRS bir xil eslab qolishga 20–30% kam takrorlash bilan erishadi.
+
+### C. Reading moduli
+- Qisqa akademik matnlar (asl, ilova uchun yozilgan) + savol turlari: True/False/Not Given,
+  Matching Headings, Sentence Completion, Multiple Choice.
+- Vaqt bilan ishlash (60 daqiqa / 40 savol ritmi), skimming/scanning mashqlari.
+
+### D. Listening moduli
+- TTS asosidagi dialog va ma’ruzalar (4 bo‘lim tuzilmasi), Form/Note completion, tezlikni oshirish.
+
+### E. Writing moduli (AI baholash)
+- Task 1 (grafik tavsifi) va Task 2 (insho): shablonlar, bog‘lovchilar, paragraf tuzilmasi.
+- Sun’iy intellekt rasmiy 4 mezon bo‘yicha baholaydi: Task Response, Coherence & Cohesion,
+  Lexical Resource, Grammatical Range & Accuracy — va band + tuzatishlar beradi.
+- Claude API kaliti kerak bo‘ladi (pullik, lekin har insho uchun arzon).
+
+### F. Speaking moduli (AI baholash)
+- Part 1/2/3 savollari, 2 daqiqalik Cue Card taymer bilan, ovoz yozib olish → matnga aylantirish →
+  Fluency, Lexical Resource, Grammar, Pronunciation bo‘yicha fikr-mulohaza.
+
+### G. Diagnostika va nazorat
+- Boshlang‘ich daraja testi → taxminiy band.
+- Har oy mini mock test, 4 ko‘nikma bo‘yicha band grafigi.
+- Qulf-dars tarkibi maqsadga moslashadi: zaif ko‘nikmaga ko‘proq vaqt.

@@ -15,6 +15,18 @@ enum class ExerciseType {
     SPEAK,
     /** Aralashtirilgan soʻzlardan gap tuzish (grammatika, soʻz tartibi). */
     BUILD_SENTENCE,
+    /** IELTS uslubi: gapdagi boʻsh joyga mos soʻzni tanlash (soʻzni kontekstda qoʻllash). */
+    GAP_FILL,
+}
+
+object Gap {
+    private fun pattern(word: Word) = Regex("\\b" + Regex.escape(word.en) + "\\b", RegexOption.IGNORE_CASE)
+
+    /** Misol gapda soʻz aynan shu shaklda uchraydimi. */
+    fun canGap(word: Word): Boolean = pattern(word).containsMatchIn(word.exampleEn)
+
+    /** Soʻz oʻrniga boʻsh joy qoʻyilgan gap. */
+    fun blank(word: Word): String = pattern(word).replace(word.exampleEn, "_____")
 }
 
 data class Exercise(
@@ -29,7 +41,7 @@ data class Exercise(
     val correctOption: String
         get() = when (type) {
             ExerciseType.CHOOSE_TRANSLATION -> word.uz
-            ExerciseType.LISTEN_CHOOSE -> word.en
+            ExerciseType.LISTEN_CHOOSE, ExerciseType.GAP_FILL -> word.en
             else -> ""
         }
     val sentenceTokens: List<String> get() = word.exampleEn.split(' ').filter { it.isNotBlank() }
@@ -108,16 +120,18 @@ class LessonSession(
     val accuracy: Float
         get() = if (tasksCompleted == 0) 1f else correctFirstTry.toFloat() / tasksCompleted
 
-    private fun stagesForNew(): List<ExerciseType> = buildList {
+    private fun stagesForNew(word: Word): List<ExerciseType> = buildList {
         add(ExerciseType.INTRO)
         add(ExerciseType.CHOOSE_TRANSLATION)
         add(ExerciseType.LISTEN_CHOOSE)
         add(ExerciseType.TYPE_WORD)
+        if (Gap.canGap(word)) add(ExerciseType.GAP_FILL)
         add(ExerciseType.BUILD_SENTENCE)
         if (speakingEnabled) add(ExerciseType.SPEAK)
     }
 
-    private fun reviewTypes(): List<ExerciseType> = buildList {
+    private fun reviewTypes(word: Word): List<ExerciseType> = buildList {
+        if (Gap.canGap(word)) add(ExerciseType.GAP_FILL)
         add(ExerciseType.TYPE_WORD)
         add(ExerciseType.LISTEN_CHOOSE)
         add(ExerciseType.BUILD_SENTENCE)
@@ -126,21 +140,21 @@ class LessonSession(
     }
 
     private fun build(plan: LessonPlan) {
-        val stages = stagesForNew()
+        val stages = plan.newWords.map { stagesForNew(it) }
+        val maxStages = stages.maxOfOrNull { it.size } ?: 0
         val n = plan.newWords.size
         // Pogʻonali (staggered) tartib: i-soʻzning s-bosqichi r = i + s raundga tushadi.
         // Natijada har bir soʻz kengayib boruvchi oraliqlarda takrorlanadi (interleaving).
         val newList = mutableListOf<Exercise>()
         if (n > 0) {
-            for (r in 0 until n + stages.size - 1) {
+            for (r in 0 until n + maxStages - 1) {
                 for (i in 0 until n) {
                     val s = r - i
-                    if (s in stages.indices) newList += make(stages[s], plan.newWords[i], review = false)
+                    if (s in stages[i].indices) newList += make(stages[i][s], plan.newWords[i], review = false)
                 }
             }
         }
-        val types = reviewTypes()
-        val reviews = plan.reviewWords.shuffled(random).map { make(types.random(random), it, review = true) }
+        val reviews = plan.reviewWords.shuffled(random).map { make(reviewTypes(it).random(random), it, review = true) }
 
         if (newList.isEmpty()) {
             queue.addAll(reviews)
@@ -158,16 +172,13 @@ class LessonSession(
         queue.addAll(merged)
     }
 
+    /** Chalgʻituvchi variantlar: imkon qadar shu mavzudan (qiyinroq tanlov), yetmasa — boshqalardan. */
     private fun distractors(word: Word, field: (Word) -> String, count: Int): List<String> {
         val correct = field(word)
-        return allWords.asSequence()
-            .filter { it.id != word.id }
-            .map(field)
-            .filter { it != correct }
-            .distinct()
-            .toList()
-            .shuffled(random)
-            .take(count)
+        val others = allWords.filter { it.id != word.id }
+        val sameTopic = others.filter { it.topic == word.topic }.map(field).shuffled(random)
+        val rest = others.filter { it.topic != word.topic }.map(field).shuffled(random)
+        return (sameTopic + rest).filter { it != correct }.distinct().take(count)
     }
 
     private fun make(type: ExerciseType, word: Word, review: Boolean, attempt: Int = 0): Exercise {
@@ -177,7 +188,7 @@ class LessonSession(
                 uid, type, word, options = (distractors(word, Word::uz, 3) + word.uz).shuffled(random),
                 isReview = review, attempt = attempt,
             )
-            ExerciseType.LISTEN_CHOOSE -> Exercise(
+            ExerciseType.LISTEN_CHOOSE, ExerciseType.GAP_FILL -> Exercise(
                 uid, type, word, options = (distractors(word, Word::en, 3) + word.en).shuffled(random),
                 isReview = review, attempt = attempt,
             )

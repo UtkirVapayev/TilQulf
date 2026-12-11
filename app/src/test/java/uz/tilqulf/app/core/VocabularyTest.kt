@@ -29,6 +29,13 @@ class VocabularyTest {
         Topics.keys.forEach { key -> assertTrue("boʻsh mavzu: $key", words.any { it.topic == key }) }
     }
 
+    @Test fun ieltsWordsSupportGapFill() {
+        val (_, words) = load()
+        val ielts = words.filter { it.topic == "ielts" }
+        assertTrue(ielts.size >= 50)
+        ielts.forEach { assertTrue("boʻsh joy yasab boʻlmaydi: ${it.en}", Gap.canGap(it)) }
+    }
+
     @Test fun everyWordCanBuildExercises() {
         val (_, words) = load()
         val plan = LessonPlan(words.take(10), words.drop(10).take(10))

@@ -52,7 +52,8 @@ object Topics {
         "shopping" to "Xarid va pul",
         "feelings" to "His-tuygʻular",
         "tech" to "Texnologiya",
-        "academic" to "Akademik (IELTS)",
+        "academic" to "Akademik bogʻlovchilar",
+        "ielts" to "IELTS: Academic Word List",
     )
 
     val keys: Set<String> = all.map { it.first }.toSet()

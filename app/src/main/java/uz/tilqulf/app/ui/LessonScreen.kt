@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import uz.tilqulf.app.core.Exercise
 import uz.tilqulf.app.core.ExerciseType
+import uz.tilqulf.app.core.Gap
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TextMatch
 import uz.tilqulf.app.core.Word
@@ -133,6 +134,7 @@ private fun titleFor(ex: Exercise): String {
         ExerciseType.TYPE_WORD -> "✍️ Inglizcha yozing"
         ExerciseType.SPEAK -> "🗣 Ovoz chiqarib ayting"
         ExerciseType.BUILD_SENTENCE -> "🧩 Gap tuzing"
+        ExerciseType.GAP_FILL -> "📝 Boʻsh joyni toʻldiring"
     }
     return if (ex.isReview) "$base · takrorlash" else base
 }
@@ -149,7 +151,10 @@ private fun ExerciseView(ex: Exercise, speaker: Speaker, listener: SpeechListene
     val enabled = result == null
     val answer: (Boolean) -> Unit = { ok ->
         result = ok
-        if (ok) speaker.speak(if (ex.type == ExerciseType.BUILD_SENTENCE) ex.word.exampleEn else ex.word.en)
+        if (ok) {
+            val sentence = ex.type == ExerciseType.BUILD_SENTENCE || ex.type == ExerciseType.GAP_FILL
+            speaker.speak(if (sentence) ex.word.exampleEn else ex.word.en)
+        }
     }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -170,6 +175,10 @@ private fun ExerciseView(ex: Exercise, speaker: Speaker, listener: SpeechListene
             ExerciseType.TYPE_WORD -> TypeView(ex.word, enabled, answer)
             ExerciseType.SPEAK -> SpeakView(ex.word, speaker, listener, enabled, answer)
             ExerciseType.BUILD_SENTENCE -> BuildView(ex, enabled, answer)
+            ExerciseType.GAP_FILL -> {
+                PromptCard(Gap.blank(ex.word), ex.word.exampleUz)
+                OptionsList(ex.options, ex.correctOption, enabled, answer)
+            }
         }
         if (ex.type == ExerciseType.INTRO) {
             Button(onClick = { onDone(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
