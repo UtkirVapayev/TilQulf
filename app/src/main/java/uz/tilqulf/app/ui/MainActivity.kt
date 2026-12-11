@@ -478,6 +478,19 @@ private fun CourseCard(tick: Int, onCourse: (String) -> Unit) {
     }
 }
 
+@Composable
+private fun LockToggle(title: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(desc, style = MaterialTheme.typography.bodySmall)
+            }
+            Switch(checked = checked, onCheckedChange = onChange)
+        }
+    }
+}
+
 private fun nextLockText(settings: AppSettings): String {
     if (!settings.lockEnabled) return "Avtomatik qulf oʻchirilgan. “Jadval” boʻlimida yoqing."
     val now = LocalDateTime.now()
@@ -624,6 +637,8 @@ private fun ScheduleTab() {
     var topics by remember { mutableStateOf(settings.topics) }
     var storyInLock by remember { mutableStateOf(settings.storyInLock) }
     var pronInLock by remember { mutableStateOf(settings.pronInLock) }
+    var shadowInLock by remember { mutableStateOf(settings.shadowInLock) }
+    var dictationInLock by remember { mutableStateOf(settings.dictationInLock) }
     var gameInLock by remember { mutableStateOf(settings.gameInLock) }
     var gameLimit by remember { mutableIntStateOf(settings.gameStreakLimit) }
     val game = remember { GameStore(context) }
@@ -679,6 +694,16 @@ private fun ScheduleTab() {
                 })
             }
         }
+        LockToggle(
+            "Qulfda Shadowing ham",
+            "5 ta gapni tinglab, xuddi shunday ohangda ovoz chiqarib takrorlash (~3 daqiqa; mikrofon kerak, boʻlmasa tinglab takrorlash yetarli)",
+            shadowInLock,
+        ) { shadowInLock = it; settings.shadowInLock = it }
+        LockToggle(
+            "Qulfda Diktant ham",
+            "5 ta gapni eshitib, yozib chiqish (~3 daqiqa; ovoz yoqilgan boʻlsin)",
+            dictationInLock,
+        ) { dictationInLock = it; settings.dictationInLock = it }
         Card(Modifier.fillMaxWidth()) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {

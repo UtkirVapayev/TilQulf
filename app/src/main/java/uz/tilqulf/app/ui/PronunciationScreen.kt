@@ -186,6 +186,39 @@ internal fun LockPron(set: MinimalSet, doneLabel: String, modifier: Modifier, on
     PairsScreen(set, repo, speaker, listener, modifier, onDone, lockLabel = doneLabel)
 }
 
+/** Qulfda nechta gap shadowing qilinishi kerak. */
+internal const val SHADOW_LOCK_LINES = 5
+
+/** Qulf ekrani uchun shadowing: [SHADOW_LOCK_LINES] ta gapni takrorlagach [doneLabel] tugmasi ochiladi. */
+@Composable
+internal fun LockShadow(doneLabel: String, modifier: Modifier, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val repo = remember { PronRepository(context) }
+    val speaker = remember { Speaker(context) }
+    val listener = remember { SpeechListener(context) }
+    DisposableEffect(Unit) {
+        onDispose {
+            speaker.shutdown()
+            listener.destroy()
+        }
+    }
+    ShadowScreen(repo, speaker, listener, modifier, onDone, lockLabel = doneLabel)
+}
+
+/** Qulf ekrani uchun diktant: barcha gaplar yozilgach [doneLabel] tugmasi. */
+@Composable
+internal fun LockDictation(doneLabel: String, modifier: Modifier, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val speaker = remember { Speaker(context) }
+    DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
+    DictationScreen(speaker, modifier, onDone, lockLabel = doneLabel)
+}
+
+@Composable
+private fun LockTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PairsScreen(
@@ -377,7 +410,7 @@ private fun DiffView(d: DiffResult) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: SpeechListener, modifier: Modifier, onBack: () -> Unit) {
+private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: SpeechListener, modifier: Modifier, onBack: () -> Unit, lockLabel: String? = null) {
     val context = LocalContext.current
     val levels = remember { repo.book.shadows.map { it.level }.distinct() }
     var level by rememberSaveable {
@@ -393,7 +426,7 @@ private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: Speec
     val (micOk, askMic) = rememberMic()
     val line = lines[index % lines.size]
     Column(modifier) {
-        TopBar("🎙️ Shadowing", onBack)
+        if (lockLabel == null) TopBar("🎙️ Shadowing", onBack) else LockTitle("🎙️ Shadowing")
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -459,12 +492,33 @@ private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: Speec
                 Text("Urinishlar: ${scores.size}", modifier = Modifier.padding(top = 10.dp))
             }
             reward?.let { RewardCard(it) }
+            if (lockLabel != null) {
+                // Nutqni tanish boʻlmasa (xizmat yoʻq / mikrofon ruxsati yoʻq) — gaplarni tinglab oʻtish yetarli.
+                val canCheck = listener.available && micOk
+                val progress = if (canCheck) scores.size else index
+                if (progress >= SHADOW_LOCK_LINES) {
+                    Button(
+                        onClick = {
+                            if (reward == null) reward = award(context, scores.count { it >= 0.7f }, scores.size.coerceAtLeast(1))
+                            onBack()
+                        },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    ) { Text(lockLabel) }
+                } else {
+                    Text(
+                        if (canCheck) "Qulfni ochish uchun $SHADOW_LOCK_LINES ta gapni takrorlang: $progress/$SHADOW_LOCK_LINES"
+                        else "Qulfni ochish uchun $SHADOW_LOCK_LINES ta gapni tinglab, ovoz chiqarib takrorlang: $progress/$SHADOW_LOCK_LINES",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun DictationScreen(speaker: Speaker, modifier: Modifier, onBack: () -> Unit) {
+private fun DictationScreen(speaker: Speaker, modifier: Modifier, onBack: () -> Unit, lockLabel: String? = null) {
     val context = LocalContext.current
     val items = remember {
         Dictation.pick(WordRepository(context).words, CourseRepository(context).currentLevel(), Random(System.nanoTime()))
@@ -477,19 +531,20 @@ private fun DictationScreen(speaker: Speaker, modifier: Modifier, onBack: () -> 
     var reward by remember { mutableStateOf<Reward?>(null) }
     val done = index >= items.size
     Column(modifier) {
-        TopBar("✍️ Diktant", onBack)
+        if (lockLabel == null) TopBar("✍️ Diktant", onBack) else LockTitle("✍️ Diktant")
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (items.isEmpty()) {
                 Text("Gaplar topilmadi.")
+                if (lockLabel != null) Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(lockLabel) }
                 return@Column
             }
             if (done) {
                 Text("Diktant tugadi: ${total}% oʻrtacha aniqlik", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 RewardCard(reward)
-                Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("🗣️ Talaffuz menyusi") }
+                Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(lockLabel ?: "🗣️ Talaffuz menyusi") }
                 return@Column
             }
             val w = items[index]

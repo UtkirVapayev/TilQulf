@@ -62,6 +62,16 @@ class AppSettings(context: Context) {
         get() = sp.getInt("game_streak", 0)
         set(v) { sp.edit().putInt("game_streak", v).apply() }
 
+    /** Qulf ochilishidan oldin shadowing (5 ta gapni ovoz chiqarib takrorlash) ham talab qilinadi. */
+    var shadowInLock: Boolean
+        get() = sp.getBoolean("shadow_in_lock", false)
+        set(v) { sp.edit().putBoolean("shadow_in_lock", v).apply() }
+
+    /** Qulf ochilishidan oldin diktant (5 ta gapni eshitib yozish) ham talab qilinadi. */
+    var dictationInLock: Boolean
+        get() = sp.getBoolean("dictation_in_lock", false)
+        set(v) { sp.edit().putBoolean("dictation_in_lock", v).apply() }
+
     /** Qulf ochilishidan oldin bitta talaffuz mashqi (minimal juftlar eshitish testi) ham talab qilinadi. */
     var pronInLock: Boolean
         get() = sp.getBoolean("pron_in_lock", false)

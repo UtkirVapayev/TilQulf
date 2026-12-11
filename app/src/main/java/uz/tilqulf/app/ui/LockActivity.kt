@@ -212,6 +212,8 @@ private fun LockScreen(
         listOfNotNull(
             if (st.storyInLock) StoryRepository(context).next() else null,
             if (st.pronInLock) PronRepository(context).next() else null,
+            if (st.shadowInLock) EXTRA_SHADOW else null,
+            if (st.dictationInLock) EXTRA_DICTATION else null,
         )
     }
     var done by remember { mutableStateOf<LessonOutcome?>(null) }
@@ -223,6 +225,8 @@ private fun LockScreen(
     fun labelFor(i: Int): String = when {
         i > extras.lastIndex -> "📱 Telefonni ochish"
         extras[i] is MinimalSet -> "🗣️ Davom etish: Talaffuz"
+        extras[i] == EXTRA_SHADOW -> "🎙️ Davom etish: Shadowing"
+        extras[i] == EXTRA_DICTATION -> "✍️ Davom etish: Diktant"
         else -> "📚 Davom etish: Hikoya"
     }
     fun next(from: Int) {
@@ -272,6 +276,14 @@ private fun LockScreen(
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     key(current.id) { LockStory(current, labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
                 }
+                current == EXTRA_SHADOW -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    key(stage) { LockShadow(labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
+                }
+                current == EXTRA_DICTATION -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    key(stage) { LockDictation(labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
+                }
                 current is MinimalSet -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     key(current.id) { LockPron(current, labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
@@ -285,6 +297,9 @@ private fun LockScreen(
         EmergencyDialog(onDismiss = { showEmergency = false }, onUnlocked = onEmergencyUnlocked)
     }
 }
+
+private const val EXTRA_SHADOW = "shadow"
+private const val EXTRA_DICTATION = "dictation"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

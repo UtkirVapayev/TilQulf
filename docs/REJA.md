@@ -59,5 +59,6 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 - ✅ **Zamonaviy interfeys** (0.25.0) — brend palitrasi (yorugʻ/qorongʻi), yumaloq shakllar, gradientli “qahramon” karta (daraja, XP, kunlik maqsad halqasi), “Keyingi dars” kartasi, boʻlimlar plitkalari, barcha ekranlarda yagona sarlavha (orqaga/yopish ikonkasi).
 - ✅ **Qulf sozlamalari** (0.26.0) — maksimal qulf vaqtiga “Cheksiz” varianti; quvvat tugmasi bilan ekranni oʻchirish tuzatildi (qulf ekrani ekranni faqat rejalashtirilgan vaqtda yoqadi); qulfdagi qoʻshimcha bosqichlar Reading/Listening oʻrniga Hikoya va Talaffuz.
 - ✅ **Oʻrnatish muammolari** (0.27.0) — doimiy imzo kaliti (GitHub Secrets) bilan release APK, fayl nomi `NowEnglish.apk`, har versiya GitHub Releases sahifasida toʻgʻridan-toʻgʻri yuklab olish havolasi bilan.
+- ✅ **Qulfda Shadowing va Diktant** (0.28.0) — sozlamada yoqiladi: 5 ta gapni ovoz chiqarib takrorlash (mikrofon boʻlmasa tinglab oʻtish) va 5 ta gapni eshitib yozish.
 
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.
