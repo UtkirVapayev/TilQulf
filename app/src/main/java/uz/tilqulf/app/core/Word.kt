@@ -61,6 +61,9 @@ object Topics {
         "ielts" to "IELTS: AWL 1–5 (B2)",
         "ielts_c1" to "IELTS: AWL 6–10 (C1)",
         "collocations" to "Kollokatsiyalar (Band 7+)",
+        "phrasal" to "Phrasal verbs (C1)",
+        "colloc_adv" to "Akademik kollokatsiyalar (C1–C2)",
+        "idioms" to "Idiomalar (C2)",
     )
 
     val keys: Set<String> = all.map { it.first }.toSet()
@@ -75,6 +78,7 @@ object Topics {
         "B1" -> 2
         "B2" -> 3
         "C1" -> 4
-        else -> 5
+        "C2" -> 5
+        else -> 6
     }
 }

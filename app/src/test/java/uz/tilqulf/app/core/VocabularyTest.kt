@@ -24,7 +24,7 @@ class VocabularyTest {
         val (_, words) = load()
         words.forEach {
             assertTrue("nomaʼlum mavzu: ${it.topic} (${it.en})", it.topic in Topics.keys)
-            assertTrue("nomaʼlum daraja: ${it.level} (${it.en})", Topics.levelRank(it.level) < 5)
+            assertTrue("nomaʼlum daraja: ${it.level} (${it.en})", Topics.levelRank(it.level) < 6)
         }
         Topics.keys.forEach { key -> assertTrue("boʻsh mavzu: $key", words.any { it.topic == key }) }
     }

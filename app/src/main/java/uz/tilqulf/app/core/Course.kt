@@ -33,8 +33,8 @@ object Course {
         CourseLevel("A2", "A2 · Elementary", "Oddiy vaziyatlarda muloqot"),
         CourseLevel("B1", "B1 · Intermediate", "Mustaqil muloqot, akademik bogʻlovchilar"),
         CourseLevel("B2", "B2 · Upper-Intermediate", "Akademik lugʻat (AWL 1–5), kollokatsiyalar, IELTS 6–7"),
-        CourseLevel("C1", "C1 · Advanced", "Akademik lugʻat (AWL 6–10), IELTS 7.5+"),
-        CourseLevel("C2", "C2 · Proficiency", "Idiomalar, phrasal verbs, nozik uslub, IELTS 9"),
+        CourseLevel("C1", "C1 · Advanced", "AWL 6–10, phrasal verbs, akademik kollokatsiyalar, IELTS 7.5+"),
+        CourseLevel("C2", "C2 · Proficiency", "Idiomalar, Band 8–9 kollokatsiyalar, nozik uslub, IELTS 9"),
     )
 
     private val emojis = mapOf(
@@ -43,6 +43,7 @@ object Course {
         "shopping" to "🛒", "feelings" to "😊", "tech" to "💻", "academic" to "🧩",
         "ielts" to "📘", "ielts_c1" to "📕", "collocations" to "🔗",
         "greetings" to "👋", "starter" to "🌱",
+        "phrasal" to "🧗", "colloc_adv" to "🔗", "idioms" to "🎭",
     )
 
     fun levelTitle(code: String): String = levels.firstOrNull { it.code == code }?.title ?: code
@@ -189,7 +190,7 @@ class PlacementSession(
     val perLevel: Int = 6,
     val passMark: Int = 5,
 ) {
-    private val order = listOf("A1", "A2", "B1", "B2", "C1").filter { lv -> all.count { it.level == lv } >= perLevel + 3 }
+    private val order = listOf("A1", "A2", "B1", "B2", "C1", "C2").filter { lv -> all.count { it.level == lv } >= perLevel + 3 }
     private var levelIdx = 0
     private var questions: List<QuizQuestion> = LevelQuiz.questions(order[0], all, perLevel, random)
     private var qIdx = 0

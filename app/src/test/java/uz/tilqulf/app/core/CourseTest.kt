@@ -29,7 +29,7 @@ class CourseTest {
         assertTrue(units.all { it.lessons.size in 1..Course.MAX_LESSONS_PER_UNIT })
         // Darajalar tartibi: PRE → A1 → A2 → B1 → B2 → C1
         val levelOrder = units.map { it.level }.distinct()
-        assertEquals(listOf("PRE", "A1", "A2", "B1", "B2", "C1"), levelOrder)
+        assertEquals(listOf("PRE", "A1", "A2", "B1", "B2", "C1", "C2"), levelOrder)
         assertEquals("greetings", lessons.first().words.first().topic)
     }
 
@@ -69,8 +69,8 @@ class CourseTest {
     fun placement() {
         val genius = PlacementSession(words, Random(1))
         while (genius.current != null) genius.answer(genius.current!!.correct)
-        assertEquals("C1", genius.result)
-        assertEquals(listOf("A1", "A2", "B1", "B2", "C1"), genius.passed)
+        assertEquals("C2", genius.result)
+        assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), genius.passed)
 
         val beginner = PlacementSession(words, Random(2))
         var n = 0
