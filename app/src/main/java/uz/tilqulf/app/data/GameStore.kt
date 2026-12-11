@@ -26,6 +26,17 @@ class GameStore(context: Context) {
     val todayXp: Int
         get() = if (sp.getLong("xp_day", -1) == LocalDate.now().toEpochDay()) sp.getInt("xp_today", 0) else 0
 
+    /** Kunlik XP tarixi (epochDay → XP), soʻnggi 60 kun. */
+    fun dailyXp(): Map<Long, Int> = (sp.getString("xp_log", "") ?: "").split(',').mapNotNull {
+        val p = it.split(':')
+        val d = p.getOrNull(0)?.toLongOrNull()
+        val x = p.getOrNull(1)?.toIntOrNull()
+        if (d != null && x != null) d to x else null
+    }.toMap()
+
+    private fun encodeLog(log: Map<Long, Int>, today: Long): String =
+        log.filterKeys { it > today - 60 }.entries.sortedBy { it.key }.joinToString(",") { "${it.key}:${it.value}" }
+
     val unlocked: Set<String> get() = sp.getStringSet("badges", emptySet()) ?: emptySet()
 
     fun snapshot(): GameSnapshot {
@@ -65,7 +76,9 @@ class GameStore(context: Context) {
         val after = beforeXp + xp
         val afterToday = beforeToday + xp
         val goalNow = beforeToday < goal && afterToday >= goal
+        val day = LocalDate.now().toEpochDay()
         val e = sp.edit()
+            .putString("xp_log", encodeLog(dailyXp() + (day to (dailyXp()[day] ?: 0) + xp), day))
             .putInt("xp", after)
             .putInt("xp_today", afterToday)
             .putLong("xp_day", LocalDate.now().toEpochDay())

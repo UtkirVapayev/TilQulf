@@ -45,6 +45,6 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 6. ✅ **Darajalangan hikoyalar A1–B1** (0.14.0) — 11 ta hikoya (A1 4, A2 4, B1 3), har soʻzga bosib tarjima (lemma: went → go), soʻzni FSRS takrorlashga qoʻshish, abzasni 🔊 tinglash, tushunish savollari, XP va 2 nishon. Keyin: hikoyalar sonini koʻpaytirish.
 7. ✅ **Talaffuz** (0.15.0) — 12 ta minimal juft toʻplami (ship/sheep, think/sink, west/vest…, oʻzbek tilida soʻzlashuvchilar uchun), eshitish testi + gapirib tekshirish, shadowing (38 gap, A1–C1, soʻzma-soʻz natija), diktant (darajangizdagi misol gaplardan).
 8. ✅ **C1–C2 kontenti** (0.16.0) — 120 phrasal verbs (C1), 78 idioma (C2), 272 yangi akademik kollokatsiya (jami 312; C1 131 + C2 141), C2 darajasi kurs xaritasida toʻldi, darajani aniqlash testi C2 gacha.
-9. **Diagnostika** — har daraja oxirida test, 4 koʻnikma boʻyicha profil.
+9. ✅ **Diagnostika** (0.17.0) — 4 koʻnikma (lugʻat, grammatika, tinglash, oʻqish) boʻyicha moslashuvchan test va taxminiy CEFR daraja, kuchli/zaif tomon tahlili va shaxsiy tavsiyalar, natijalar tarixi, haftalik XP hisoboti (7 kunlik grafik, oʻtgan hafta bilan solishtirish).
 
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.

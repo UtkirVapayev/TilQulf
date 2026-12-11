@@ -130,6 +130,8 @@ private fun MainScreen(tick: Int) {
                 GamesHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "stories") {
                 StoriesHost(modifier = m, onExit = { aiScreen = null })
+            } else if (aiScreen == "diag") {
+                DiagnosticHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "pron") {
                 PronunciationHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "writing") {
@@ -335,6 +337,9 @@ private fun HomeTab(
             }
         }
         CourseCard(tick, onCourse)
+        FilledTonalButton(onClick = { onAi("diag") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("📊  Diagnostika va haftalik hisobot")
+        }
         OutlinedButton(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("🔁  Erkin mashq (tanlangan mavzular)")
         }
