@@ -7,7 +7,7 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md)
 
 ## Imkoniyatlar
 - 6 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, gap tuzish, gapirish (nutqni tanish).
-- SM-2 oraliqli takrorlash, chastotali lug‘at (130 ta so‘z/ibora, oʻzbekcha tarjima va misollar).
+- SM-2 oraliqli takrorlash, chastotali lug‘at (489 ta so‘z/ibora, 14 mavzu, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
 - Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
 - Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
 - Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.
@@ -38,5 +38,5 @@ adb shell dpm set-device-owner uz.tilqulf.app/.lock.AdminReceiver
 Bekor qilish: ilova ichidan Device Owner’ni olib tashlash yoki zavod sozlamalariga qaytarish.
 
 ## Lug‘atni kengaytirish
-`app/src/main/assets/words.tsv` — har qator: `inglizcha|o‘zbekcha|inglizcha misol|o‘zbekcha misol`.
+`app/src/main/assets/words.tsv` — har qator: `inglizcha|o‘zbekcha|inglizcha misol|o‘zbekcha misol|daraja|mavzu` (masalan `A2|travel`).
 Qatorlar chastota bo‘yicha tartiblangan: yuqoridagilar birinchi o‘rgatiladi.

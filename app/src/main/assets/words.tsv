@@ -1,132 +1,517 @@
 # TilQulf lugʻati — chastota boʻyicha tartiblangan (eng koʻp ishlatiladiganlari birinchi).
-# Format: inglizcha|oʻzbekcha|inglizcha misol|oʻzbekcha misol
-hello|salom|Hello, my name is Anna.|Salom, mening ismim Anna.
-thank you|rahmat|Thank you for your help.|Yordamingiz uchun rahmat.
-please|iltimos|Please sit down.|Iltimos, oʻtiring.
-yes|ha|Yes, I understand.|Ha, tushunaman.
-no|yoʻq|No, I don't know.|Yoʻq, bilmayman.
-I|men|I am a student.|Men talabaman.
-you|sen / siz|You are my friend.|Sen mening doʻstimsan.
-he|u (erkak)|He works in a bank.|U bankda ishlaydi.
-she|u (ayol)|She is a doctor.|U shifokor.
-we|biz|We live in Tashkent.|Biz Toshkentda yashaymiz.
-they|ular|They are at home.|Ular uyda.
-be|boʻlmoq|I want to be a teacher.|Men oʻqituvchi boʻlishni xohlayman.
-have|ega boʻlmoq (bor)|I have two brothers.|Mening ikkita akam bor.
-do|qilmoq|What do you do?|Siz nima ish qilasiz?
-go|bormoq|I go to school every day.|Men har kuni maktabga boraman.
-come|kelmoq|Come here, please.|Iltimos, bu yerga keling.
-see|koʻrmoq|I can see the mountains.|Men togʻlarni koʻra olaman.
-know|bilmoq|I know the answer.|Men javobni bilaman.
-want|xohlamoq|I want some water.|Men biroz suv xohlayman.
-like|yoqtirmoq|I like green tea.|Men koʻk choyni yoqtiraman.
-eat|yemoq|We eat breakfast at eight.|Biz soat sakkizda nonushta qilamiz.
-drink|ichmoq|She drinks coffee in the morning.|U ertalab qahva ichadi.
-speak|gapirmoq|Do you speak English?|Siz inglizcha gapirasizmi?
-learn|oʻrganmoq|I learn new words every day.|Men har kuni yangi soʻzlar oʻrganaman.
-read|oʻqimoq|I read a book before bed.|Men uxlashdan oldin kitob oʻqiyman.
-write|yozmoq|Write your name here.|Ismingizni shu yerga yozing.
-work|ishlamoq|My father works in a hospital.|Otam kasalxonada ishlaydi.
-live|yashamoq|Where do you live?|Siz qayerda yashaysiz?
-make|tayyorlamoq / yasamoq|My mother makes delicious plov.|Onam mazali palov tayyorlaydi.
-take|olmoq|Take an umbrella.|Soyabon oling.
-give|bermoq|Give me the book, please.|Iltimos, kitobni menga bering.
-say|aytmoq|What did he say?|U nima dedi?
-tell|aytib bermoq|Tell me about your family.|Menga oilangiz haqida aytib bering.
-ask|soʻramoq|Can I ask a question?|Savol bersam boʻladimi?
-help|yordam bermoq|Can you help me?|Menga yordam bera olasizmi?
-think|oʻylamoq|I think it is a good idea.|Menimcha, bu yaxshi gʻoya.
-understand|tushunmoq|I don't understand this word.|Men bu soʻzni tushunmayman.
-need|kerak boʻlmoq|I need your help.|Menga yordamingiz kerak.
-love|sevmoq|I love my city.|Men shahrimni sevaman.
-find|topmoq|I can't find my keys.|Kalitlarimni topa olmayapman.
-call|qoʻngʻiroq qilmoq|I will call you tonight.|Bugun kechqurun senga qoʻngʻiroq qilaman.
-buy|sotib olmoq|I want to buy a new phone.|Men yangi telefon sotib olmoqchiman.
-open|ochmoq|Open the window, please.|Iltimos, derazani oching.
-close|yopmoq|Close the door.|Eshikni yoping.
-start|boshlamoq|The lesson starts at nine.|Dars soat toʻqqizda boshlanadi.
-wait|kutmoq|Wait for me here.|Meni shu yerda kuting.
-sleep|uxlamoq|I sleep eight hours a day.|Men kuniga sakkiz soat uxlayman.
-walk|yurmoq / sayr qilmoq|We walk in the park.|Biz bogʻda sayr qilamiz.
-run|yugurmoq|He runs every morning.|U har ertalab yuguradi.
-time|vaqt|I don't have time.|Mening vaqtim yoʻq.
-day|kun|Have a nice day!|Kuningiz yaxshi oʻtsin!
-year|yil|I am twenty years old.|Men yigirma yoshdaman.
-today|bugun|Today is Monday.|Bugun dushanba.
-tomorrow|ertaga|See you tomorrow.|Ertaga koʻrishguncha.
-yesterday|kecha|I was at home yesterday.|Kecha men uyda edim.
-morning|ertalab / tong|Good morning!|Xayrli tong!
-evening|kechqurun|We watch TV in the evening.|Biz kechqurun televizor koʻramiz.
-week|hafta|I go to the gym three times a week.|Men haftasiga uch marta sport zaliga boraman.
-people|odamlar|Many people live in this city.|Bu shaharda koʻp odamlar yashaydi.
-man|erkak|The man is tall.|Erkak baland boʻyli.
-woman|ayol|The woman is reading.|Ayol kitob oʻqiyapti.
-child|bola|The child is playing.|Bola oʻynayapti.
-friend|doʻst|He is my best friend.|U mening eng yaqin doʻstim.
-family|oila|I love my family.|Men oilamni yaxshi koʻraman.
-mother|ona|My mother is a teacher.|Onam oʻqituvchi.
-father|ota|My father is at work.|Otam ishda.
-house|uy|This is my house.|Bu mening uyim.
-school|maktab|The school is near my house.|Maktab uyimga yaqin.
-city|shahar|Samarkand is a beautiful city.|Samarqand – goʻzal shahar.
-country|mamlakat|Uzbekistan is my country.|Oʻzbekiston – mening mamlakatim.
-water|suv|Can I have some water?|Menga biroz suv bera olasizmi?
-food|ovqat|The food is very tasty.|Ovqat juda mazali.
-bread|non|We buy bread every day.|Biz har kuni non sotib olamiz.
-money|pul|I don't have much money.|Menda koʻp pul yoʻq.
-book|kitob|This book is interesting.|Bu kitob qiziqarli.
-phone|telefon|My phone is on the table.|Telefonim stol ustida.
-car|mashina|His car is new.|Uning mashinasi yangi.
-door|eshik|Please close the door.|Iltimos, eshikni yoping.
-room|xona|My room is small.|Mening xonam kichik.
-street|koʻcha|I live on this street.|Men shu koʻchada yashayman.
-job|ish (lavozim)|She has a good job.|Uning yaxshi ishi bor.
-question|savol|I have a question.|Mening bir savolim bor.
-answer|javob|What is the answer?|Javob nima?
-word|soʻz|What does this word mean?|Bu soʻz nimani anglatadi?
-good|yaxshi|This is a good book.|Bu yaxshi kitob.
-bad|yomon|The weather is bad today.|Bugun havo yomon.
-big|katta|They have a big house.|Ularning katta uyi bor.
-small|kichik|I have a small cat.|Mening kichkina mushugim bor.
-new|yangi|I have a new job.|Mening yangi ishim bor.
-old|eski / qari|This is an old car.|Bu eski mashina.
-young|yosh|My sister is young.|Singlim yosh.
-happy|xursand / baxtli|I am very happy today.|Men bugun juda xursandman.
-tired|charchagan|I am tired after work.|Ishdan keyin charchaganman.
-hot|issiq|It is hot in summer.|Yozda issiq boʻladi.
-cold|sovuq|The water is cold.|Suv sovuq.
-easy|oson|English is easy!|Ingliz tili oson!
-difficult|qiyin|This exercise is difficult.|Bu mashq qiyin.
-beautiful|chiroyli / goʻzal|What a beautiful day!|Qanday chiroyli kun!
-important|muhim|Health is important.|Sogʻliq muhim.
-ready|tayyor|Are you ready?|Tayyormisiz?
-hungry|och (qorni och)|I am hungry.|Qornim och.
-fast|tez|He speaks very fast.|U juda tez gapiradi.
-slowly|sekin|Please speak slowly.|Iltimos, sekin gapiring.
-always|doim|She is always late.|U doim kechikadi.
-never|hech qachon|I never drink coffee.|Men hech qachon qahva ichmayman.
-often|tez-tez|We often go to the cinema.|Biz tez-tez kinoga boramiz.
-sometimes|baʼzan|Sometimes I cook dinner.|Baʼzan men kechki ovqat tayyorlayman.
-now|hozir|I am busy now.|Men hozir bandman.
-here|bu yerda|Your bag is here.|Sumkangiz bu yerda.
-there|u yerda|The bank is over there.|Bank ana u yerda.
-where|qayerda|Where is the station?|Bekat qayerda?
-what|nima|What is your name?|Ismingiz nima?
-who|kim|Who is that man?|U erkak kim?
-when|qachon|When does the shop open?|Doʻkon qachon ochiladi?
-why|nega / nima uchun|Why are you sad?|Nega xafasiz?
-how|qanday|How are you?|Qalaysiz?
-how much|qancha (narxi)|How much is this?|Bu qancha turadi?
-very|juda|Thank you very much.|Katta rahmat.
-with|bilan|I live with my parents.|Men ota-onam bilan yashayman.
-because|chunki|I am at home because I am ill.|Men uydaman, chunki kasalman.
-but|lekin|It is cheap but good.|U arzon, lekin yaxshi.
-before|oldin|Wash your hands before dinner.|Kechki ovqatdan oldin qoʻlingizni yuving.
-after|keyin|Call me after the lesson.|Darsdan keyin menga qoʻngʻiroq qiling.
-I'm sorry|kechirasiz / uzr|I'm sorry, I am late.|Kechirasiz, kechikdim.
-excuse me|kechirasiz (murojaat)|Excuse me, where is the metro?|Kechirasiz, metro qayerda?
-of course|albatta|Of course, I can help you.|Albatta, sizga yordam bera olaman.
-I would like|men ... xohlardim|I would like a cup of tea.|Men bir piyola choy xohlardim.
-can I|...sam boʻladimi?|Can I open the window?|Derazani ochsam boʻladimi?
-let's|keling, ... -aylik|Let's go to the park.|Keling, bogʻga boraylik.
-a lot of|koʻp|She has a lot of friends.|Uning doʻstlari koʻp.
+# Format: inglizcha|oʻzbekcha|inglizcha misol|oʻzbekcha misol|daraja|mavzu
+hello|salom|Hello, my name is Anna.|Salom, mening ismim Anna.|A1|core
+thank you|rahmat|Thank you for your help.|Yordamingiz uchun rahmat.|A1|core
+please|iltimos|Please sit down.|Iltimos, oʻtiring.|A1|core
+yes|ha|Yes, I understand.|Ha, tushunaman.|A1|core
+no|yoʻq|No, I don't know.|Yoʻq, bilmayman.|A1|core
+I|men|I am a student.|Men talabaman.|A1|core
+you|sen / siz|You are my friend.|Sen mening doʻstimsan.|A1|core
+he|u (erkak)|He works in a bank.|U bankda ishlaydi.|A1|core
+she|u (ayol)|She is a doctor.|U shifokor.|A1|core
+we|biz|We live in Tashkent.|Biz Toshkentda yashaymiz.|A1|core
+they|ular|They are at home.|Ular uyda.|A1|core
+be|boʻlmoq|I want to be a teacher.|Men oʻqituvchi boʻlishni xohlayman.|A1|core
+have|ega boʻlmoq (bor)|I have two brothers.|Mening ikkita akam bor.|A1|core
+do|qilmoq|What do you do?|Siz nima ish qilasiz?|A1|core
+go|bormoq|I go to school every day.|Men har kuni maktabga boraman.|A1|core
+come|kelmoq|Come here, please.|Iltimos, bu yerga keling.|A1|core
+see|koʻrmoq|I can see the mountains.|Men togʻlarni koʻra olaman.|A1|core
+know|bilmoq|I know the answer.|Men javobni bilaman.|A1|core
+want|xohlamoq|I want some water.|Men biroz suv xohlayman.|A1|core
+like|yoqtirmoq|I like green tea.|Men koʻk choyni yoqtiraman.|A1|core
+eat|yemoq|We eat breakfast at eight.|Biz soat sakkizda nonushta qilamiz.|A1|core
+drink|ichmoq|She drinks coffee in the morning.|U ertalab qahva ichadi.|A1|core
+speak|gapirmoq|Do you speak English?|Siz inglizcha gapirasizmi?|A1|core
+learn|oʻrganmoq|I learn new words every day.|Men har kuni yangi soʻzlar oʻrganaman.|A1|core
+read|oʻqimoq|I read a book before bed.|Men uxlashdan oldin kitob oʻqiyman.|A1|core
+write|yozmoq|Write your name here.|Ismingizni shu yerga yozing.|A1|core
+work|ishlamoq|My father works in a hospital.|Otam kasalxonada ishlaydi.|A1|core
+live|yashamoq|Where do you live?|Siz qayerda yashaysiz?|A1|core
+make|tayyorlamoq / yasamoq|My mother makes delicious plov.|Onam mazali palov tayyorlaydi.|A1|core
+take|olmoq|Take an umbrella.|Soyabon oling.|A1|core
+give|bermoq|Give me the book, please.|Iltimos, kitobni menga bering.|A1|core
+say|aytmoq|What did he say?|U nima dedi?|A1|core
+tell|aytib bermoq|Tell me about your family.|Menga oilangiz haqida aytib bering.|A1|core
+ask|soʻramoq|Can I ask a question?|Savol bersam boʻladimi?|A1|core
+help|yordam bermoq|Can you help me?|Menga yordam bera olasizmi?|A1|core
+think|oʻylamoq|I think it is a good idea.|Menimcha, bu yaxshi gʻoya.|A1|core
+understand|tushunmoq|I don't understand this word.|Men bu soʻzni tushunmayman.|A1|core
+need|kerak boʻlmoq|I need your help.|Menga yordamingiz kerak.|A1|core
+love|sevmoq|I love my city.|Men shahrimni sevaman.|A1|core
+find|topmoq|I can't find my keys.|Kalitlarimni topa olmayapman.|A1|core
+call|qoʻngʻiroq qilmoq|I will call you tonight.|Bugun kechqurun senga qoʻngʻiroq qilaman.|A1|core
+buy|sotib olmoq|I want to buy a new phone.|Men yangi telefon sotib olmoqchiman.|A1|core
+open|ochmoq|Open the window, please.|Iltimos, derazani oching.|A1|core
+close|yopmoq|Close the door.|Eshikni yoping.|A1|core
+start|boshlamoq|The lesson starts at nine.|Dars soat toʻqqizda boshlanadi.|A1|core
+wait|kutmoq|Wait for me here.|Meni shu yerda kuting.|A1|core
+sleep|uxlamoq|I sleep eight hours a day.|Men kuniga sakkiz soat uxlayman.|A1|core
+walk|yurmoq / sayr qilmoq|We walk in the park.|Biz bogʻda sayr qilamiz.|A1|core
+run|yugurmoq|He runs every morning.|U har ertalab yuguradi.|A1|core
+time|vaqt|I don't have time.|Mening vaqtim yoʻq.|A1|core
+day|kun|Have a nice day!|Kuningiz yaxshi oʻtsin!|A1|core
+year|yil|I am twenty years old.|Men yigirma yoshdaman.|A1|core
+today|bugun|Today is Monday.|Bugun dushanba.|A1|core
+tomorrow|ertaga|See you tomorrow.|Ertaga koʻrishguncha.|A1|core
+yesterday|kecha|I was at home yesterday.|Kecha men uyda edim.|A1|core
+morning|ertalab / tong|Good morning!|Xayrli tong!|A1|core
+evening|kechqurun|We watch TV in the evening.|Biz kechqurun televizor koʻramiz.|A1|core
+week|hafta|I go to the gym three times a week.|Men haftasiga uch marta sport zaliga boraman.|A1|core
+people|odamlar|Many people live in this city.|Bu shaharda koʻp odamlar yashaydi.|A1|core
+man|erkak|The man is tall.|Erkak baland boʻyli.|A1|core
+woman|ayol|The woman is reading.|Ayol kitob oʻqiyapti.|A1|core
+child|bola|The child is playing.|Bola oʻynayapti.|A1|core
+friend|doʻst|He is my best friend.|U mening eng yaqin doʻstim.|A1|core
+family|oila|I love my family.|Men oilamni yaxshi koʻraman.|A1|core
+mother|ona|My mother is a teacher.|Onam oʻqituvchi.|A1|core
+father|ota|My father is at work.|Otam ishda.|A1|core
+house|uy|This is my house.|Bu mening uyim.|A1|core
+school|maktab|The school is near my house.|Maktab uyimga yaqin.|A1|core
+city|shahar|Samarkand is a beautiful city.|Samarqand – goʻzal shahar.|A1|core
+country|mamlakat|Uzbekistan is my country.|Oʻzbekiston – mening mamlakatim.|A1|core
+water|suv|Can I have some water?|Menga biroz suv bera olasizmi?|A1|core
+food|ovqat|The food is very tasty.|Ovqat juda mazali.|A1|core
+bread|non|We buy bread every day.|Biz har kuni non sotib olamiz.|A1|core
+money|pul|I don't have much money.|Menda koʻp pul yoʻq.|A1|core
+book|kitob|This book is interesting.|Bu kitob qiziqarli.|A1|core
+phone|telefon|My phone is on the table.|Telefonim stol ustida.|A1|core
+car|mashina|His car is new.|Uning mashinasi yangi.|A1|core
+door|eshik|Please close the door.|Iltimos, eshikni yoping.|A1|core
+room|xona|My room is small.|Mening xonam kichik.|A1|core
+street|koʻcha|I live on this street.|Men shu koʻchada yashayman.|A1|core
+job|ish (lavozim)|She has a good job.|Uning yaxshi ishi bor.|A1|core
+question|savol|I have a question.|Mening bir savolim bor.|A1|core
+answer|javob|What is the answer?|Javob nima?|A1|core
+word|soʻz|What does this word mean?|Bu soʻz nimani anglatadi?|A1|core
+good|yaxshi|This is a good book.|Bu yaxshi kitob.|A1|core
+bad|yomon|The weather is bad today.|Bugun havo yomon.|A1|core
+big|katta|They have a big house.|Ularning katta uyi bor.|A1|core
+small|kichik|I have a small cat.|Mening kichkina mushugim bor.|A1|core
+new|yangi|I have a new job.|Mening yangi ishim bor.|A1|core
+old|eski / qari|This is an old car.|Bu eski mashina.|A1|core
+young|yosh|My sister is young.|Singlim yosh.|A1|core
+happy|xursand / baxtli|I am very happy today.|Men bugun juda xursandman.|A1|core
+tired|charchagan|I am tired after work.|Ishdan keyin charchaganman.|A1|core
+hot|issiq|It is hot in summer.|Yozda issiq boʻladi.|A1|core
+cold|sovuq|The water is cold.|Suv sovuq.|A1|core
+easy|oson|English is easy!|Ingliz tili oson!|A1|core
+difficult|qiyin|This exercise is difficult.|Bu mashq qiyin.|A1|core
+beautiful|chiroyli / goʻzal|What a beautiful day!|Qanday chiroyli kun!|A1|core
+important|muhim|Health is important.|Sogʻliq muhim.|A1|core
+ready|tayyor|Are you ready?|Tayyormisiz?|A1|core
+hungry|och (qorni och)|I am hungry.|Qornim och.|A1|core
+fast|tez|He speaks very fast.|U juda tez gapiradi.|A1|core
+slowly|sekin|Please speak slowly.|Iltimos, sekin gapiring.|A1|core
+always|doim|She is always late.|U doim kechikadi.|A1|core
+never|hech qachon|I never drink coffee.|Men hech qachon qahva ichmayman.|A1|core
+often|tez-tez|We often go to the cinema.|Biz tez-tez kinoga boramiz.|A1|core
+sometimes|baʼzan|Sometimes I cook dinner.|Baʼzan men kechki ovqat tayyorlayman.|A1|core
+now|hozir|I am busy now.|Men hozir bandman.|A1|core
+here|bu yerda|Your bag is here.|Sumkangiz bu yerda.|A1|core
+there|u yerda|The bank is over there.|Bank ana u yerda.|A1|core
+where|qayerda|Where is the station?|Bekat qayerda?|A1|core
+what|nima|What is your name?|Ismingiz nima?|A1|core
+who|kim|Who is that man?|U erkak kim?|A1|core
+when|qachon|When does the shop open?|Doʻkon qachon ochiladi?|A1|core
+why|nega / nima uchun|Why are you sad?|Nega xafasiz?|A1|core
+how|qanday|How are you?|Qalaysiz?|A1|core
+how much|qancha (narxi)|How much is this?|Bu qancha turadi?|A1|core
+very|juda|Thank you very much.|Katta rahmat.|A1|core
+with|bilan|I live with my parents.|Men ota-onam bilan yashayman.|A1|core
+because|chunki|I am at home because I am ill.|Men uydaman, chunki kasalman.|A1|core
+but|lekin|It is cheap but good.|U arzon, lekin yaxshi.|A1|core
+before|oldin|Wash your hands before dinner.|Kechki ovqatdan oldin qoʻlingizni yuving.|A1|core
+after|keyin|Call me after the lesson.|Darsdan keyin menga qoʻngʻiroq qiling.|A1|core
+I'm sorry|kechirasiz / uzr|I'm sorry, I am late.|Kechirasiz, kechikdim.|A1|core
+excuse me|kechirasiz (murojaat)|Excuse me, where is the metro?|Kechirasiz, metro qayerda?|A1|core
+of course|albatta|Of course, I can help you.|Albatta, sizga yordam bera olaman.|A1|core
+I would like|men ... xohlardim|I would like a cup of tea.|Men bir piyola choy xohlardim.|A1|core
+can I|...sam boʻladimi?|Can I open the window?|Derazani ochsam boʻladimi?|A1|core
+let's|keling, ... -aylik|Let's go to the park.|Keling, bogʻga boraylik.|A1|core
+a lot of|koʻp|She has a lot of friends.|Uning doʻstlari koʻp.|A1|core
+
+# --- numbers (A1) ---
+one|bir|I have one sister.|Mening bitta singlim bor.|A1|numbers
+two|ikki|We have two cats.|Bizning ikkita mushugimiz bor.|A1|numbers
+three|uch|I drink three cups of tea a day.|Men kuniga uch piyola choy ichaman.|A1|numbers
+ten|oʻn|The shop opens at ten.|Doʻkon soat oʻnda ochiladi.|A1|numbers
+hundred|yuz (100)|It costs a hundred dollars.|U yuz dollar turadi.|A1|numbers
+thousand|ming|A thousand people came.|Ming kishi keldi.|A1|numbers
+first|birinchi|This is my first day at work.|Bu mening ishdagi birinchi kunim.|A1|numbers
+last|oxirgi|This is the last question.|Bu oxirgi savol.|A1|numbers
+hour|soat (60 daqiqa)|The film is two hours long.|Film ikki soat davom etadi.|A1|numbers
+minute|daqiqa|Wait a minute, please.|Iltimos, bir daqiqa kuting.|A1|numbers
+o'clock|soat (aniq vaqt)|I wake up at seven o'clock.|Men soat yettida uygʻonaman.|A1|numbers
+early|erta|I get up early.|Men erta turaman.|A1|numbers
+late|kech|It is too late now.|Endi juda kech.|A1|numbers
+month|oy (30 kun)|I will travel next month.|Keyingi oy sayohat qilaman.|A1|numbers
+Monday|dushanba|The meeting is on Monday.|Uchrashuv dushanba kuni.|A1|numbers
+weekend|dam olish kunlari|What do you do at the weekend?|Dam olish kunlari nima qilasiz?|A1|numbers
+summer|yoz|We go to the mountains in summer.|Yozda togʻlarga boramiz.|A1|numbers
+winter|qish|It snows in winter.|Qishda qor yogʻadi.|A1|numbers
+spring|bahor|Spring is my favourite season.|Bahor – mening sevimli faslim.|A1|numbers
+autumn|kuz|Leaves fall in autumn.|Kuzda barglar toʻkiladi.|A1|numbers
+tonight|bugun kechqurun|What are you doing tonight?|Bugun kechqurun nima qilyapsiz?|A1|numbers
+soon|tez orada|I will be home soon.|Tez orada uyda boʻlaman.|A1|numbers
+already|allaqachon|I have already eaten.|Men allaqachon ovqatlandim.|A1|numbers
+still|hali ham|She is still at work.|U hali ham ishda.|A1|numbers
+yet|hali (inkor gapda)|I haven't finished yet.|Men hali tugatmadim.|A1|numbers
+ago|... oldin|I came here two years ago.|Men bu yerga ikki yil oldin kelganman.|A1|numbers
+half|yarim|I waited half an hour.|Men yarim soat kutdim.|A1|numbers
+every|har bir|I call my mother every day.|Men har kuni onamga qoʻngʻiroq qilaman.|A1|numbers
+
+# --- family (A1) ---
+brother|aka / uka|My brother lives in Samarkand.|Akam Samarqandda yashaydi.|A1|family
+sister|opa / singil|My sister is a student.|Singlim talaba.|A1|family
+son|oʻgʻil|Their son is five years old.|Ularning oʻgʻli besh yoshda.|A1|family
+daughter|qiz (farzand)|My daughter likes to draw.|Qizim rasm chizishni yaxshi koʻradi.|A1|family
+parents|ota-ona|My parents live in a village.|Ota-onam qishloqda yashaydi.|A1|family
+husband|er (turmush oʻrtoq)|Her husband is a driver.|Uning eri haydovchi.|A1|family
+wife|xotin (turmush oʻrtoq)|His wife is a nurse.|Uning xotini hamshira.|A1|family
+grandmother|buvi|My grandmother makes great bread.|Buvim ajoyib non yopadi.|A1|family
+grandfather|bobo|My grandfather is eighty.|Bobom sakson yoshda.|A1|family
+baby|chaqaloq|The baby is sleeping.|Chaqaloq uxlayapti.|A1|family
+neighbour|qoʻshni|Our neighbour is very kind.|Qoʻshnimiz juda mehribon.|A1|family
+guest|mehmon|We have guests tonight.|Bugun kechqurun bizda mehmonlar bor.|A1|family
+name|ism|My name is Aziz.|Mening ismim Aziz.|A1|family
+age|yosh (umr)|Age is just a number.|Yosh – bu shunchaki raqam.|A1|family
+married|turmush qurgan|Are you married?|Turmush qurganmisiz?|A1|family
+born|tugʻilgan|I was born in Bukhara.|Men Buxoroda tugʻilganman.|A1|family
+together|birga|We work together.|Biz birga ishlaymiz.|A1|family
+alone|yolgʻiz|She lives alone.|U yolgʻiz yashaydi.|A1|family
+meet|tanishmoq / uchrashmoq|Nice to meet you!|Tanishganimdan xursandman!|A1|family
+visit|tashrif buyurmoq|We visit our grandparents on Sunday.|Yakshanba kuni bobo-buvimiznikiga boramiz.|A1|family
+remember|eslamoq|I remember your face.|Yuzingizni eslayman.|A1|family
+forget|unutmoq|Don't forget your keys.|Kalitlaringizni unutmang.|A1|family
+person|odam / shaxs|He is a good person.|U yaxshi odam.|A1|family
+boy|oʻgʻil bola|The boy is playing football.|Bola futbol oʻynayapti.|A1|family
+girl|qiz bola|The girl is reading a book.|Qiz kitob oʻqiyapti.|A1|family
+everyone|hamma|Everyone is here.|Hamma shu yerda.|A1|family
+
+# --- home (A1) ---
+kitchen|oshxona|My mother is in the kitchen.|Onam oshxonada.|A1|home
+bedroom|yotoqxona|The bedroom is upstairs.|Yotoqxona yuqori qavatda.|A1|home
+bathroom|hammom|Where is the bathroom?|Hammom qayerda?|A1|home
+window|deraza|The window is open.|Deraza ochiq.|A1|home
+table|stol|The keys are on the table.|Kalitlar stol ustida.|A1|home
+chair|stul|Please take a chair.|Iltimos, stulga oʻtiring.|A1|home
+bed|karavot / toʻshak|I go to bed at eleven.|Men soat oʻn birda yotaman.|A1|home
+key|kalit|I lost my key.|Kalitimni yoʻqotdim.|A1|home
+wash|yuvmoq|Wash your hands, please.|Iltimos, qoʻlingizni yuving.|A1|home
+clean|tozalamoq / toza|I clean my room on Saturday.|Shanba kuni xonamni tozalayman.|A1|home
+cook|ovqat pishirmoq|Who cooks in your family?|Oilangizda kim ovqat qiladi?|A1|home
+wake up|uygʻonmoq|I wake up at six.|Men soat oltida uygʻonaman.|A1|home
+get up|oʻrindan turmoq|I get up early on weekdays.|Ish kunlari erta turaman.|A1|home
+put|qoʻymoq|Put the bag on the floor.|Sumkani polga qoʻying.|A1|home
+sit|oʻtirmoq|Sit next to me.|Yonimga oʻtiring.|A1|home
+stand|tik turmoq|Please stand here.|Iltimos, shu yerda turing.|A1|home
+watch|tomosha qilmoq|We watch films on Friday.|Juma kuni film koʻramiz.|A1|home
+listen|tinglamoq|Listen to me, please.|Iltimos, meni tinglang.|A1|home
+play|oʻynamoq|Children play in the yard.|Bolalar hovlida oʻynaydi.|A1|home
+turn on|yoqmoq|Turn on the light, please.|Iltimos, chiroqni yoqing.|A1|home
+turn off|oʻchirmoq (qurilmani)|Turn off the TV.|Televizorni oʻchiring.|A1|home
+light|chiroq / yorugʻlik|The light is too bright.|Chiroq juda yorqin.|A1|home
+floor|pol / qavat|We live on the third floor.|Biz uchinchi qavatda yashaymiz.|A1|home
+garden|bogʻ (hovlidagi)|We grow tomatoes in our garden.|Bogʻimizda pomidor oʻstiramiz.|A1|home
+clothes|kiyim|I need new clothes.|Menga yangi kiyim kerak.|A1|home
+wear|kiymoq|She wears a blue dress.|U koʻk koʻylak kiyadi.|A1|home
+shower|dush|I take a shower every morning.|Har ertalab dush qabul qilaman.|A1|home
+quiet|tinch / jim|The street is very quiet.|Koʻcha juda tinch.|A1|home
+
+# --- food (A1) ---
+breakfast|nonushta|Breakfast is ready.|Nonushta tayyor.|A1|food
+lunch|tushlik|Let's have lunch together.|Keling, birga tushlik qilaylik.|A1|food
+dinner|kechki ovqat|Dinner is at seven.|Kechki ovqat soat yettida.|A1|food
+tea|choy|Would you like some tea?|Choy ichasizmi?|A1|food
+coffee|qahva|I need a coffee.|Menga qahva kerak.|A1|food
+milk|sut|The child drinks milk.|Bola sut ichadi.|A1|food
+meat|goʻsht|I don't eat meat.|Men goʻsht yemayman.|A1|food
+rice|guruch|We need rice for plov.|Palov uchun guruch kerak.|A1|food
+egg|tuxum|I eat two eggs for breakfast.|Nonushtaga ikkita tuxum yeyman.|A1|food
+apple|olma|I eat an apple every day.|Men har kuni bitta olma yeyman.|A1|food
+fruit|meva|Uzbek fruit is very sweet.|Oʻzbek mevalari juda shirin.|A1|food
+vegetables|sabzavotlar|Eat more vegetables.|Koʻproq sabzavot yeng.|A1|food
+sugar|shakar|No sugar, please.|Shakarsiz, iltimos.|A1|food
+salt|tuz|Pass me the salt, please.|Iltimos, tuzni uzatib yuboring.|A1|food
+sweet|shirin|This melon is very sweet.|Bu qovun juda shirin.|A1|food
+delicious|mazali|The soup is delicious.|Shoʻrva mazali.|A1|food
+menu|menyu|Can I see the menu?|Menyuni koʻrsam boʻladimi?|A1|food
+order|buyurtma bermoq|Are you ready to order?|Buyurtma berishga tayyormisiz?|A1|food
+bill|hisob (restoranda)|Can we have the bill, please?|Hisobni olib kela olasizmi?|A1|food
+waiter|ofitsiant|The waiter is very polite.|Ofitsiant juda xushmuomala.|A1|food
+plate|tarelka / likopcha|Put it on the plate.|Uni tarelkaga qoʻying.|A1|food
+cup|chashka / piyola|A cup of coffee, please.|Bir chashka qahva, iltimos.|A1|food
+glass|stakan|Can I have a glass of water?|Bir stakan suv bera olasizmi?|A1|food
+thirsty|chanqagan|I am thirsty.|Chanqadim.|A1|food
+full|toʻq / toʻla|No more, thank you. I'm full.|Boshqa yoʻq, rahmat. Toʻydim.|A1|food
+restaurant|restoran|Let's go to a restaurant.|Keling, restoranga boraylik.|A1|food
+taste|tatib koʻrmoq / taʼm|Taste this soup.|Bu shoʻrvani tatib koʻring.|A1|food
+fresh|yangi (uzilgan, pishgan)|The bread is fresh.|Non yangi.|A1|food
+
+# --- travel (A2) ---
+airport|aeroport|I am going to the airport.|Men aeroportga ketyapman.|A2|travel
+ticket|chipta|I need two tickets.|Menga ikkita chipta kerak.|A2|travel
+passport|pasport|Show me your passport, please.|Iltimos, pasportingizni koʻrsating.|A2|travel
+hotel|mehmonxona|The hotel is near the station.|Mehmonxona bekat yaqinida.|A2|travel
+train|poyezd|The train leaves at nine.|Poyezd soat toʻqqizda joʻnaydi.|A2|travel
+bus|avtobus|I go to work by bus.|Ishga avtobusda boraman.|A2|travel
+taxi|taksi|Let's take a taxi.|Keling, taksiga oʻtiraylik.|A2|travel
+map|xarita|Can you show me on the map?|Xaritada koʻrsata olasizmi?|A2|travel
+left|chap|Turn left at the bank.|Bank oldidan chapga buriling.|A2|travel
+right|oʻng|Turn right here.|Shu yerdan oʻngga buriling.|A2|travel
+straight|toʻgʻriga (oldinga)|Go straight ahead.|Toʻgʻriga yuring.|A2|travel
+near|yaqin|Is there a pharmacy near here?|Bu yerga yaqin dorixona bormi?|A2|travel
+far|uzoq|Is it far from here?|Bu yerdan uzoqmi?|A2|travel
+trip|sayohat (qisqa)|Have a good trip!|Yaxshi yoʻl!|A2|travel
+travel|sayohat qilmoq|I love to travel.|Men sayohat qilishni yaxshi koʻraman.|A2|travel
+arrive|yetib kelmoq|We arrive at midnight.|Biz yarim tunda yetib kelamiz.|A2|travel
+leave|ketmoq / tark etmoq|What time do you leave?|Soat nechada ketasiz?|A2|travel
+bag|sumka|My bag is heavy.|Sumkam ogʻir.|A2|travel
+luggage|yuk / bagaj|Where can I leave my luggage?|Yukimni qayerda qoldirsam boʻladi?|A2|travel
+station|bekat / vokzal|The station is five minutes away.|Bekat besh daqiqalik yoʻlda.|A2|travel
+road|yoʻl|This road goes to the city centre.|Bu yoʻl shahar markaziga boradi.|A2|travel
+bridge|koʻprik|Walk across the bridge.|Koʻprikdan oʻting.|A2|travel
+lost|adashgan / yoʻqolgan|I am lost. Can you help me?|Adashib qoldim. Yordam bera olasizmi?|A2|travel
+visa|viza|Do I need a visa?|Menga viza kerakmi?|A2|travel
+abroad|chet elda|She works abroad.|U chet elda ishlaydi.|A2|travel
+foreign|chet / xorijiy|English is a foreign language for me.|Ingliz tili men uchun chet tili.|A2|travel
+museum|muzey|The museum is closed on Monday.|Muzey dushanba kuni yopiq.|A2|travel
+beach|plyaj / sohil|We spent a week on the beach.|Plyajda bir hafta oʻtkazdik.|A2|travel
+
+# --- work (A2) ---
+office|ofis|I work in an office.|Men ofisda ishlayman.|A2|work
+boss|boshliq|My boss is very strict.|Boshligʻim juda qattiqqoʻl.|A2|work
+colleague|hamkasb|My colleagues are friendly.|Hamkasblarim samimiy.|A2|work
+meeting|majlis / uchrashuv|The meeting starts at ten.|Majlis soat oʻnda boshlanadi.|A2|work
+salary|maosh|The salary is good.|Maosh yaxshi.|A2|work
+company|kompaniya|She works for a big company.|U katta kompaniyada ishlaydi.|A2|work
+interview|suhbat (ishga qabul)|I have a job interview tomorrow.|Ertaga ishga qabul boʻyicha suhbatim bor.|A2|work
+experience|tajriba|Do you have any experience?|Tajribangiz bormi?|A2|work
+skill|koʻnikma / mahorat|Communication is an important skill.|Muloqot – muhim koʻnikma.|A2|work
+busy|band|I am very busy today.|Bugun juda bandman.|A2|work
+free|boʻsh / bepul|Are you free tomorrow?|Ertaga boʻshmisiz?|A2|work
+finish|tugatmoq|I finish work at six.|Ishni soat oltida tugataman.|A2|work
+send|yubormoq|Please send me the file.|Iltimos, menga faylni yuboring.|A2|work
+email|elektron xat|I will send you an email.|Sizga elektron xat yuboraman.|A2|work
+plan|reja|What is the plan for today?|Bugungi reja qanday?|A2|work
+project|loyiha|We are working on a new project.|Biz yangi loyiha ustida ishlayapmiz.|A2|work
+customer|mijoz|The customer is always right.|Mijoz har doim haq.|A2|work
+doctor|shifokor|My uncle is a doctor.|Amakim shifokor.|A2|work
+teacher|oʻqituvchi|Our teacher is very patient.|Oʻqituvchimiz juda sabrli.|A2|work
+driver|haydovchi|The driver stopped the bus.|Haydovchi avtobusni toʻxtatdi.|A2|work
+engineer|muhandis|He wants to be an engineer.|U muhandis boʻlmoqchi.|A2|work
+manager|menejer / rahbar|I want to speak to the manager.|Men menejer bilan gaplashmoqchiman.|A2|work
+career|martaba|She wants a career in IT.|U IT sohasida martaba qurmoqchi.|A2|work
+earn|ishlab topmoq|How much do you earn?|Qancha ishlab topasiz?|A2|work
+deadline|oxirgi muddat|The deadline is Friday.|Oxirgi muddat – juma.|A2|work
+team|jamoa|We are a good team.|Biz yaxshi jamoamiz.|A2|work
+problem|muammo|No problem!|Muammo yoʻq!|A2|work
+decide|qaror qilmoq|I decided to learn English.|Ingliz tilini oʻrganishga qaror qildim.|A2|work
+
+# --- study (A2) ---
+student|talaba / oʻquvchi|I am a university student.|Men universitet talabasiman.|A2|study
+university|universitet|She studies at university.|U universitetda oʻqiydi.|A2|study
+lesson|dars|The lesson is very interesting.|Dars juda qiziqarli.|A2|study
+homework|uy vazifasi|Did you do your homework?|Uy vazifangizni qildingizmi?|A2|study
+exam|imtihon|I have an exam on Monday.|Dushanba kuni imtihonim bor.|A2|study
+study|oʻqimoq / oʻrganmoq|I study English every day.|Har kuni ingliz tilini oʻrganaman.|A2|study
+practice|mashq qilmoq|Practice makes perfect.|Mashq mukammallikka olib keladi.|A2|study
+mistake|xato|Everyone makes mistakes.|Hamma xato qiladi.|A2|study
+example|misol|Can you give me an example?|Misol keltira olasizmi?|A2|study
+explain|tushuntirmoq|Can you explain this rule?|Bu qoidani tushuntira olasizmi?|A2|study
+mean|anglatmoq|What does it mean?|Bu nimani anglatadi?|A2|study
+repeat|takrorlamoq|Could you repeat that, please?|Iltimos, takrorlay olasizmi?|A2|study
+pass|topshirmoq (imtihonni)|I passed the exam!|Imtihondan oʻtdim!|A2|study
+fail|yiqilmoq (imtihondan)|Don't be afraid to fail.|Muvaffaqiyatsizlikdan qoʻrqmang.|A2|study
+language|til|How many languages do you speak?|Nechta tilda gapirasiz?|A2|study
+dictionary|lugʻat (kitob)|Use a dictionary.|Lugʻatdan foydalaning.|A2|study
+sentence|gap (jumla)|Write a sentence with this word.|Bu soʻz bilan gap tuzing.|A2|study
+grammar|grammatika|English grammar is not so difficult.|Ingliz grammatikasi unchalik qiyin emas.|A2|study
+pronunciation|talaffuz|Your pronunciation is very good.|Talaffuzingiz juda yaxshi.|A2|study
+improve|yaxshilamoq|I want to improve my English.|Ingliz tilimni yaxshilamoqchiman.|A2|study
+knowledge|bilim|Knowledge is power.|Bilim – kuch.|A2|study
+library|kutubxona|I study in the library.|Men kutubxonada oʻqiyman.|A2|study
+pen|ruchka|Can I borrow your pen?|Ruchkangizni olib tursam boʻladimi?|A2|study
+notebook|daftar|Write it in your notebook.|Buni daftaringizga yozing.|A2|study
+correct|toʻgʻri (xatosiz)|Your answer is correct.|Javobingiz toʻgʻri.|A2|study
+wrong|notoʻgʻri|Sorry, that's wrong.|Kechirasiz, bu notoʻgʻri.|A2|study
+try|urinmoq / harakat qilmoq|Try again!|Yana urinib koʻring!|A2|study
+goal|maqsad|My goal is to speak English fluently.|Maqsadim – ingliz tilida ravon gapirish.|A2|study
+
+# --- health (A2) ---
+head|bosh|My head hurts.|Boshim ogʻriyapti.|A2|health
+hand|qoʻl (kaft)|Raise your hand.|Qoʻlingizni koʻtaring.|A2|health
+eye|koʻz|She has blue eyes.|Uning koʻzlari koʻk.|A2|health
+heart|yurak|My heart is beating fast.|Yuragim tez uryapti.|A2|health
+back|orqa / bel|My back hurts.|Belim ogʻriyapti.|A2|health
+stomach|oshqozon / qorin|I have a stomach ache.|Qornim ogʻriyapti.|A2|health
+ill|kasal|I feel ill today.|Bugun oʻzimni kasal his qilyapman.|A2|health
+pain|ogʻriq|I have a pain in my leg.|Oyogʻimda ogʻriq bor.|A2|health
+hurt|ogʻrimoq|Does it hurt?|Ogʻriyaptimi?|A2|health
+medicine|dori|Take this medicine twice a day.|Bu dorini kuniga ikki marta iching.|A2|health
+pharmacy|dorixona|The pharmacy is open until ten.|Dorixona soat oʻngacha ochiq.|A2|health
+hospital|kasalxona|He is in hospital.|U kasalxonada.|A2|health
+fever|isitma|The child has a fever.|Bolaning isitmasi bor.|A2|health
+a cold|shamollash|I have a cold.|Men shamolladim.|A2|health
+healthy|sogʻlom|Sport keeps you healthy.|Sport sizni sogʻlom saqlaydi.|A2|health
+exercise|jismoniy mashq qilmoq|I exercise every morning.|Har ertalab badantarbiya qilaman.|A2|health
+rest|dam olmoq|You need to rest.|Siz dam olishingiz kerak.|A2|health
+appointment|qabul (oldindan yozilish)|I have an appointment at three.|Soat uchda qabulga yozilganman.|A2|health
+feel|his qilmoq|How do you feel today?|Bugun oʻzingizni qanday his qilyapsiz?|A2|health
+better|yaxshiroq|I feel better now.|Hozir oʻzimni yaxshiroq his qilyapman.|A2|health
+worse|yomonroq|The pain is getting worse.|Ogʻriq kuchayib boryapti.|A2|health
+tooth|tish|I brush my teeth twice a day.|Tishimni kuniga ikki marta yuvaman.|A2|health
+blood|qon|The nurse took my blood.|Hamshira qonimni oldi.|A2|health
+emergency|favqulodda holat|Call 112 in an emergency.|Favqulodda holatda 112 ga qoʻngʻiroq qiling.|A2|health
+ambulance|tez yordam|Call an ambulance!|Tez yordam chaqiring!|A2|health
+weight|vazn|I want to lose weight.|Vazn yoʻqotmoqchiman.|A2|health
+diet|parhez|I am on a diet.|Men parhezdaman.|A2|health
+
+# --- shopping (A2) ---
+shop|doʻkon|The shop is closed.|Doʻkon yopiq.|A2|shopping
+market|bozor|We buy fruit at the market.|Mevani bozordan olamiz.|A2|shopping
+price|narx|The price is too high.|Narx juda baland.|A2|shopping
+cheap|arzon|This shirt is cheap.|Bu koʻylak arzon.|A2|shopping
+expensive|qimmat|The phone is too expensive.|Telefon juda qimmat.|A2|shopping
+pay|toʻlamoq|Can I pay by card?|Karta bilan toʻlasam boʻladimi?|A2|shopping
+card|karta|I forgot my card.|Kartamni unutibman.|A2|shopping
+cash|naqd pul|I only have cash.|Menda faqat naqd pul bor.|A2|shopping
+change|qaytim / oʻzgartirmoq|Keep the change.|Qaytimi sizga.|A2|shopping
+size|oʻlcham|What size do you need?|Sizga qanday oʻlcham kerak?|A2|shopping
+try on|kiyib koʻrmoq|Can I try it on?|Kiyib koʻrsam boʻladimi?|A2|shopping
+sell|sotmoq|They sell fresh bread.|Ular yangi non sotishadi.|A2|shopping
+discount|chegirma|Is there a discount?|Chegirma bormi?|A2|shopping
+receipt|chek|Can I have a receipt?|Chek bera olasizmi?|A2|shopping
+shirt|koʻylak (erkaklar)|He is wearing a white shirt.|U oq koʻylak kiygan.|A2|shopping
+shoes|poyabzal|These shoes are comfortable.|Bu poyabzal qulay.|A2|shopping
+color|rang|What color do you like?|Qaysi rang sizga yoqadi?|A2|shopping
+spend|sarflamoq|Don't spend too much money.|Koʻp pul sarflamang.|A2|shopping
+save|tejamoq / saqlamoq|I save money every month.|Har oy pul jamgʻaraman.|A2|shopping
+cost|turmoq (narxi)|How much does it cost?|U qancha turadi?|A2|shopping
+kilo|kilogramm|One kilo of apples, please.|Bir kilo olma, iltimos.|A2|shopping
+enough|yetarli|I don't have enough money.|Menda yetarli pul yoʻq.|A2|shopping
+choose|tanlamoq|Choose one, please.|Iltimos, bittasini tanlang.|A2|shopping
+gift|sovgʻa|This is a gift for you.|Bu sizga sovgʻa.|A2|shopping
+return|qaytarmoq / qaytmoq|I want to return this.|Buni qaytarmoqchiman.|A2|shopping
+online|onlayn|I buy books online.|Kitoblarni onlayn sotib olaman.|A2|shopping
+
+# --- feelings (A2) ---
+sad|gʻamgin / xafa|She looks sad today.|U bugun gʻamgin koʻrinadi.|A2|feelings
+angry|jahli chiqqan|Please don't be angry.|Iltimos, jahlingiz chiqmasin.|A2|feelings
+afraid|qoʻrqqan|I am afraid of dogs.|Men itlardan qoʻrqaman.|A2|feelings
+worried|xavotirdagi|I am worried about the exam.|Imtihon haqida xavotirdaman.|A2|feelings
+excited|hayajonlangan|I am so excited about the trip!|Sayohat haqida oʻylab juda hayajondaman!|A2|feelings
+bored|zerikkan|I am bored at home.|Uyda zerikdim.|A2|feelings
+surprised|hayron qolgan|I was surprised to see him.|Uni koʻrib hayron qoldim.|A2|feelings
+proud|faxrlangan|I am proud of you.|Siz bilan faxrlanaman.|A2|feelings
+kind|mehribon|She is very kind to everyone.|U hammaga juda mehribon.|A2|feelings
+funny|kulgili|The film was very funny.|Film juda kulgili edi.|A2|feelings
+friendly|samimiy / doʻstona|People here are friendly.|Bu yerdagi odamlar samimiy.|A2|feelings
+lazy|dangasa|Don't be lazy!|Dangasa boʻlmang!|A2|feelings
+honest|halol / rostgoʻy|He is an honest man.|U halol odam.|A2|feelings
+smart|aqlli|Your son is very smart.|Oʻgʻlingiz juda aqlli.|A2|feelings
+calm|xotirjam|Stay calm.|Xotirjam boʻling.|A2|feelings
+nervous|asabiy / hayajonda|I feel nervous before exams.|Imtihonlar oldidan asabiylashaman.|A2|feelings
+hope|umid qilmoq|I hope you are well.|Umid qilamanki, yaxshisiz.|A2|feelings
+believe|ishonmoq|I believe in you.|Men senga ishonaman.|A2|feelings
+miss|sogʻinmoq|I miss my family.|Oilamni sogʻindim.|A2|feelings
+worry|xavotirlanmoq|Don't worry!|Xavotir olmang!|A2|feelings
+smile|jilmaymoq|Smile, please!|Iltimos, jilmaying!|A2|feelings
+laugh|kulmoq|We laughed a lot.|Biz koʻp kuldik.|A2|feelings
+cry|yigʻlamoq|The baby is crying.|Chaqaloq yigʻlayapti.|A2|feelings
+enjoy|zavqlanmoq / huzur qilmoq|Enjoy your meal!|Yoqimli ishtaha!|A2|feelings
+prefer|afzal koʻrmoq|I prefer tea to coffee.|Men qahvadan koʻra choyni afzal koʻraman.|A2|feelings
+hate|yomon koʻrmoq|I hate waiting.|Kutishni yomon koʻraman.|A2|feelings
+interested|qiziqqan|I am interested in history.|Men tarixga qiziqaman.|A2|feelings
+patient|sabrli|Be patient.|Sabrli boʻling.|A2|feelings
+
+# --- nature (A1) ---
+weather|ob-havo|What's the weather like today?|Bugun ob-havo qanday?|A1|nature
+sun|quyosh|The sun is shining.|Quyosh charaqlab turibdi.|A1|nature
+rain|yomgʻir|It is raining.|Yomgʻir yogʻyapti.|A1|nature
+snow|qor|The children love snow.|Bolalar qorni yaxshi koʻradi.|A1|nature
+wind|shamol|The wind is very strong today.|Bugun shamol juda kuchli.|A1|nature
+cloud|bulut|There are no clouds in the sky.|Osmonda bulut yoʻq.|A1|nature
+sky|osmon|The sky is blue.|Osmon moviy.|A1|nature
+warm|iliq|It is warm today.|Bugun iliq.|A1|nature
+tree|daraxt|There is a big tree in our yard.|Hovlimizda katta daraxt bor.|A1|nature
+flower|gul|She likes flowers.|U gullarni yaxshi koʻradi.|A1|nature
+river|daryo|The river is very long.|Daryo juda uzun.|A1|nature
+mountain|togʻ|We climbed the mountain.|Biz togʻga chiqdik.|A1|nature
+lake|koʻl|The lake is very clean.|Koʻl juda toza.|A1|nature
+sea|dengiz|I have never seen the sea.|Men hech qachon dengizni koʻrmaganman.|A1|nature
+animal|hayvon|Which animal do you like?|Qaysi hayvonni yaxshi koʻrasiz?|A1|nature
+dog|it|The dog is barking.|It hurayapti.|A1|nature
+cat|mushuk|The cat is sleeping on the sofa.|Mushuk divanda uxlayapti.|A1|nature
+bird|qush|Birds sing in the morning.|Ertalab qushlar sayraydi.|A1|nature
+horse|ot (hayvon)|He rides a horse.|U ot minadi.|A1|nature
+desert|choʻl|The Kyzylkum is a big desert.|Qizilqum – katta choʻl.|A1|nature
+earth|Yer (sayyora)|The Earth goes around the Sun.|Yer Quyosh atrofida aylanadi.|A1|nature
+air|havo|The air is fresh in the mountains.|Togʻda havo toza.|A1|nature
+star|yulduz|Look at the stars!|Yulduzlarga qarang!|A1|nature
+moon|oy (osmondagi)|The moon is beautiful tonight.|Bugun oy juda goʻzal.|A1|nature
+season|fasl|Which season do you like?|Qaysi faslni yoqtirasiz?|A1|nature
+village|qishloq|My grandparents live in a village.|Bobo-buvim qishloqda yashaydi.|A1|nature
+grow|oʻsmoq / oʻstirmoq|Cotton grows in Uzbekistan.|Oʻzbekistonda paxta oʻsadi.|A1|nature
+nature|tabiat|I love nature.|Men tabiatni sevaman.|A1|nature
+
+# --- tech (A2) ---
+computer|kompyuter|I work on a computer.|Kompyuterda ishlayman.|A2|tech
+internet|internet|The internet is slow today.|Bugun internet sekin.|A2|tech
+message|xabar|I sent you a message.|Senga xabar yubordim.|A2|tech
+password|parol|Don't tell anyone your password.|Parolingizni hech kimga aytmang.|A2|tech
+download|yuklab olmoq|Download the app.|Ilovani yuklab oling.|A2|tech
+app|ilova|This app helps me learn English.|Bu ilova menga ingliz tilini oʻrganishga yordam beradi.|A2|tech
+screen|ekran|The screen is broken.|Ekran singan.|A2|tech
+battery|batareya|My battery is low.|Batareyam kam qoldi.|A2|tech
+charge|quvvatlamoq|I need to charge my phone.|Telefonimni quvvatlashim kerak.|A2|tech
+search|qidirmoq|Search for it on the internet.|Buni internetdan qidiring.|A2|tech
+click|bosmoq (tugmani)|Click here.|Shu yerni bosing.|A2|tech
+video|video|Watch this video.|Bu videoni koʻring.|A2|tech
+photo|surat|Can you take a photo of us?|Bizni suratga olib bera olasizmi?|A2|tech
+camera|kamera|My phone has a good camera.|Telefonimning kamerasi yaxshi.|A2|tech
+website|veb-sayt|Visit our website.|Veb-saytimizga kiring.|A2|tech
+account|akkaunt / hisob|Create a new account.|Yangi akkaunt yarating.|A2|tech
+update|yangilamoq|Update your phone.|Telefoningizni yangilang.|A2|tech
+delete|oʻchirmoq (faylni)|Delete this photo.|Bu suratni oʻchiring.|A2|tech
+file|fayl|Open the file.|Faylni oching.|A2|tech
+type|yozmoq (klaviaturada)|I can type fast.|Men tez yoza olaman.|A2|tech
+connect|ulamoq|Connect to the Wi-Fi.|Wi-Fi ga ulaning.|A2|tech
+network|tarmoq|The network is not working.|Tarmoq ishlamayapti.|A2|tech
+data|maʼlumot|Your data is safe.|Maʼlumotlaringiz xavfsiz.|A2|tech
+software|dasturiy taʼminot|He writes software.|U dasturiy taʼminot yozadi.|A2|tech
+robot|robot|Robots can do many jobs.|Robotlar koʻp ishlarni bajara oladi.|A2|tech
+artificial intelligence|sunʼiy intellekt|Artificial intelligence is changing the world.|Sunʼiy intellekt dunyoni oʻzgartirmoqda.|A2|tech
+
+# --- academic (B1) ---
+however|biroq|It is cheap. However, the quality is low.|U arzon. Biroq sifati past.|B1|academic
+although|garchi ... boʻlsa ham|Although it was raining, we went out.|Yomgʻir yogʻayotgan boʻlsa ham, tashqariga chiqdik.|B1|academic
+therefore|shuning uchun|He was ill, therefore he stayed at home.|U kasal edi, shuning uchun uyda qoldi.|B1|academic
+increase|oshmoq / koʻpaymoq|Prices increased last year.|Oʻtgan yili narxlar oshdi.|B1|academic
+decrease|kamaymoq|The number of tourists decreased.|Sayyohlar soni kamaydi.|B1|academic
+compare|solishtirmoq|Compare these two graphs.|Bu ikki grafikni solishtiring.|B1|academic
+opinion|fikr|In my opinion, it is a good idea.|Mening fikrimcha, bu yaxshi gʻoya.|B1|academic
+advantage|afzallik|Living in a city has many advantages.|Shaharda yashashning koʻp afzalliklari bor.|B1|academic
+disadvantage|kamchilik|What are the disadvantages?|Kamchiliklari nimada?|B1|academic
+reason|sabab|What is the reason?|Sabab nima?|B1|academic
+result|natija|The results were good.|Natijalar yaxshi boʻldi.|B1|academic
+develop|rivojlantirmoq|Reading develops your mind.|Oʻqish aqlingizni rivojlantiradi.|B1|academic
+environment|atrof-muhit|We must protect the environment.|Biz atrof-muhitni himoya qilishimiz kerak.|B1|academic
+society|jamiyat|Technology changes society.|Texnologiya jamiyatni oʻzgartiradi.|B1|academic
+government|hukumat|The government built new schools.|Hukumat yangi maktablar qurdi.|B1|academic
+research|tadqiqot|Research shows that sleep is important.|Tadqiqotlar uyqu muhimligini koʻrsatadi.|B1|academic
+effect|taʼsir|Stress has a bad effect on health.|Stress sogʻliqqa yomon taʼsir qiladi.|B1|academic
+solution|yechim|We need to find a solution.|Biz yechim topishimiz kerak.|B1|academic
+agree|rozi boʻlmoq|I completely agree with you.|Siz bilan butunlay roziman.|B1|academic
+disagree|qoʻshilmaslik|I disagree with this idea.|Bu gʻoyaga qoʻshilmayman.|B1|academic
+benefit|foyda|Exercise has many benefits.|Jismoniy mashqning koʻp foydasi bor.|B1|academic
+significant|sezilarli / muhim|There was a significant change.|Sezilarli oʻzgarish boʻldi.|B1|academic
+probably|ehtimol|It will probably rain tomorrow.|Ertaga ehtimol yomgʻir yogʻadi.|B1|academic
+especially|ayniqsa|I like fruit, especially apples.|Mevani yaxshi koʻraman, ayniqsa olmani.|B1|academic
+instead of|... oʻrniga|Drink water instead of soda.|Gazli ichimlik oʻrniga suv iching.|B1|academic
+according to|... ga koʻra|According to the report, sales grew.|Hisobotga koʻra, sotuvlar oʻsdi.|B1|academic
+in conclusion|xulosa qilib aytganda|In conclusion, education is the key to success.|Xulosa qilib aytganda, taʼlim – muvaffaqiyat kaliti.|B1|academic
+for example|masalan|Many fruits, for example apricots, grow here.|Bu yerda koʻp mevalar, masalan, oʻrik oʻsadi.|B1|academic
+on the other hand|boshqa tomondan|On the other hand, it is expensive.|Boshqa tomondan, u qimmat.|B1|academic
+population|aholi|The population of Tashkent is about three million.|Toshkent aholisi taxminan uch million.|B1|academic

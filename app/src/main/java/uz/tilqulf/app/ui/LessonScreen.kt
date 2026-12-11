@@ -74,7 +74,7 @@ fun LessonHost(modifier: Modifier = Modifier, onComplete: (LessonSession) -> Uni
         val micGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
         LessonSession(
-            plan = repo.plan(AppSettings(context).newWordsPerSession),
+            plan = AppSettings(context).let { repo.plan(it.newWordsPerSession, it.topics) },
             allWords = repo.words,
             speakingEnabled = micGranted && listener.available,
         )

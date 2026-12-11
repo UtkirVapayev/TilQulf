@@ -19,6 +19,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -229,7 +231,7 @@ private fun HomeTab(tick: Int, onPractice: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun ScheduleTab() {
     val context = LocalContext.current
@@ -240,6 +242,8 @@ private fun ScheduleTab() {
     var maxLock by remember { mutableIntStateOf(settings.maxLockMinutes) }
     var skipRecent by remember { mutableIntStateOf(settings.skipIfRecentMinutes) }
     var pin by remember { mutableStateOf(settings.pin) }
+    var topics by remember { mutableStateOf(settings.topics) }
+    val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
 
     Column(
@@ -296,6 +300,32 @@ private fun ScheduleTab() {
             onValueChangeFinished = { settings.newWordsPerSession = newWords.toInt() },
             valueRange = 3f..10f,
             steps = 6,
+        )
+
+        Text("Mavzular (yangi soʻzlar shulardan olinadi)", style = MaterialTheme.typography.titleMedium)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            topicProgress.forEach { tp ->
+                val selected = tp.key in topics
+                FilterChip(
+                    selected = selected,
+                    onClick = {
+                        val next = if (selected) topics - tp.key else topics + tp.key
+                        if (next.isNotEmpty()) {
+                            topics = next
+                            settings.topics = next
+                        }
+                    },
+                    label = { Text("${tp.label} ${tp.learned}/${tp.total}") },
+                )
+            }
+        }
+        Text(
+            "Soʻzlar avval oson darajadan (A1 → A2 → B1) beriladi. Takrorlashlar mavzudan qatʼi nazar davom etadi.",
+            style = MaterialTheme.typography.bodySmall,
         )
 
         Text("Maksimal qulf vaqti (xavfsizlik uchun)", style = MaterialTheme.typography.titleMedium)

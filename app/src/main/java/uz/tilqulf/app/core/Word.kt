@@ -6,21 +6,66 @@ data class Word(
     val uz: String,
     val exampleEn: String,
     val exampleUz: String,
+    val level: String = "A1",
+    val topic: String = Topics.CORE,
 ) {
     /** Progress saqlash uchun barqaror kalit. */
     val id: String get() = en.lowercase()
 }
 
 object WordParser {
-    /** Format: `en|uz|example_en|example_uz`, `#` bilan boshlangan qatorlar izoh. */
+    /**
+     * Format: `en|uz|example_en|example_uz|daraja|mavzu` (oxirgi ikkitasi ixtiyoriy),
+     * `#` bilan boshlangan qatorlar izoh.
+     */
     fun parse(text: String): List<Word> = text.lineSequence()
         .map { it.trim() }
         .filter { it.isNotEmpty() && !it.startsWith("#") }
         .mapNotNull { line ->
             val p = line.split('|').map { it.trim() }
             if (p.size < 4 || p.take(4).any { it.isEmpty() }) null
-            else Word(p[0], p[1], p[2], p[3])
+            else Word(
+                p[0], p[1], p[2], p[3],
+                level = p.getOrNull(4)?.takeIf { it.isNotEmpty() } ?: "A1",
+                topic = p.getOrNull(5)?.takeIf { it.isNotEmpty() } ?: Topics.CORE,
+            )
         }
         .distinctBy { it.id }
         .toList()
+}
+
+object Topics {
+    const val CORE = "core"
+
+    /** Mavzu kaliti → oʻzbekcha nomi (koʻrsatish tartibida). */
+    val all: List<Pair<String, String>> = listOf(
+        CORE to "Asosiy",
+        "numbers" to "Raqamlar va vaqt",
+        "family" to "Oila va odamlar",
+        "home" to "Uy va kundalik hayot",
+        "food" to "Ovqat va restoran",
+        "nature" to "Tabiat va ob-havo",
+        "travel" to "Sayohat va shahar",
+        "work" to "Ish va kasb",
+        "study" to "Taʼlim",
+        "health" to "Sogʻliq",
+        "shopping" to "Xarid va pul",
+        "feelings" to "His-tuygʻular",
+        "tech" to "Texnologiya",
+        "academic" to "Akademik (IELTS)",
+    )
+
+    val keys: Set<String> = all.map { it.first }.toSet()
+
+    fun label(key: String): String = all.firstOrNull { it.first == key }?.second ?: key
+
+    /** CEFR darajasi tartibi: yengildan qiyinga. */
+    fun levelRank(level: String): Int = when (level.uppercase()) {
+        "A1" -> 0
+        "A2" -> 1
+        "B1" -> 2
+        "B2" -> 3
+        "C1" -> 4
+        else -> 5
+    }
 }

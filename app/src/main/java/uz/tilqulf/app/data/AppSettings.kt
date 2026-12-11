@@ -2,6 +2,7 @@ package uz.tilqulf.app.data
 
 import android.content.Context
 import uz.tilqulf.app.core.TimeUtil
+import uz.tilqulf.app.core.Topics
 
 class AppSettings(context: Context) {
     private val sp = context.applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -34,6 +35,12 @@ class AppSettings(context: Context) {
     var pin: String
         get() = sp.getString("pin", "") ?: ""
         set(v) { sp.edit().putString("pin", v).apply() }
+
+    /** Yangi soʻzlar olinadigan mavzular. */
+    var topics: Set<String>
+        get() = (sp.getStringSet("topics", null) ?: Topics.keys).filter { it in Topics.keys }.toSet()
+            .ifEmpty { Topics.keys }
+        set(v) { sp.edit().putStringSet("topics", v).apply() }
 
     var scheduledCodes: Set<String>
         get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()

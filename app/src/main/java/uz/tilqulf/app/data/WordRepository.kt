@@ -5,6 +5,7 @@ import uz.tilqulf.app.core.CardState
 import uz.tilqulf.app.core.LessonPlan
 import uz.tilqulf.app.core.LessonPlanner
 import uz.tilqulf.app.core.Sm2
+import uz.tilqulf.app.core.Topics
 import uz.tilqulf.app.core.Word
 import uz.tilqulf.app.core.WordParser
 
@@ -20,8 +21,23 @@ class WordRepository(context: Context) {
         CardState.decode(v as? String)?.let { k to it }
     }.toMap()
 
-    fun plan(newCount: Int, maxReviews: Int = 15, now: Long = System.currentTimeMillis()): LessonPlan =
-        LessonPlanner.plan(words, states(), now, newCount, maxReviews)
+    fun plan(
+        newCount: Int,
+        topics: Set<String>? = null,
+        maxReviews: Int = 15,
+        now: Long = System.currentTimeMillis(),
+    ): LessonPlan = LessonPlanner.plan(words, states(), now, newCount, maxReviews, topics = topics)
+
+    data class TopicProgress(val key: String, val label: String, val learned: Int, val total: Int)
+
+    fun topicProgress(): List<TopicProgress> {
+        val st = states()
+        val byTopic = words.groupBy { it.topic }
+        return Topics.all.mapNotNull { (key, label) ->
+            val list = byTopic[key] ?: return@mapNotNull null
+            TopicProgress(key, label, list.count { it.id in st }, list.size)
+        }
+    }
 
     fun saveResults(results: List<Pair<Word, Int>>, now: Long = System.currentTimeMillis()) {
         val current = states()

@@ -42,7 +42,7 @@ data class LessonPlan(val newWords: List<Word>, val reviewWords: List<Word>) {
 object LessonPlanner {
     /**
      * Darsga soʻz tanlash: avval muddati kelgan takrorlashlar (eng eskisi birinchi),
-     * keyin chastota roʻyxati boʻyicha yangi soʻzlar.
+     * keyin tanlangan mavzulardan daraja va chastota boʻyicha yangi soʻzlar.
      */
     fun plan(
         all: List<Word>,
@@ -51,11 +51,15 @@ object LessonPlanner {
         newCount: Int,
         maxReviews: Int,
         random: Random = Random.Default,
+        topics: Set<String>? = null,
     ): LessonPlan {
         val due = all.filter { w -> states[w.id]?.let { it.dueAt <= now } == true }
             .sortedBy { states.getValue(it.id).dueAt }
             .take(maxReviews)
-        val fresh = all.filter { it.id !in states }.take(newCount)
+        // Yangi soʻzlar: tanlangan mavzulardan, avval oson daraja (A1 → A2 → B1), daraja ichida chastota tartibi.
+        val fresh = all.filter { it.id !in states && (topics.isNullOrEmpty() || it.topic in topics) }
+            .sortedBy { Topics.levelRank(it.level) }
+            .take(newCount)
         if (due.isNotEmpty() || fresh.isNotEmpty()) return LessonPlan(fresh, due)
         // Hamma soʻz oʻrganilgan va hech biri muddati kelmagan: tasodifiy mustahkamlash.
         val learned = all.filter { it.id in states }.shuffled(random)

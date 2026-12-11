@@ -58,6 +58,23 @@ class CoreTest {
         assertEquals(words.subList(2, 7), plan.newWords)
     }
 
+    @Test fun parserReadsLevelAndTopic() {
+        val w = WordParser.parse("a|b|c|d|B1|travel\nx|y|z|w")
+        assertEquals("B1", w[0].level); assertEquals("travel", w[0].topic)
+        assertEquals("A1", w[1].level); assertEquals(Topics.CORE, w[1].topic)
+    }
+
+    @Test fun plannerFiltersTopicsAndSortsByLevel() {
+        val list = listOf(
+            Word("hard", "q", "e", "u", "B1", "travel"),
+            Word("food1", "q", "e", "u", "A1", "food"),
+            Word("easy", "q", "e", "u", "A1", "travel"),
+            Word("mid", "q", "e", "u", "A2", "travel"),
+        )
+        val plan = LessonPlanner.plan(list, emptyMap(), 0, newCount = 10, maxReviews = 5, topics = setOf("travel"))
+        assertEquals(listOf("easy", "mid", "hard"), plan.newWords.map { it.en })
+    }
+
     @Test fun plannerFallbackWhenNothingDue() {
         val states = words.associate { it.id to CardState(3, 20, 2.5, Long.MAX_VALUE, 0) }
         val plan = LessonPlanner.plan(words, states, now = 100, newCount = 5, maxReviews = 10, random = Random(1))

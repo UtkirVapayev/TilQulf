@@ -39,7 +39,8 @@ ui/     — MainActivity (Bosh sahifa / Jadval / Ruxsatlar / Mashq), LockActivit
 
 ## 4. Bosqichlar
 - [x] **1-bosqich (MVP)**: yadro mantiq + testlar, 130 ta so‘z/ibora, 6 xil mashq, qulf mexanizmi, jadval, ruxsatlar, statistika, CI.
-- [ ] **2-bosqich**: lug‘atni 2000+ so‘zga kengaytirish (A1→B1), mavzular bo‘yicha (sayohat, ish, IELTS); Room bazasi.
+- [x] **2-bosqich (qisman)**: lug‘at 489 ta so‘zga kengaytirildi, 14 mavzu va CEFR darajalari (A1→B1), mavzu tanlash, oson→qiyin tartib.
+- [ ] **2b**: lug‘atni 2000+ so‘zga yetkazish; Room bazasi.
 - [ ] **3-bosqich**: FSRS algoritmi (SM-2 dan ~20–30% samaraliroq), adaptiv qiyinlik, haftalik jadval (kunlar bo‘yicha).
 - [ ] **4-bosqich**: grammatika mini-darslari, qisqa audio-hikoyalar (comprehensible input), dialog-mashqlar.
 - [ ] **5-bosqich**: AI suhbatdosh (gapirish amaliyoti, xatolarni tushuntirish), talaffuz baholash.
