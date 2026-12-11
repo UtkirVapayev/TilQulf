@@ -1,11 +1,77 @@
-# NowEnglish — darajalangan hikoyalar (graded readers) A1–B1.
+# NowEnglish — darajalangan hikoyalar (graded readers) A1–B2.
 #   === id               — hikoya
-#   level: A1 / A2 / B1   title: nomi (inglizcha)   uz: nomi (oʻzbekcha)   emoji:
+#   level: A1 / A2 / B1 / B2   title: nomi (inglizcha)   uz: nomi (oʻzbekcha)   emoji:
 #   p: abzas matni
 #   q: savol | toʻgʻri javob | variant ;; variant ;; variant | izoh
 #   gloss: soʻz | tarjima — shu hikoyadagi lugʻatda yoʻq soʻzlar uchun
 # @gloss soʻz | tarjima — barcha hikoyalar uchun umumiy izohlar (yordamchi soʻzlar va h.k.)
 
+@gloss something | nimadir
+@gloss different | boshqacha, turli
+@gloss holidays | taʼtil
+@gloss group | guruh
+@gloss simple | oddiy
+@gloss story | hikoya
+@gloss stories | hikoyalar
+@gloss realised | angladi (realise)
+@gloss more | koʻproq
+@gloss than | …dan (qiyoslash)
+@gloss even | hatto
+@gloss end | oxir; tugamoq
+@gloss ended | tugadi
+@gloss become | boʻlmoq (aylanmoq)
+@gloss test | test, sinov
+@gloss memorise | yodlamoq
+@gloss switched | (yoqdi/oʻchirdi) switch on/off
+@gloss favourite | sevimli
+@gloss life | hayot
+@gloss later | keyinroq
+@gloss high | yuqori
+@gloss place | joy
+@gloss discussion | muhokama, suhbat
+@gloss café | kafe
+@gloss around | atrofida
+@gloss way | yoʻl; usul
+@gloss part | qism
+@gloss set | belgiladi; (set off — yoʻlga chiqdi)
+@gloss amazing | ajoyib
+@gloss hurry | shoshilmoq
+@gloss stay | qolmoq
+@gloss away | uzoqda (stay away — yaqinlashmaslik)
+@gloss little | ozgina; kichik
+@gloss world | dunyo
+@gloss depended | bogʻliq edi (depend on)
+@gloss turned | aylandi (turn into)
+@gloss human | inson
+@gloss activity | faoliyat
+@gloss as | sifatida; …gan sari
+@gloss reached | yetib bordi
+@gloss strong | kuchli
+@gloss carry | olib ketmoq
+@gloss across | boʻylab
+@gloss extreme | keskin, haddan tashqari
+@gloss again | yana
+@gloss reduce | kamaytirmoq
+@gloss large | katta
+@gloss carefully | diqqat bilan
+@gloss environmental | ekologik
+@gloss health | sogʻliq
+@gloss seemed | tuyuldi
+@gloss traffic | transport harakati, tirbandlik
+@gloss night | tun
+@gloss happen | sodir boʻlmoq
+@gloss space | joy, makon
+@gloss other | boshqa
+@gloss each | har bir (each other — bir-biri)
+@gloss perfect | mukammal
+@gloss science | fan, ilm
+@gloss less | kamroq
+@gloss accuracy | aniqlik
+@gloss achievement | yutuq
+@gloss bank | bank
+@gloss real | haqiqiy
+@gloss able | qodir (be able to — …a olmoq)
+@gloss service | xizmat
 @gloss is | -dir (to be: he/she/it)
 @gloss am | -man (to be: I)
 @gloss are | -miz/-siz/-dir (to be: you/we/they)
@@ -507,3 +573,472 @@ gloss: taught | oʻrgatdi (teach)
 gloss: rice | guruch
 gloss: onions | piyozlar
 gloss: carrots | sabzilar
+
+=== b1-volunteer
+level: B1
+emoji: 🤝
+title: A Summer of Volunteering
+uz: Koʻngillilik bilan oʻtgan yoz
+p: Last summer, Javlon decided to do something different. Instead of spending the holidays at home playing computer games, he joined a group of volunteers who helped elderly people in his neighbourhood.
+p: At first, he was nervous. He didn't know what to say to strangers, and he was afraid that they would not trust him. But the leader of the group, a cheerful woman called Dilnoza, encouraged him and gave him simple tasks.
+p: Every morning, Javlon went shopping for an old man named Rustam aka, who couldn't walk far. He also helped a retired teacher tidy her garden and fix a broken shelf. Slowly, he began to enjoy the work.
+p: The elderly people told him stories about their childhood, the war and how the city had changed. Javlon realised that he was learning more from them than from any book. He even wrote some of their stories down.
+p: When the summer ended, Javlon felt proud and grateful. He had made new friends of all ages, and he had become more confident. Now he volunteers every Saturday, and he has persuaded two of his classmates to join him.
+q: What did Javlon usually do in the holidays before? | Played computer games at home | Played computer games at home ;; Worked in a shop ;; Travelled abroad | “Instead of spending the holidays at home playing computer games…”
+q: Why was he nervous at first? | He didn't know what to say to strangers | He didn't know what to say to strangers ;; He was ill ;; The work was too hard | “He didn't know what to say to strangers…”
+q: What did he do for Rustam aka? | He went shopping for him | He went shopping for him ;; He cooked dinner ;; He drove his car | “…went shopping for an old man named Rustam aka…”
+q: What did Javlon learn from the elderly people? | Stories about the past | Stories about the past ;; How to repair cars ;; A new language | “…told him stories about their childhood…”
+q: What does Javlon do now? | He volunteers every Saturday | He volunteers every Saturday ;; He works as a teacher ;; He plays games again | “Now he volunteers every Saturday…”
+gloss: aka | aka (hurmat bilan murojaat)
+gloss: Javlon | Javlon (ism)
+gloss: Dilnoza | Dilnoza (ism)
+gloss: Rustam | Rustam (ism)
+gloss: leader | rahbar
+gloss: slowly | asta-sekin
+gloss: wrote | yozdi (write)
+gloss: ages | yoshlar
+gloss: called | ismli
+gloss: named | ismli
+gloss: began | boshladi (begin)
+gloss: made | qildi; orttirdi (make)
+
+=== b1-exam
+level: B1
+emoji: 📝
+title: The Day Before the Exam
+uz: Imtihondan bir kun oldin
+p: Malika had an important exam the next morning. It was the final test of her English course, and she needed a good mark to get a certificate. She had revised for weeks, but she still felt anxious.
+p: In the afternoon, she tried to memorise a list of difficult words, but she couldn't concentrate. Every few minutes, she checked her phone. Notifications kept appearing: messages from friends, videos, news.
+p: Finally, she switched off her phone and put it in a drawer. Then she made a simple plan: one hour of reading practice, a short break, one hour of listening, and then a walk outside. She followed the plan, and for the first time that day, she felt calm.
+p: In the evening, her mother cooked her favourite dish and reminded her that one exam was not the most important thing in life. Malika laughed and felt much more relaxed. She went to bed early and slept for eight hours.
+p: The next morning, she read every question carefully and didn't panic when she couldn't answer one of them. A week later, the results came: she had passed with a high mark. Her teacher wrote, "Your effort was impressive. Well done!"
+q: Why was the exam important for Malika? | She needed a certificate | She needed a certificate ;; She wanted a new job ;; Her parents asked her | “…she needed a good mark to get a certificate.”
+q: Why couldn't she concentrate? | Her phone kept distracting her | Her phone kept distracting her ;; It was too noisy ;; She was hungry | “Every few minutes, she checked her phone.”
+q: What did she do with her phone? | She switched it off | She switched it off ;; She gave it to her mother ;; She broke it | “…she switched off her phone and put it in a drawer.”
+q: What did her mother remind her? | One exam is not the most important thing in life | One exam is not the most important thing in life ;; She must study all night ;; She should eat less | “…one exam was not the most important thing in life.”
+q: What was the result? | She passed with a high mark | She passed with a high mark ;; She failed ;; She didn't take the exam | “…she had passed with a high mark.”
+gloss: Malika | Malika (ism)
+gloss: revised | takrorlagan (revise)
+gloss: list | roʻyxat
+gloss: difficult | qiyin
+gloss: kept | toʻxtovsiz …averdi (keep)
+gloss: appearing | paydo boʻlayotgan
+gloss: break | tanaffus
+gloss: walk | sayr
+gloss: outside | tashqarida
+gloss: followed | amal qildi
+gloss: panic | vahimaga tushmoq
+gloss: carefully | diqqat bilan
+gloss: laughed | kuldi
+gloss: slept | uxladi (sleep)
+gloss: wrote | yozdi (write)
+gloss: well | yaxshi
+gloss: done | bajarilgan (do)
+gloss: came | keldi (come)
+gloss: read | oʻqidi
+gloss: put | qoʻydi
+gloss: went | bordi (go)
+gloss: felt | his qildi (feel)
+gloss: made | tuzdi (make)
+
+=== b1-market
+level: B1
+emoji: 🧺
+title: A Morning at Chorsu Bazaar
+uz: Chorsu bozorida bir tong
+p: Emma, a student from Canada, was spending a month in Tashkent. Her Uzbek host family invited her to go shopping with them at Chorsu Bazaar, one of the oldest and biggest markets in Central Asia.
+p: The market was crowded and noisy. Sellers were shouting prices, and the smell of fresh bread and spices was everywhere. Emma had never seen so many kinds of dried fruit, nuts and vegetables in one place.
+p: Her host mother, Nodira opa, showed her how to bargain. "Never pay the first price," she whispered. Emma tried it at a stall selling colourful plates. The seller asked for a hundred thousand soums, but after a friendly discussion, she bought two plates for one hundred and twenty thousand.
+p: Later, they stopped at a small café and ate hot samsa with green tea. An old seller sitting next to them asked Emma where she was from. When she answered in Uzbek, everyone around them smiled and clapped.
+p: On the way home, Emma realised that she had not just bought souvenirs. She had experienced a part of Uzbek culture that no guidebook could fully describe. She decided to come back every weekend until the end of her stay.
+q: Where was Emma from? | Canada | Canada ;; England ;; Australia | “Emma, a student from Canada…”
+q: What was the market like? | Crowded and noisy | Crowded and noisy ;; Quiet and empty ;; Small and modern | “The market was crowded and noisy.”
+q: What did Nodira opa teach her? | How to bargain | How to bargain ;; How to cook plov ;; How to count money | “…showed her how to bargain.”
+q: Why did people smile and clap? | Emma answered in Uzbek | Emma answered in Uzbek ;; Emma sang a song ;; Emma paid too much | “When she answered in Uzbek, everyone around them smiled and clapped.”
+q: What did Emma decide? | To come back every weekend | To come back every weekend ;; To leave Tashkent early ;; To open a shop | “She decided to come back every weekend…”
+gloss: Emma | Emma (ism)
+gloss: Canada | Kanada
+gloss: Tashkent | Toshkent
+gloss: Uzbek | oʻzbek; oʻzbekcha
+gloss: Chorsu | Chorsu (Toshkentdagi bozor)
+gloss: Bazaar | bozor
+gloss: Central | Markaziy
+gloss: Asia | Osiyo
+gloss: Nodira | Nodira (ism)
+gloss: opa | opa (hurmat bilan murojaat)
+gloss: noisy | shovqinli
+gloss: sellers | sotuvchilar
+gloss: seller | sotuvchi
+gloss: shouting | baqirayotgan
+gloss: smell | hid
+gloss: spices | ziravorlar
+gloss: everywhere | hamma joyda
+gloss: kinds | turlar
+gloss: dried | quritilgan
+gloss: nuts | yongʻoqlar
+gloss: whispered | pichirladi
+gloss: stall | rasta, peshtaxta
+gloss: colourful | rang-barang
+gloss: plates | likopchalar
+gloss: soums | soʻm
+gloss: samsa | somsa
+gloss: sitting | oʻtirgan
+gloss: clapped | qarsak chaldi
+gloss: experienced | his qildi, boshdan kechirdi
+gloss: guidebook | yoʻlboshlovchi kitob
+gloss: fully | toʻliq
+gloss: stay | qolish muddati
+gloss: until | …gacha
+gloss: bought | sotib oldi (buy)
+gloss: seen | koʻrgan (see)
+gloss: ate | yedi (eat)
+gloss: oldest | eng qadimiy
+gloss: biggest | eng katta
+gloss: showed | koʻrsatdi
+gloss: asked | soʻradi
+
+=== b1-storm
+level: B1
+emoji: ⛈️
+title: Caught in the Storm
+uz: Boʻronga tutilib
+p: Sardor and his cousin Bekzod had planned a hiking trip in the mountains near Chimgan for weeks. The weather forecast said it would be sunny, so they set off early on Saturday morning with backpacks, water and sandwiches.
+p: For the first three hours, everything was perfect. The view from the top of the hill was amazing, and they took dozens of photos. But at about one o'clock, dark clouds appeared, and the temperature suddenly dropped.
+p: Within minutes, a storm began. There was thunder and lightning, and heavy rain made the path slippery. Bekzod wanted to run down quickly, but Sardor remembered his father's advice: never hurry on a wet mountain path, and stay away from tall trees during lightning.
+p: They found a small cave and waited there for almost an hour. They were wet, cold and a little frightened, but they shared their sandwiches and told jokes to stay calm. When the storm finally stopped, they walked down slowly and carefully.
+p: At home, their families were worried but relieved. That evening, Sardor wrote a list of things to take next time: a raincoat, a torch and a charged phone. "The mountains are beautiful," he said, "but you must respect them."
+q: Why did they choose Saturday? | The forecast said it would be sunny | The forecast said it would be sunny ;; It was a holiday ;; Their friends were free | “The weather forecast said it would be sunny…”
+q: What happened at about one o'clock? | Dark clouds appeared | Dark clouds appeared ;; They got lost ;; They reached the top | “…dark clouds appeared…”
+q: What was Sardor's father's advice? | Never hurry on a wet mountain path | Never hurry on a wet mountain path ;; Always run in the rain ;; Stand under tall trees | “…never hurry on a wet mountain path…”
+q: Where did they wait? | In a small cave | In a small cave ;; In a car ;; In a café | “They found a small cave and waited there…”
+q: What did Sardor learn? | To respect the mountains | To respect the mountains ;; To stay at home ;; To walk faster | “…but you must respect them.”
+gloss: Sardor | Sardor (ism)
+gloss: Bekzod | Bekzod (ism)
+gloss: Chimgan | Chimyon
+gloss: sunny | quyoshli
+gloss: sandwiches | buterbrodlar
+gloss: perfect | mukammal
+gloss: top | choʻqqi
+gloss: dozens | oʻnlab
+gloss: dark | qora, qorongʻi
+gloss: clouds | bulutlar
+gloss: dropped | tushib ketdi
+gloss: within | … ichida
+gloss: heavy | kuchli, ogʻir
+gloss: path | soʻqmoq
+gloss: slippery | sirpanchiq
+gloss: quickly | tez
+gloss: remembered | esladi
+gloss: wet | hoʻl
+gloss: tall | baland
+gloss: during | davomida
+gloss: cave | gʻor
+gloss: jokes | hazillar
+gloss: walked | yurdi
+gloss: slowly | sekin
+gloss: carefully | ehtiyotkorlik bilan
+gloss: relieved | yengil tortgan
+gloss: raincoat | yomgʻirpush
+gloss: torch | fonar
+gloss: charged | quvvatlangan
+gloss: wrote | yozdi (write)
+gloss: list | roʻyxat
+gloss: took | oldi (take)
+gloss: made | qildi (make)
+gloss: began | boshlandi (begin)
+gloss: told | aytdi (tell)
+gloss: found | topdi (find)
+gloss: said | dedi (say)
+
+=== b2-aral
+level: B2
+emoji: 🌊
+title: The Sea That Disappeared
+uz: Yoʻqolgan dengiz
+p: Sixty years ago, the Aral Sea was the fourth largest lake in the world. Fishing villages lined its shores, and thousands of people depended on it for food and work. Today, most of it has turned into a desert, and old ships lie rusting in the sand, many kilometres from the water.
+p: The main cause of this disaster was human activity. In the 1960s, the rivers that fed the sea, the Amu Darya and the Syr Darya, were diverted to irrigate huge cotton fields. As a result, far less water reached the sea, and it began to shrink rapidly.
+p: The consequences have been serious. As the water evaporated, it left behind salt and chemicals from farming. Strong winds now carry this toxic dust across the region, and doctors have reported higher rates of breathing problems. The local climate has also become more extreme, with hotter summers and colder winters.
+p: However, the story is not completely hopeless. In the north, Kazakhstan built a dam in 2005, and the smaller northern part of the sea has partly recovered. Fish have returned, and some fishermen are working again. In Uzbekistan, millions of saxaul trees have been planted on the dry seabed to reduce dust storms.
+p: Experts agree that the Aral Sea will probably never return to its original size. Nevertheless, its history offers an important lesson: when we change nature on a large scale, we must think carefully about the long-term effects. Protecting water is not only an environmental issue; it is a question of health and survival.
+q: What was the Aral Sea sixty years ago? | The fourth largest lake in the world | The fourth largest lake in the world ;; A small river ;; A desert | “…the Aral Sea was the fourth largest lake in the world.”
+q: What was the main cause of the disaster? | Rivers were diverted for cotton fields | Rivers were diverted for cotton fields ;; An earthquake ;; Too much rain | “…were diverted to irrigate huge cotton fields.”
+q: Why do people have breathing problems? | Winds carry toxic dust | Winds carry toxic dust ;; The water is too cold ;; There are too many factories | “Strong winds now carry this toxic dust…”
+q: What happened in the northern part? | It has partly recovered after a dam was built | It has partly recovered after a dam was built ;; It completely disappeared ;; It became a city | “…the smaller northern part of the sea has partly recovered.”
+q: What is the main lesson of the text? | Think about the long-term effects of changing nature | Think about the long-term effects of changing nature ;; Never go fishing ;; Cotton is not useful | “…we must think carefully about the long-term effects.”
+gloss: Aral | Orol
+gloss: sixty | oltmish
+gloss: fourth | toʻrtinchi
+gloss: largest | eng katta
+gloss: lined | qator joylashgan edi
+gloss: shores | qirgʻoqlar
+gloss: ships | kemalar
+gloss: lie | yotibdi
+gloss: rusting | zanglayotgan
+gloss: sand | qum
+gloss: kilometres | kilometr
+gloss: 1960s | 1960-yillar
+gloss: rivers | daryolar
+gloss: fed | toʻyintirgan (feed)
+gloss: Amu | Amu
+gloss: Syr | Sir
+gloss: Darya | daryo
+gloss: diverted | burib yuborilgan
+gloss: irrigate | sugʻormoq
+gloss: cotton | paxta
+gloss: fields | dalalar
+gloss: far | ancha, koʻp
+gloss: less | kamroq
+gloss: shrink | kichraymoq
+gloss: rapidly | tez surʼatda
+gloss: evaporated | bugʻlandi
+gloss: behind | ortida
+gloss: salt | tuz
+gloss: chemicals | kimyoviy moddalar
+gloss: farming | dehqonchilik
+gloss: winds | shamollar
+gloss: toxic | zaharli
+gloss: dust | chang
+gloss: higher | yuqoriroq
+gloss: rates | darajalar, koʻrsatkichlar
+gloss: breathing | nafas olish
+gloss: hotter | issiqroq
+gloss: colder | sovuqroq
+gloss: summers | yozlar
+gloss: winters | qishlar
+gloss: hopeless | umidsiz
+gloss: north | shimol
+gloss: Kazakhstan | Qozogʻiston
+gloss: dam | toʻgʻon
+gloss: smaller | kichikroq
+gloss: northern | shimoliy
+gloss: partly | qisman
+gloss: fishermen | baliqchilar
+gloss: Uzbekistan | Oʻzbekiston
+gloss: millions | millionlab
+gloss: saxaul | saksovul
+gloss: dry | quruq
+gloss: seabed | dengiz tubi
+gloss: storms | boʻronlar
+gloss: original | asl
+gloss: nevertheless | shunga qaramay
+gloss: scale | koʻlam
+gloss: long-term | uzoq muddatli
+gloss: survival | omon qolish
+gloss: began | boshladi (begin)
+gloss: built | qurdi (build)
+gloss: left | qoldirdi (leave)
+
+=== b2-remote
+level: B2
+emoji: 🏡
+title: Working From Anywhere
+uz: Istalgan joydan ishlash
+p: When Aziza got a job as a software developer at an international company, she was surprised to learn that she would never have to go to an office. Her colleagues lived in eight different countries, and the whole team worked online.
+p: At first, remote work seemed like a dream. She didn't waste two hours a day in traffic, she could wear comfortable clothes, and she had lunch with her family every day. Her productivity increased, and her manager praised her results. She even had time to go to the gym in the morning before her first meeting.
+p: After a few months, however, some problems appeared. Because her laptop was always on the kitchen table, it became difficult to separate work from personal life. She often answered messages late at night, and she began to feel tired and isolated. She missed the small conversations with colleagues that happen naturally in an office.
+p: Aziza decided to make some changes. She turned a small room into a proper workspace and set clear working hours. She started going to a coworking space twice a week, where she met other freelancers and developers. She also suggested regular video calls with her team that were not about work at all, just to chat and get to know each other. Surprisingly, these informal calls made the team work together much better.
+p: Today, Aziza believes that remote work is neither perfect nor terrible. "It gives you a lot of freedom," she says, "but freedom requires discipline. If you don't create your own routine, the job will slowly take over your whole life."
+q: What surprised Aziza about her new job? | She would never have to go to an office | She would never have to go to an office ;; The salary was very low ;; Her boss was Uzbek | “…she would never have to go to an office.”
+q: Which was NOT an advantage of remote work for her? | Answering messages late at night | Answering messages late at night ;; No time wasted in traffic ;; Lunch with her family | “She often answered messages late at night…”
+q: Why did she feel isolated? | She missed conversations with colleagues | She missed conversations with colleagues ;; Her internet was slow ;; Her family was abroad | “She missed the small conversations with colleagues…”
+q: What change did she make? | She set clear working hours | She set clear working hours ;; She quit her job ;; She moved to another country | “…set clear working hours.”
+q: What is Aziza's opinion now? | Remote work gives freedom but requires discipline | Remote work gives freedom but requires discipline ;; Remote work is perfect ;; Offices are always better | “…but freedom requires discipline.”
+gloss: Aziza | Aziza (ism)
+gloss: surprisingly | ajablanarlisi
+gloss: informal | norasmiy
+gloss: calls | qoʻngʻiroqlar
+gloss: together | birgalikda
+gloss: developer | dasturchi
+gloss: anywhere | istalgan joy
+gloss: surprised | hayron qoldi
+gloss: colleagues | hamkasblar
+gloss: eight | sakkiz
+gloss: countries | mamlakatlar
+gloss: whole | butun
+gloss: remote | masofaviy
+gloss: dream | orzu
+gloss: wear | kiymoq
+gloss: clothes | kiyimlar
+gloss: productivity | unumdorlik
+gloss: praised | maqtadi
+gloss: kitchen | oshxona
+gloss: separate | ajratmoq
+gloss: personal | shaxsiy
+gloss: isolated | yolgʻizlanib qolgan
+gloss: conversations | suhbatlar
+gloss: naturally | tabiiy ravishda
+gloss: proper | haqiqiy, munosib
+gloss: workspace | ish joyi
+gloss: clear | aniq
+gloss: coworking | kovorking (umumiy ofis)
+gloss: twice | ikki marta
+gloss: freelancers | frilanserlar
+gloss: developers | dasturchilar
+gloss: regular | muntazam
+gloss: chat | gurunglashmoq
+gloss: neither | na … (na)
+gloss: nor | na
+gloss: terrible | dahshatli
+gloss: discipline | intizom
+gloss: create | yaratmoq
+gloss: take | egallab olmoq (take over)
+gloss: over | butunlay (take over)
+gloss: met | tanishdi (meet)
+gloss: got | oldi (get)
+gloss: began | boshladi (begin)
+gloss: became | boʻlib qoldi (become)
+
+=== b2-ulugbek
+level: B2
+emoji: 🔭
+title: The King Who Studied the Stars
+uz: Yulduzlarni oʻrgangan hukmdor
+p: In the fifteenth century, Samarkand was one of the greatest centres of science in the world. Its ruler, Mirzo Ulugbek, the grandson of Amir Temur, was unusual for a king: he was more interested in mathematics and astronomy than in war.
+p: In the 1420s, Ulugbek built a huge observatory on a hill near the city. Its main instrument was a giant curved wall, more than forty metres long, which was used to measure the positions of the sun, the moon and the planets with remarkable accuracy.
+p: Working with a team of talented scientists, Ulugbek produced a catalogue of more than a thousand stars. He also calculated the length of the year, and his result differed from the modern value by less than a minute. Considering that he had no telescope, this achievement is truly impressive. For more than two hundred years, his tables remained among the most accurate in the world, and sailors and scholars used them long after his death.
+p: Sadly, Ulugbek's story did not end happily. Some powerful people disliked his ideas and his support for science. In 1449 he was killed, and not long afterwards the observatory was destroyed. For centuries, nobody knew exactly where it had stood.
+p: In 1908, an archaeologist named Vasily Vyatkin discovered its remains, and today visitors can see the surviving part of the great instrument. Ulugbek's star catalogue was later translated into Latin and studied in Europe. His life reminds us that knowledge can survive even when the people who created it do not.
+q: What was unusual about Ulugbek? | He was more interested in science than war | He was more interested in science than war ;; He never left Samarkand ;; He was a famous soldier | “…he was more interested in mathematics and astronomy than in war.”
+q: What was the main instrument of the observatory? | A giant curved wall | A giant curved wall ;; A large telescope ;; A clock tower | “Its main instrument was a giant curved wall…”
+q: How accurate was his calculation of the year? | It differed by less than a minute | It differed by less than a minute ;; It differed by a week ;; It was completely wrong | “…differed from the modern value by less than a minute.”
+q: What happened to the observatory after Ulugbek's death? | It was destroyed | It was destroyed ;; It became a museum ;; It was moved to Europe | “…the observatory was destroyed.”
+q: Who discovered the remains of the observatory? | An archaeologist in 1908 | An archaeologist in 1908 ;; Amir Temur ;; A group of tourists | “In 1908, an archaeologist named Vasily Vyatkin discovered its remains…”
+gloss: king | qirol, hukmdor
+gloss: hundred | yuz
+gloss: tables | jadvallar
+gloss: remained | qoldi
+gloss: among | orasida
+gloss: most | eng
+gloss: sailors | dengizchilar
+gloss: scholars | olimlar
+gloss: used | foydalandi
+gloss: long | uzoq
+gloss: death | vafot
+gloss: studied | oʻrgandi
+gloss: stars | yulduzlar
+gloss: star | yulduz
+gloss: fifteenth | oʻn beshinchi
+gloss: Samarkand | Samarqand
+gloss: greatest | eng buyuk
+gloss: centres | markazlar
+gloss: ruler | hukmdor
+gloss: Mirzo | Mirzo
+gloss: Ulugbek | Ulugʻbek
+gloss: Ulugbek's | Ulugʻbekning
+gloss: grandson | nevara (oʻgʻil)
+gloss: Amir | Amir
+gloss: Temur | Temur
+gloss: mathematics | matematika
+gloss: astronomy | astronomiya
+gloss: 1420s | 1420-yillar
+gloss: observatory | rasadxona
+gloss: giant | ulkan
+gloss: curved | egilgan, yoysimon
+gloss: wall | devor
+gloss: forty | qirq
+gloss: metres | metr
+gloss: measure | oʻlchamoq
+gloss: positions | joylashuvlar
+gloss: sun | quyosh
+gloss: moon | oy
+gloss: planets | sayyoralar
+gloss: remarkable | ajoyib
+gloss: scientists | olimlar
+gloss: produced | yaratdi
+gloss: catalogue | katalog, jadval
+gloss: calculated | hisobladi
+gloss: length | uzunlik
+gloss: differed | farq qildi
+gloss: modern | zamonaviy
+gloss: value | qiymat
+gloss: telescope | teleskop
+gloss: truly | chindan
+gloss: sadly | afsuski
+gloss: happily | baxtli
+gloss: powerful | qudratli
+gloss: disliked | yoqtirmadi
+gloss: support | qoʻllab-quvvatlash
+gloss: killed | oʻldirildi
+gloss: afterwards | keyin
+gloss: centuries | asrlar
+gloss: nobody | hech kim
+gloss: stood | turgan (stand)
+gloss: archaeologist | arxeolog
+gloss: Vasily | Vasiliy
+gloss: Vyatkin | Vyatkin
+gloss: remains | qoldiqlar
+gloss: visitors | tashrif buyuruvchilar
+gloss: surviving | saqlanib qolgan
+gloss: great | buyuk
+gloss: Latin | lotin tili
+gloss: Europe | Yevropa
+gloss: built | qurdi (build)
+gloss: knew | bilardi (know)
+gloss: later | keyinroq
+gloss: created | yaratgan
+
+=== b2-startup
+level: B2
+emoji: 🚀
+title: Failing Forward
+uz: Muvaffaqiyatsizlikdan saboq
+p: At twenty-four, Timur left a stable job at a bank to start his own business: a mobile app that connected local farmers directly with restaurants. He was convinced that the idea would succeed, and he invested all his savings in it.
+p: For the first six months, things looked promising. Several restaurants signed up, and a local newspaper published an article about the project. But soon serious problems appeared. The farmers found the app complicated, deliveries were often delayed, and the restaurants began to complain.
+p: Timur worked sixteen hours a day trying to fix everything himself. He refused to ask for help because he believed that a real entrepreneur should be able to handle any situation alone. After a year and a half, he had run out of money, and he had to close the company.
+p: At first, he felt ashamed and avoided his friends. But a former colleague persuaded him to analyse what had gone wrong. Timur realised that he had never properly asked farmers what they actually needed. He had built the product he wanted, not the one his customers wanted. He had also tried to do everything alone instead of building a team.
+p: Two years later, Timur launched a new project — a simple service that helps small farms sell their products online. This time he spent months interviewing farmers before writing a single line of code, and he found two partners with skills he lacked. The business is now growing steadily. "My first company failed," he says, "but it taught me more than any university course."
+q: Why did Timur leave his job at the bank? | To start his own business | To start his own business ;; Because he was fired ;; To study abroad | “…left a stable job at a bank to start his own business…”
+q: What was one problem with the first app? | Farmers found it complicated | Farmers found it complicated ;; It was too cheap ;; Nobody knew about it | “The farmers found the app complicated…”
+q: Why didn't Timur ask for help? | He thought an entrepreneur should handle everything alone | He thought an entrepreneur should handle everything alone ;; He had no friends ;; He didn't have time | “…a real entrepreneur should be able to handle any situation alone.”
+q: What was his biggest mistake? | He never asked farmers what they needed | He never asked farmers what they needed ;; He chose the wrong city ;; He hired too many people | “…he had never properly asked farmers what they actually needed.”
+q: What did he do differently the second time? | He interviewed farmers and found partners | He interviewed farmers and found partners ;; He borrowed more money ;; He worked alone again | “…he spent months interviewing farmers… and he found two partners…”
+gloss: failing | muvaffaqiyatsizlikka uchrash
+gloss: forward | oldinga
+gloss: twenty-four | yigirma toʻrt
+gloss: Timur | Temur (ism)
+gloss: stable | barqaror
+gloss: mobile | mobil
+gloss: connected | bogʻladi
+gloss: farmers | fermerlar
+gloss: convinced | ishonch hosil qilgan
+gloss: invested | sarmoya qildi
+gloss: savings | jamgʻarma
+gloss: promising | istiqbolli
+gloss: several | bir nechta
+gloss: signed | roʻyxatdan oʻtdi (sign up)
+gloss: published | chop etdi
+gloss: deliveries | yetkazib berishlar
+gloss: delayed | kechikkan
+gloss: sixteen | oʻn olti
+gloss: himself | oʻzi
+gloss: entrepreneur | tadbirkor
+gloss: handle | uddalamoq
+gloss: alone | yolgʻiz, oʻzi
+gloss: half | yarim
+gloss: run | tugab qoldi (run out of)
+gloss: ashamed | uyalgan
+gloss: avoided | qochdi
+gloss: former | sobiq
+gloss: analyse | tahlil qilmoq
+gloss: gone | ketgan (go)
+gloss: properly | toʻgʻri, puxta
+gloss: product | mahsulot
+gloss: products | mahsulotlar
+gloss: building | qurish, tuzish
+gloss: launched | ishga tushirdi
+gloss: farms | fermer xoʻjaliklari
+gloss: interviewing | suhbat oʻtkazish
+gloss: single | birorta, yagona
+gloss: line | qator
+gloss: code | kod
+gloss: partners | hamkorlar
+gloss: lacked | yetishmagan
+gloss: steadily | barqaror
+gloss: failed | muvaffaqiyatsiz boʻldi
+gloss: taught | oʻrgatdi (teach)
+gloss: built | qurgan (build)
+gloss: found | topdi (find)
+gloss: left | tark etdi (leave)
+gloss: looked | koʻrinardi
+gloss: began | boshladi (begin)
+gloss: spent | sarfladi (spend)

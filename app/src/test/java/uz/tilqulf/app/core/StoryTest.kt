@@ -19,12 +19,12 @@ class StoryTest {
         val s = book.stories
         assertTrue(s.size >= 10)
         assertEquals(s.size, s.map { it.id }.toSet().size)
-        assertEquals(listOf("A1", "A2", "B1"), s.map { it.level }.distinct())
+        assertEquals(listOf("A1", "A2", "B1", "B2"), s.map { it.level }.distinct())
         for (st in s) {
             assertTrue(st.id, st.paragraphs.size >= 4 && st.titleUz.isNotEmpty())
             assertTrue(st.id, st.questions.size >= 4)
             assertTrue(st.id, st.questions.all { it.answer in it.options && it.options.size >= 3 })
-            val limit = when (st.level) { "A1" -> 70..200; "A2" -> 120..260; else -> 150..340 }
+            val limit = when (st.level) { "A1" -> 70..200; "A2" -> 120..260; "B1" -> 150..340; else -> 250..480 }
             assertTrue("${st.id}: ${st.wordCount}", st.wordCount in limit)
         }
     }

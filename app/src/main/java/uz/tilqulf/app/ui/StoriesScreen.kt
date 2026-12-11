@@ -74,7 +74,7 @@ private fun StoryList(repo: StoryRepository, refresh: Int, modifier: Modifier, o
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
             TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("📚 Hikoyalar A1 → B1", style = MaterialTheme.typography.titleMedium)
+            Text("📚 Hikoyalar A1 → B2", style = MaterialTheme.typography.titleMedium)
         }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),

@@ -344,7 +344,7 @@ private fun HomeTab(
             Text("🔁  Erkin mashq (tanlangan mavzular)")
         }
         FilledTonalButton(onClick = { onAi("stories") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("📚  Hikoyalar A1 → B1")
+            Text("📚  Hikoyalar A1 → B2")
         }
         FilledTonalButton(onClick = { onAi("pron") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("🗣️  Talaffuz: juftlar, shadowing, diktant")
