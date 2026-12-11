@@ -178,6 +178,15 @@ object LockGame {
 
     fun passed(score: Int, accuracy: Float): Boolean = score >= TARGET && accuracy >= MIN_ACCURACY
 
+    /** Ketma-ket oʻyin bilan ochishlar chegarasi (standart). 0 — cheklanmagan. */
+    const val DEFAULT_STREAK_LIMIT = 2
+
+    /** [streak] — oxirgi qulflarda ketma-ket necha marta oʻyin tanlangan. */
+    fun allowed(streak: Int, limit: Int): Boolean = limit <= 0 || streak < limit
+
+    /** Dars bilan ochilsa hisob nolga tushadi, oʻyin bilan — bittaga oshadi. */
+    fun nextStreak(streak: Int, byGame: Boolean): Int = if (byGame) streak + 1 else 0
+
     /** Natija haqida qisqa izoh (nega oʻtmadi). */
     fun verdict(score: Int, accuracy: Float): String = when {
         passed(score, accuracy) -> "✅ Shart bajarildi"

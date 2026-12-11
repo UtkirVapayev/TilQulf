@@ -449,6 +449,7 @@ private fun ScheduleTab() {
     var readingInLock by remember { mutableStateOf(settings.readingInLock) }
     var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
     var gameInLock by remember { mutableStateOf(settings.gameInLock) }
+    var gameLimit by remember { mutableIntStateOf(settings.gameStreakLimit) }
     var apiKey by remember { mutableStateOf(settings.apiKey) }
     val game = remember { GameStore(context) }
     var dailyGoal by remember { mutableIntStateOf(game.dailyGoal) }
@@ -517,6 +518,20 @@ private fun ScheduleTab() {
                     gameInLock = it
                     settings.gameInLock = it
                 })
+            }
+            if (gameInLock) {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Ketma-ket oʻyin chegarasi: shundan keyin dars majburiy", style = MaterialTheme.typography.bodySmall)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for ((v, name) in listOf(1 to "1 marta", 2 to "2 marta", 3 to "3 marta", 0 to "Cheklanmagan")) {
+                            FilterChip(
+                                selected = gameLimit == v,
+                                onClick = { gameLimit = v; settings.gameStreakLimit = v },
+                                label = { Text(name) },
+                            )
+                        }
+                    }
+                }
             }
         }
         Text("🎯 Kunlik XP maqsadi", style = MaterialTheme.typography.titleMedium)

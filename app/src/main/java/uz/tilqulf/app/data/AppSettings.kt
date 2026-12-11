@@ -52,6 +52,16 @@ class AppSettings(context: Context) {
         get() = sp.getBoolean("game_in_lock", true)
         set(v) { sp.edit().putBoolean("game_in_lock", v).apply() }
 
+    /** Ketma-ket oʻyin bilan ochishlar chegarasi (0 — cheklanmagan). */
+    var gameStreakLimit: Int
+        get() = sp.getInt("game_streak_limit", uz.tilqulf.app.core.LockGame.DEFAULT_STREAK_LIMIT)
+        set(v) { sp.edit().putInt("game_streak_limit", v).apply() }
+
+    /** Oxirgi qulflarda ketma-ket necha marta oʻyin bilan ochilgan. */
+    var gameStreak: Int
+        get() = sp.getInt("game_streak", 0)
+        set(v) { sp.edit().putInt("game_streak", v).apply() }
+
     /** Qulf ochilishidan oldin bitta Listening boʻlimi ham talab qilinadi. */
     var listeningInLock: Boolean
         get() = sp.getBoolean("listening_in_lock", false)

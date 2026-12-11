@@ -119,4 +119,19 @@ class MiniGamesTest {
         assertTrue(LockGame.verdict(200, 0.4f).contains("60%"))
         assertTrue(!LockGame.passed(LockGame.TARGET - 1, 1f))
     }
+
+    @Test
+    fun lockGameStreakLimit() {
+        var streak = 0
+        val limit = LockGame.DEFAULT_STREAK_LIMIT
+        assertTrue(LockGame.allowed(streak, limit))
+        streak = LockGame.nextStreak(streak, byGame = true)
+        assertTrue(LockGame.allowed(streak, limit))
+        streak = LockGame.nextStreak(streak, byGame = true)
+        assertTrue(!LockGame.allowed(streak, limit)) // 3-qulf — dars majburiy
+        streak = LockGame.nextStreak(streak, byGame = false)
+        assertTrue(streak == 0 && LockGame.allowed(streak, limit))
+        assertTrue(LockGame.allowed(10, 0)) // cheklanmagan
+        assertTrue(!LockGame.allowed(1, 1))
+    }
 }

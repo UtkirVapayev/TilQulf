@@ -218,6 +218,7 @@ private fun LockScreen(
                 finished == null && mode == "game" -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     LockGameHost(Modifier.weight(1f), onBack = { mode = null }) { s ->
+                        AppSettings(context).let { it.gameStreak = LockGame.nextStreak(it.gameStreak, byGame = true) }
                         done = s
                         if (extras.isEmpty()) {
                             unlocked = true
@@ -229,6 +230,7 @@ private fun LockScreen(
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     val courseLesson = remember { CourseRepository(context).progress().next }
                     CourseLessonHost(courseLesson, Modifier.weight(1f)) { s ->
+                        AppSettings(context).gameStreak = 0
                         done = s
                         if (extras.isEmpty()) {
                             unlocked = true
@@ -274,9 +276,22 @@ private fun LockChoice(modifier: Modifier, onLesson: () -> Unit, onGame: () -> U
                 Text("Yangi soʻz va qoidalar — eng foydali tanlov (5–10 daqiqa).", style = MaterialTheme.typography.bodySmall)
             }
         }
-        Card(onClick = onGame, modifier = Modifier.fillMaxWidth()) {
+        val settings = remember { AppSettings(context) }
+        val streak = settings.gameStreak
+        val limit = settings.gameStreakLimit
+        val gameAllowed = LockGame.allowed(streak, limit)
+        Card(onClick = onGame, enabled = gameAllowed, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("🎮 Mini oʻyin", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                if (!gameAllowed) {
+                    Text(
+                        "🔒 Oldingi $streak marta oʻyin bilan ochildi — bu safar kurs darsi majburiy. Darsdan keyin oʻyin yana ochiladi.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                } else if (limit > 0) {
+                    Text("Ketma-ket yana ${limit - streak} marta tanlash mumkin, keyin dars majburiy.", style = MaterialTheme.typography.labelMedium)
+                }
                 Text(
                     "Bitta oʻyinda kamida ${LockGame.TARGET} ball toʻplang (aniqlik ${(LockGame.MIN_ACCURACY * 100).toInt()}%+). " +
                         "Oʻrgangan soʻzlaringizni mustahkamlaydi (1–1,5 daqiqa, urinishlar cheklanmagan).",
