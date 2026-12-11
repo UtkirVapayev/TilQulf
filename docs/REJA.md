@@ -38,7 +38,7 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 
 ## Bosqichlar
 1. ✅ **Rebrending + gamifikatsiya asosi** (0.9.0) — NowEnglish nomi, XP, darajalar, kunlik maqsad, nishonlar.
-2. **Kurs xaritasi + darajani aniqlash** — 0 dan boshlash yoki placement test; CEFR boʻyicha yoʻl.
+2. ✅ **Kurs xaritasi + darajani aniqlash** (0.10.0) — 0 dan boshlash yoki placement test; CEFR boʻyicha yoʻl.
 3. **Pre-A1 / A1 starter** — alifbo, fonetika (TTS), raqamlar, birinchi 300 soʻz, “to be”.
 4. **Grammatika moduli A1→C2** — ~80 mavzu, oʻzbekcha tushuntirish, mashqlar, FSRS takrorlash.
 5. **Mini oʻyinlar** — juftlik, tezlik raundi, soʻz yasash, imlo; qulfda ham ishlatish mumkin.

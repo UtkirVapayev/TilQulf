@@ -75,6 +75,7 @@ import androidx.core.content.ContextCompat
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TimeUtil
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
@@ -111,8 +112,11 @@ private fun MainScreen(tick: Int) {
     var reading by rememberSaveable { mutableStateOf<String?>(null) }
     var listening by rememberSaveable { mutableStateOf<String?>(null) }
     var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking" / "badges"
+    var courseRoute by rememberSaveable { mutableStateOf<String?>(null) }
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
+    } else if (courseRoute != null) {
+        CourseHost(courseRoute!!, onRoute = { courseRoute = it }, onExit = { courseRoute = null })
     } else if (aiScreen != null) {
         Scaffold { pad ->
             val m = Modifier.padding(pad).fillMaxSize().imePadding()
@@ -158,7 +162,7 @@ private fun MainScreen(tick: Int) {
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
                 when (tab) {
-                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" }, onListening = { listening = "" }, onAi = { aiScreen = it })
+                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" }, onListening = { listening = "" }, onAi = { aiScreen = it }, onCourse = { courseRoute = it })
                     1 -> ScheduleTab()
                     else -> SetupTab(tick)
                 }
@@ -221,6 +225,44 @@ private fun ListeningHost(sectionId: String, onSelect: (String) -> Unit, onExit:
     }
 }
 
+/** Kurs: boshlash nuqtasini tanlash yoki navbatdagi darsni davom ettirish. */
+@Composable
+private fun CourseCard(tick: Int, onCourse: (String) -> Unit) {
+    val context = LocalContext.current
+    val repo = remember(tick) { CourseRepository(context) }
+    val progress = remember(tick) { repo.progress() }
+    val fresh = remember(tick) { !repo.placed && WordRepository(context).states().isEmpty() }
+    if (fresh) {
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Qayerdan boshlaymiz?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Ingliz tilini umuman bilmasangiz — noldan. Biroz bilsangiz — 3–5 daqiqalik test darajangizni aniqlaydi.")
+                Button(onClick = { repo.placed = true; onCourse("map") }, modifier = Modifier.fillMaxWidth()) {
+                    Text("🌱 Noldan boshlash")
+                }
+                OutlinedButton(onClick = { onCourse("placement") }, modifier = Modifier.fillMaxWidth()) {
+                    Text("🧭 Darajamni aniqlash testi")
+                }
+            }
+        }
+        return
+    }
+    val next = progress.next
+    if (next != null) {
+        val unit = repo.units.first { u -> u.lessons.any { it.id == next.id } }
+        Button(onClick = { onCourse("lesson:${next.id}") }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            Text("▶  Davom etish: ${unit.level} · ${unit.emoji} ${unit.title} · ${next.title}")
+        }
+    }
+    val done = progress.doneCount(repo.lessons)
+    FilledTonalButton(onClick = { onCourse("map") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Text("🗺️  Kurs xaritasi · $done/${repo.lessons.size} dars")
+    }
+}
+
 @Composable
 private fun StatCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
     Card(modifier) {
@@ -248,6 +290,7 @@ private fun HomeTab(
     onReading: () -> Unit,
     onListening: () -> Unit,
     onAi: (String) -> Unit,
+    onCourse: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val summary = remember(tick) { WordRepository(context).summary() }
@@ -282,8 +325,9 @@ private fun HomeTab(
                 if (stats.doneToday) Text("✅ Bugun dars bajarildi", style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Button(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-            Text("▶  Hozir mashq qilish")
+        CourseCard(tick, onCourse)
+        OutlinedButton(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("🔁  Erkin mashq (tanlangan mavzular)")
         }
         FilledTonalButton(onClick = onReading, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("📖  IELTS Reading mashqi")
@@ -447,7 +491,7 @@ private fun ScheduleTab() {
             Text("Vaqt qoʻshish")
         }
 
-        Text("Har darsda yangi soʻzlar: ${newWords.toInt()}", style = MaterialTheme.typography.titleMedium)
+        Text("Erkin mashqda yangi soʻzlar: ${newWords.toInt()}", style = MaterialTheme.typography.titleMedium)
         Slider(
             value = newWords,
             onValueChange = { newWords = it },
@@ -456,7 +500,7 @@ private fun ScheduleTab() {
             steps = 6,
         )
 
-        Text("Mavzular (yangi soʻzlar shulardan olinadi)", style = MaterialTheme.typography.titleMedium)
+        Text("Erkin mashq mavzulari (qulf va kurs darslari kurs xaritasi boʻyicha boradi)", style = MaterialTheme.typography.titleMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),

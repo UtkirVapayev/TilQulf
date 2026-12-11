@@ -123,6 +123,9 @@ class LessonSession(
     /** Dars tugagach beriladigan mukofot (UI koʻrsatadi). */
     var reward: Reward? = null
 
+    /** Kurs darsi boʻlsa — olingan yulduzlar. */
+    var courseStars: Int? = null
+
     val accuracy: Float
         get() = if (tasksCompleted == 0) 1f else correctFirstTry.toFloat() / tasksCompleted
 

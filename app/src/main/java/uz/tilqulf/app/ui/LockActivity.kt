@@ -47,6 +47,7 @@ import uz.tilqulf.app.core.ListeningSection
 import uz.tilqulf.app.core.Passage
 import uz.tilqulf.app.core.Xp
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
@@ -197,7 +198,8 @@ private fun LockScreen(
             when {
                 finished == null -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
-                    LessonHost(modifier = Modifier.weight(1f)) { s ->
+                    val courseLesson = remember { CourseRepository(context).progress().next }
+                    LessonHost(modifier = Modifier.weight(1f), courseLesson = courseLesson) { s ->
                         done = s
                         if (extras.isEmpty()) {
                             unlocked = true

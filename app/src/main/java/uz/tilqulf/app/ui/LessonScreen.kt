@@ -49,7 +49,10 @@ import uz.tilqulf.app.core.Gap
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TextMatch
 import uz.tilqulf.app.core.Word
+import uz.tilqulf.app.core.Course
+import uz.tilqulf.app.core.CourseLesson
 import uz.tilqulf.app.core.Xp
+import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.AppSettings
 import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.Stats
@@ -62,7 +65,11 @@ import uz.tilqulf.app.speech.Speaker
  * [onComplete] faqat bir marta chaqiriladi.
  */
 @Composable
-fun LessonHost(modifier: Modifier = Modifier, onComplete: (LessonSession) -> Unit) {
+fun LessonHost(
+    modifier: Modifier = Modifier,
+    courseLesson: CourseLesson? = null,
+    onComplete: (LessonSession) -> Unit,
+) {
     val context = LocalContext.current
     val speaker = remember { Speaker(context) }
     val listener = remember { SpeechListener(context) }
@@ -77,7 +84,11 @@ fun LessonHost(modifier: Modifier = Modifier, onComplete: (LessonSession) -> Uni
         val micGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
         LessonSession(
-            plan = AppSettings(context).let { repo.plan(it.newWordsPerSession, it.topics) },
+            plan = if (courseLesson != null) {
+                Course.plan(courseLesson, repo.words, repo.states(), System.currentTimeMillis())
+            } else {
+                AppSettings(context).let { repo.plan(it.newWordsPerSession, it.topics) }
+            },
             allWords = repo.words,
             speakingEnabled = micGranted && listener.available,
         )
@@ -91,6 +102,11 @@ fun LessonHost(modifier: Modifier = Modifier, onComplete: (LessonSession) -> Uni
             repo.saveResults(session.results())
             Stats(context).recordSession(System.currentTimeMillis() - startedAt)
             val perfect = session.tasksDone > 0 && session.correctFirstTry >= session.tasksDone
+            if (courseLesson != null) {
+                val st = Course.stars(session.accuracy)
+                session.courseStars = st
+                CourseRepository(context).complete(courseLesson.id, st)
+            }
             session.reward = GameStore(context).award(
                 Xp.lesson(session.correctFirstTry, session.tasksDone),
                 mapOf("lessons" to 1, "perfect" to if (perfect) 1 else 0),
@@ -415,6 +431,9 @@ fun ResultView(session: LessonSession, buttonText: String, onButton: () -> Unit)
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("🎉 Dars tugadi!", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        session.courseStars?.let {
+            Text("⭐".repeat(it) + "☆".repeat(3 - it), style = MaterialTheme.typography.headlineMedium)
+        }
         RewardCard(session.reward)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
