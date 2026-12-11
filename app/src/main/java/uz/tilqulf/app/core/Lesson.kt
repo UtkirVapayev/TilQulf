@@ -229,9 +229,9 @@ class LessonSession(
         queue.add(pos, retry)
     }
 
-    /** Har bir soʻz uchun SM-2 sifat bahosi. */
+    /** Har bir soʻz uchun FSRS bahosi (1 = Again … 4 = Easy). */
     fun results(): List<Pair<Word, Int>> = wordsInLesson.map { w ->
-        w to Sm2.qualityFor(mistakes[w.id] ?: 0, w.id in newIds)
+        w to Fsrs.gradeFor(mistakes[w.id] ?: 0, w.id in newIds)
     }
 
     val wordCount: Int get() = wordsInLesson.size

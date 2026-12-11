@@ -1,5 +1,5 @@
 # TilQulf lugʻati — chastota boʻyicha tartiblangan (eng koʻp ishlatiladiganlari birinchi).
-# Format: inglizcha|oʻzbekcha|inglizcha misol|oʻzbekcha misol|daraja|mavzu
+# Format: inglizcha|oʻzbekcha|inglizcha misol|oʻzbekcha misol|daraja|mavzu|soʻz oilasi (ixtiyoriy)
 hello|salom|Hello, my name is Anna.|Salom, mening ismim Anna.|A1|core
 thank you|rahmat|Thank you for your help.|Yordamingiz uchun rahmat.|A1|core
 please|iltimos|Please sit down.|Iltimos, oʻtiring.|A1|core
@@ -488,26 +488,26 @@ artificial intelligence|sunʼiy intellekt|Artificial intelligence is changing th
 however|biroq|It is cheap. However, the quality is low.|U arzon. Biroq sifati past.|B1|academic
 although|garchi ... boʻlsa ham|Although it was raining, we went out.|Yomgʻir yogʻayotgan boʻlsa ham, tashqariga chiqdik.|B1|academic
 therefore|shuning uchun|He was ill, therefore he stayed at home.|U kasal edi, shuning uchun uyda qoldi.|B1|academic
-increase|oshmoq / koʻpaymoq|Prices increased last year.|Oʻtgan yili narxlar oshdi.|B1|academic
+increase|oshmoq / koʻpaymoq|Prices increased last year.|Oʻtgan yili narxlar oshdi.|B1|academic|increasingly (adv)
 decrease|kamaymoq|The number of tourists decreased.|Sayyohlar soni kamaydi.|B1|academic
-compare|solishtirmoq|Compare these two graphs.|Bu ikki grafikni solishtiring.|B1|academic
-opinion|fikr|In my opinion, it is a good idea.|Mening fikrimcha, bu yaxshi gʻoya.|B1|academic
+compare|solishtirmoq|Compare these two graphs.|Bu ikki grafikni solishtiring.|B1|academic|comparison (n), comparative (adj)
+opinion|fikr|In my opinion, it is a good idea.|Mening fikrimcha, bu yaxshi gʻoya.|B1|academic|opinionated (adj)
 advantage|afzallik|Living in a city has many advantages.|Shaharda yashashning koʻp afzalliklari bor.|B1|academic
 disadvantage|kamchilik|What are the disadvantages?|Kamchiliklari nimada?|B1|academic
-reason|sabab|What is the reason?|Sabab nima?|B1|academic
-result|natija|The results were good.|Natijalar yaxshi boʻldi.|B1|academic
-develop|rivojlantirmoq|Reading develops your mind.|Oʻqish aqlingizni rivojlantiradi.|B1|academic
-environment|atrof-muhit|We must protect the environment.|Biz atrof-muhitni himoya qilishimiz kerak.|B1|academic
-society|jamiyat|Technology changes society.|Texnologiya jamiyatni oʻzgartiradi.|B1|academic
-government|hukumat|The government built new schools.|Hukumat yangi maktablar qurdi.|B1|academic
-research|tadqiqot|Research shows that sleep is important.|Tadqiqotlar uyqu muhimligini koʻrsatadi.|B1|academic
-effect|taʼsir|Stress has a bad effect on health.|Stress sogʻliqqa yomon taʼsir qiladi.|B1|academic
-solution|yechim|We need to find a solution.|Biz yechim topishimiz kerak.|B1|academic
+reason|sabab|What is the reason?|Sabab nima?|B1|academic|reasonable (adj)
+result|natija|The results were good.|Natijalar yaxshi boʻldi.|B1|academic|resultant (adj)
+develop|rivojlantirmoq|Reading develops your mind.|Oʻqish aqlingizni rivojlantiradi.|B1|academic|development (n), developing (adj)
+environment|atrof-muhit|We must protect the environment.|Biz atrof-muhitni himoya qilishimiz kerak.|B1|academic|environmental (adj)
+society|jamiyat|Technology changes society.|Texnologiya jamiyatni oʻzgartiradi.|B1|academic|social (adj), sociology (n)
+government|hukumat|The government built new schools.|Hukumat yangi maktablar qurdi.|B1|academic|govern (v), governmental (adj)
+research|tadqiqot|Research shows that sleep is important.|Tadqiqotlar uyqu muhimligini koʻrsatadi.|B1|academic|researcher (n)
+effect|taʼsir|Stress has a bad effect on health.|Stress sogʻliqqa yomon taʼsir qiladi.|B1|academic|effective (adj), effectively (adv)
+solution|yechim|We need to find a solution.|Biz yechim topishimiz kerak.|B1|academic|solve (v)
 agree|rozi boʻlmoq|I completely agree with you.|Siz bilan butunlay roziman.|B1|academic
 disagree|qoʻshilmaslik|I disagree with this idea.|Bu gʻoyaga qoʻshilmayman.|B1|academic
-benefit|foyda|Exercise has many benefits.|Jismoniy mashqning koʻp foydasi bor.|B1|academic
-significant|sezilarli / muhim|There was a significant change.|Sezilarli oʻzgarish boʻldi.|B1|academic
-probably|ehtimol|It will probably rain tomorrow.|Ertaga ehtimol yomgʻir yogʻadi.|B1|academic
+benefit|foyda|Exercise has many benefits.|Jismoniy mashqning koʻp foydasi bor.|B1|academic|beneficial (adj)
+significant|sezilarli / muhim|There was a significant change.|Sezilarli oʻzgarish boʻldi.|B1|academic|significance (n), significantly (adv)
+probably|ehtimol|It will probably rain tomorrow.|Ertaga ehtimol yomgʻir yogʻadi.|B1|academic|probable (adj), probability (n)
 especially|ayniqsa|I like fruit, especially apples.|Mevani yaxshi koʻraman, ayniqsa olmani.|B1|academic
 instead of|... oʻrniga|Drink water instead of soda.|Gazli ichimlik oʻrniga suv iching.|B1|academic
 according to|... ga koʻra|According to the report, sales grew.|Hisobotga koʻra, sotuvlar oʻsdi.|B1|academic
@@ -517,58 +517,160 @@ on the other hand|boshqa tomondan|On the other hand, it is expensive.|Boshqa tom
 population|aholi|The population of Tashkent is about three million.|Toshkent aholisi taxminan uch million.|B1|academic
 
 # --- ielts (B2) — Academic Word List ---
-analyse|tahlil qilmoq|Scientists analyse the data carefully.|Olimlar maʼlumotlarni sinchiklab tahlil qiladi.|B2|ielts
-approach|yondashuv|We need a new approach to this problem.|Bu muammoga yangi yondashuv kerak.|B2|ielts
+analyse|tahlil qilmoq|Scientists analyse the data carefully.|Olimlar maʼlumotlarni sinchiklab tahlil qiladi.|B2|ielts|analysis (n), analytical (adj), analyst (n)
+approach|yondashuv|We need a new approach to this problem.|Bu muammoga yangi yondashuv kerak.|B2|ielts|approachable (adj)
 area|soha / hudud|Education is an important area of policy.|Taʼlim – siyosatning muhim sohasi.|B2|ielts
-assess|baholamoq|Teachers assess students in different ways.|Oʻqituvchilar talabalarni turli usullarda baholaydi.|B2|ielts
-assume|faraz qilmoq|Many people assume that technology is always good.|Koʻp odamlar texnologiyani doim yaxshi deb faraz qiladi.|B2|ielts
-authority|hokimiyat / vakolatli organ|The local authority built a new park.|Mahalliy hokimiyat yangi bogʻ qurdi.|B2|ielts
-available|mavjud / foydalanish mumkin|Free education should be available to all.|Bepul taʼlim hamma uchun mavjud boʻlishi kerak.|B2|ielts
-concept|tushuncha|The concept of time differs between cultures.|Vaqt tushunchasi madaniyatlarda farq qiladi.|B2|ielts
+assess|baholamoq|Teachers assess students in different ways.|Oʻqituvchilar talabalarni turli usullarda baholaydi.|B2|ielts|assessment (n)
+assume|faraz qilmoq|Many people assume that technology is always good.|Koʻp odamlar texnologiyani doim yaxshi deb faraz qiladi.|B2|ielts|assumption (n)
+authority|hokimiyat / vakolatli organ|The local authority built a new park.|Mahalliy hokimiyat yangi bogʻ qurdi.|B2|ielts|authorise (v), authoritative (adj)
+available|mavjud / foydalanish mumkin|Free education should be available to all.|Bepul taʼlim hamma uchun mavjud boʻlishi kerak.|B2|ielts|availability (n)
+concept|tushuncha|The concept of time differs between cultures.|Vaqt tushunchasi madaniyatlarda farq qiladi.|B2|ielts|conceptual (adj)
 consist of|...dan iborat boʻlmoq|The course will consist of ten lessons.|Kurs oʻnta darsdan iborat boʻladi.|B2|ielts
-constitute|tashkil etmoq (qismi boʻlmoq)|Women constitute half of the workforce.|Ayollar ishchi kuchining yarmini tashkil etadi.|B2|ielts
-context|kontekst|Words can change their meaning in a different context.|Soʻzlar boshqa kontekstda maʼnosini oʻzgartirishi mumkin.|B2|ielts
-contract|shartnoma|She signed a two-year contract.|U ikki yillik shartnoma imzoladi.|B2|ielts
-create|yaratmoq|New industries create jobs.|Yangi sanoat tarmoqlari ish oʻrinlari yaratadi.|B2|ielts
-define|taʼriflamoq|It is difficult to define success.|Muvaffaqiyatni taʼriflash qiyin.|B2|ielts
-derive|kelib chiqmoq|Many English words derive from Latin.|Koʻplab inglizcha soʻzlar lotin tilidan kelib chiqqan.|B2|ielts
-distribute|tarqatmoq / taqsimlamoq|The charity will distribute food to families.|Xayriya tashkiloti oilalarga oziq-ovqat tarqatadi.|B2|ielts
-economy|iqtisodiyot|Tourism helps the local economy.|Turizm mahalliy iqtisodiyotga yordam beradi.|B2|ielts
-establish|tashkil etmoq|They plan to establish a new school.|Ular yangi maktab tashkil etishni rejalashtirmoqda.|B2|ielts
-estimate|taxmin qilmoq|Experts estimate that prices will rise.|Mutaxassislar narxlar oshadi deb taxmin qilmoqda.|B2|ielts
-evident|aniq / ravshan|It is evident that the climate is changing.|Iqlim oʻzgarayotgani aniq.|B2|ielts
-export|eksport qilmoq|Many countries export oil.|Koʻp mamlakatlar neft eksport qiladi.|B2|ielts
+constitute|tashkil etmoq (qismi boʻlmoq)|Women constitute half of the workforce.|Ayollar ishchi kuchining yarmini tashkil etadi.|B2|ielts|constitution (n), constituent (n)
+context|kontekst|Words can change their meaning in a different context.|Soʻzlar boshqa kontekstda maʼnosini oʻzgartirishi mumkin.|B2|ielts|contextual (adj)
+contract|shartnoma|She signed a two-year contract.|U ikki yillik shartnoma imzoladi.|B2|ielts|contractor (n), contractual (adj)
+create|yaratmoq|New industries create jobs.|Yangi sanoat tarmoqlari ish oʻrinlari yaratadi.|B2|ielts|creation (n), creative (adj), creativity (n)
+define|taʼriflamoq|It is difficult to define success.|Muvaffaqiyatni taʼriflash qiyin.|B2|ielts|definition (n), definite (adj)
+derive|kelib chiqmoq|Many English words derive from Latin.|Koʻplab inglizcha soʻzlar lotin tilidan kelib chiqqan.|B2|ielts|derivation (n), derivative (adj)
+distribute|tarqatmoq / taqsimlamoq|The charity will distribute food to families.|Xayriya tashkiloti oilalarga oziq-ovqat tarqatadi.|B2|ielts|distribution (n)
+economy|iqtisodiyot|Tourism helps the local economy.|Turizm mahalliy iqtisodiyotga yordam beradi.|B2|ielts|economic (adj), economical (adj), economist (n)
+establish|tashkil etmoq|They plan to establish a new school.|Ular yangi maktab tashkil etishni rejalashtirmoqda.|B2|ielts|establishment (n)
+estimate|taxmin qilmoq|Experts estimate that prices will rise.|Mutaxassislar narxlar oshadi deb taxmin qilmoqda.|B2|ielts|estimation (n)
+evident|aniq / ravshan|It is evident that the climate is changing.|Iqlim oʻzgarayotgani aniq.|B2|ielts|evidence (n), evidently (adv)
+export|eksport qilmoq|Many countries export oil.|Koʻp mamlakatlar neft eksport qiladi.|B2|ielts|exporter (n)
 factor|omil|Cost is the main factor.|Narx – asosiy omil.|B2|ielts
-finance|moliyalashtirmoq / moliya|The government will finance the project.|Hukumat loyihani moliyalashtiradi.|B2|ielts
-formula|formula|There is no simple formula for happiness.|Baxtning oddiy formulasi yoʻq.|B2|ielts
-function|vazifa / funksiya|The main function of a school is to educate.|Maktabning asosiy vazifasi – taʼlim berish.|B2|ielts
-identify|aniqlamoq|We must identify the causes of the problem.|Muammoning sabablarini aniqlashimiz kerak.|B2|ielts
+finance|moliyalashtirmoq / moliya|The government will finance the project.|Hukumat loyihani moliyalashtiradi.|B2|ielts|financial (adj), financially (adv)
+formula|formula|There is no simple formula for happiness.|Baxtning oddiy formulasi yoʻq.|B2|ielts|formulate (v)
+function|vazifa / funksiya|The main function of a school is to educate.|Maktabning asosiy vazifasi – taʼlim berish.|B2|ielts|functional (adj)
+identify|aniqlamoq|We must identify the causes of the problem.|Muammoning sabablarini aniqlashimiz kerak.|B2|ielts|identification (n), identity (n)
 income|daromad|People with a low income need support.|Daromadi past odamlar yordamga muhtoj.|B2|ielts
-indicate|koʻrsatmoq|The figures indicate a rise in sales.|Raqamlar sotuvlar oʻsganini koʻrsatadi.|B2|ielts
-individual|shaxs / alohida|Every individual has the right to education.|Har bir shaxs taʼlim olish huquqiga ega.|B2|ielts
-interpret|talqin qilmoq|People interpret the same data differently.|Odamlar bir xil maʼlumotni turlicha talqin qiladi.|B2|ielts
-involve|oʻz ichiga olmoq|The job will involve a lot of travel.|Bu ish koʻp safarlarni oʻz ichiga oladi.|B2|ielts
+indicate|koʻrsatmoq|The figures indicate a rise in sales.|Raqamlar sotuvlar oʻsganini koʻrsatadi.|B2|ielts|indication (n), indicator (n)
+individual|shaxs / alohida|Every individual has the right to education.|Har bir shaxs taʼlim olish huquqiga ega.|B2|ielts|individually (adv), individualism (n)
+interpret|talqin qilmoq|People interpret the same data differently.|Odamlar bir xil maʼlumotni turlicha talqin qiladi.|B2|ielts|interpretation (n)
+involve|oʻz ichiga olmoq|The job will involve a lot of travel.|Bu ish koʻp safarlarni oʻz ichiga oladi.|B2|ielts|involvement (n)
 issue|masala / muammo|Pollution is a serious issue.|Ifloslanish – jiddiy muammo.|B2|ielts
-labour|mehnat / ishchi kuchi|The cost of labour is rising.|Mehnat narxi oshmoqda.|B2|ielts
-legal|qonuniy|Is it legal to drive at sixteen?|Oʻn olti yoshda mashina haydash qonuniymi?|B2|ielts
-legislation|qonunchilik|New legislation protects workers.|Yangi qonunchilik ishchilarni himoya qiladi.|B2|ielts
-major|asosiy / katta|Traffic is a major problem in big cities.|Tirbandlik – katta shaharlardagi asosiy muammo.|B2|ielts
-method|usul|This is the best method of learning.|Bu oʻrganishning eng yaxshi usuli.|B2|ielts
-occur|sodir boʻlmoq|Accidents often occur at night.|Baxtsiz hodisalar koʻpincha tunda sodir boʻladi.|B2|ielts
-percent|foiz|Sales rose by ten percent.|Sotuvlar oʻn foizga oshdi.|B2|ielts
-period|davr|The graph shows the period from 2000 to 2020.|Grafik 2000-yildan 2020-yilgacha boʻlgan davrni koʻrsatadi.|B2|ielts
+labour|mehnat / ishchi kuchi|The cost of labour is rising.|Mehnat narxi oshmoqda.|B2|ielts|laborious (adj)
+legal|qonuniy|Is it legal to drive at sixteen?|Oʻn olti yoshda mashina haydash qonuniymi?|B2|ielts|legally (adv), illegal (adj), legality (n)
+legislation|qonunchilik|New legislation protects workers.|Yangi qonunchilik ishchilarni himoya qiladi.|B2|ielts|legislate (v), legislative (adj)
+major|asosiy / katta|Traffic is a major problem in big cities.|Tirbandlik – katta shaharlardagi asosiy muammo.|B2|ielts|majority (n)
+method|usul|This is the best method of learning.|Bu oʻrganishning eng yaxshi usuli.|B2|ielts|methodology (n), methodical (adj)
+occur|sodir boʻlmoq|Accidents often occur at night.|Baxtsiz hodisalar koʻpincha tunda sodir boʻladi.|B2|ielts|occurrence (n)
+percent|foiz|Sales rose by ten percent.|Sotuvlar oʻn foizga oshdi.|B2|ielts|percentage (n)
+period|davr|The graph shows the period from 2000 to 2020.|Grafik 2000-yildan 2020-yilgacha boʻlgan davrni koʻrsatadi.|B2|ielts|periodic (adj), periodically (adv)
 policy|siyosat (qoidalar majmui)|The government changed its education policy.|Hukumat taʼlim siyosatini oʻzgartirdi.|B2|ielts
 principle|tamoyil|Equality is an important principle.|Tenglik – muhim tamoyil.|B2|ielts
-proceed|davom etmoq / oʻtmoq|Please proceed to the next question.|Iltimos, keyingi savolga oʻting.|B2|ielts
+proceed|davom etmoq / oʻtmoq|Please proceed to the next question.|Iltimos, keyingi savolga oʻting.|B2|ielts|procedure (n)
 process|jarayon|Learning a language is a long process.|Til oʻrganish – uzoq jarayon.|B2|ielts
-require|talab qilmoq|Most jobs require good English.|Koʻp ishlar yaxshi ingliz tilini talab qiladi.|B2|ielts
-respond|munosabat bildirmoq / javob bermoq|How did the government respond to the crisis?|Hukumat inqirozga qanday munosabat bildirdi?|B2|ielts
+require|talab qilmoq|Most jobs require good English.|Koʻp ishlar yaxshi ingliz tilini talab qiladi.|B2|ielts|requirement (n)
+respond|munosabat bildirmoq / javob bermoq|How did the government respond to the crisis?|Hukumat inqirozga qanday munosabat bildirdi?|B2|ielts|response (n), responsive (adj)
 role|rol|Parents play a key role in education.|Ota-onalar taʼlimda asosiy rol oʻynaydi.|B2|ielts
 section|boʻlim|Read the first section of the text.|Matnning birinchi boʻlimini oʻqing.|B2|ielts
 sector|sektor / soha|The private sector creates most jobs.|Ish oʻrinlarining koʻpini xususiy sektor yaratadi.|B2|ielts
-similar|oʻxshash|The two graphs are very similar.|Ikki grafik juda oʻxshash.|B2|ielts
+similar|oʻxshash|The two graphs are very similar.|Ikki grafik juda oʻxshash.|B2|ielts|similarity (n), similarly (adv)
 source|manba|The sun is a clean source of energy.|Quyosh – toza energiya manbai.|B2|ielts
-specific|aniq / muayyan|Give a specific example.|Aniq misol keltiring.|B2|ielts
-structure|tuzilma|The essay has a clear structure.|Inshoning tuzilmasi aniq.|B2|ielts
-theory|nazariya|This theory is difficult to prove.|Bu nazariyani isbotlash qiyin.|B2|ielts
-vary|farq qilmoq|Prices vary from shop to shop.|Narxlar doʻkondan doʻkonga farq qiladi.|B2|ielts
+specific|aniq / muayyan|Give a specific example.|Aniq misol keltiring.|B2|ielts|specifically (adv), specify (v)
+structure|tuzilma|The essay has a clear structure.|Inshoning tuzilmasi aniq.|B2|ielts|structural (adj)
+theory|nazariya|This theory is difficult to prove.|Bu nazariyani isbotlash qiyin.|B2|ielts|theoretical (adj)
+vary|farq qilmoq|Prices vary from shop to shop.|Narxlar doʻkondan doʻkonga farq qiladi.|B2|ielts|variety (n), various (adj), variable (adj), variation (n)
+
+# --- ielts (B2) — Academic Word List (2-roʻyxat) ---
+achieve|erishmoq|Hard work helps you achieve your goals.|Mehnat maqsadlaringizga erishishga yordam beradi.|B2|ielts|achievement (n), achievable (adj)
+acquire|egallamoq / qoʻlga kiritmoq|Children acquire languages quickly.|Bolalar tillarni tez egallaydi.|B2|ielts|acquisition (n)
+administration|maʼmuriyat / boshqaruv|The administration of the school is very strict.|Maktab maʼmuriyati juda qatʼiy.|B2|ielts|administer (v), administrative (adj)
+affect|taʼsir qilmoq|Pollution can affect your health.|Ifloslanish sogʻligʻingizga taʼsir qilishi mumkin.|B2|ielts|affected (adj); diqqat: effect (n) – taʼsir
+appropriate|mos / oʻrinli|This dress is not appropriate for work.|Bu koʻylak ish uchun mos emas.|B2|ielts|appropriately (adv), inappropriate (adj)
+aspect|jihat|Cost is an important aspect of the plan.|Narx – rejaning muhim jihati.|B2|ielts
+assist|yordam bermoq|Volunteers assist elderly people.|Koʻngillilar keksalarga yordam beradi.|B2|ielts|assistance (n), assistant (n)
+category|toifa|Put the words into the right category.|Soʻzlarni toʻgʻri toifaga ajrating.|B2|ielts|categorise (v)
+chapter|bob (kitobda)|Read the first chapter for homework.|Uyga vazifa sifatida birinchi bobni oʻqing.|B2|ielts
+community|jamoa / mahalla|The local community built a new school.|Mahalliy jamoa yangi maktab qurdi.|B2|ielts
+complex|murakkab|This is a complex problem.|Bu murakkab muammo.|B2|ielts|complexity (n)
+conclude|xulosa qilmoq|We can conclude that the plan worked.|Reja ishladi degan xulosaga kelishimiz mumkin.|B2|ielts|conclusion (n), conclusive (adj)
+conduct|oʻtkazmoq (tadqiqot)|Scientists conduct experiments in the lab.|Olimlar laboratoriyada tajribalar oʻtkazadi.|B2|ielts
+consequence|oqibat|What is the consequence of this decision?|Bu qarorning oqibati nima?|B2|ielts|consequently (adv), consequent (adj)
+construct|qurmoq|They want to construct a new bridge.|Ular yangi koʻprik qurmoqchi.|B2|ielts|construction (n), constructive (adj)
+consume|isteʼmol qilmoq|Rich countries consume too much energy.|Boy mamlakatlar juda koʻp energiya isteʼmol qiladi.|B2|ielts|consumer (n), consumption (n)
+credit|kredit|You can buy a house on credit.|Uyni kreditga sotib olishingiz mumkin.|B2|ielts
+culture|madaniyat|Food is an important part of culture.|Ovqat – madaniyatning muhim qismi.|B2|ielts|cultural (adj)
+design|loyihalamoq / dizayn|Engineers design new buildings.|Muhandislar yangi binolarni loyihalaydi.|B2|ielts|designer (n)
+distinct|aniq farqlanadigan|There are two distinct groups.|Ikkita aniq farqlanadigan guruh bor.|B2|ielts|distinction (n), distinctive (adj)
+element|unsur / tarkibiy qism|Trust is a key element of friendship.|Ishonch – doʻstlikning asosiy unsuri.|B2|ielts
+equation|tenglama|Solve this equation.|Bu tenglamani yeching.|B2|ielts|equal (adj), equate (v)
+evaluate|baholamoq|We must evaluate the results.|Natijalarni baholashimiz kerak.|B2|ielts|evaluation (n)
+feature|xususiyat|The phone has a useful feature.|Telefonning foydali xususiyati bor.|B2|ielts
+final|yakuniy|This is the final exam.|Bu yakuniy imtihon.|B2|ielts|finally (adv), finalise (v)
+focus|eʼtibor qaratmoq|Focus on one task at a time.|Bir vaqtda bitta vazifaga eʼtibor qarating.|B2|ielts
+impact|taʼsir (kuchli)|Technology has a huge impact on our lives.|Texnologiya hayotimizga ulkan taʼsir koʻrsatadi.|B2|ielts
+injury|jarohat|He has a knee injury.|Uning tizzasida jarohat bor.|B2|ielts|injure (v), injured (adj)
+institute|institut|She works at a research institute.|U tadqiqot institutida ishlaydi.|B2|ielts|institution (n), institutional (adj)
+invest|sarmoya kiritmoq|The government should invest in education.|Hukumat taʼlimga sarmoya kiritishi kerak.|B2|ielts|investment (n), investor (n)
+item|buyum / band|Each item costs five dollars.|Har bir buyum besh dollar turadi.|B2|ielts
+journal|ilmiy jurnal|The study was published in a medical journal.|Tadqiqot tibbiy jurnalda chop etildi.|B2|ielts|journalist (n)
+maintain|saqlab qolmoq / taʼmirlamoq|It is hard to maintain a healthy diet.|Sogʻlom ovqatlanishni saqlab qolish qiyin.|B2|ielts|maintenance (n)
+normal|odatiy / meʼyoriy|Rain is normal in spring.|Bahorda yomgʻir odatiy hol.|B2|ielts|normally (adv), norm (n)
+obtain|olmoq / qoʻlga kiritmoq|You must obtain a visa first.|Avval viza olishingiz kerak.|B2|ielts
+participate|ishtirok etmoq|All students must participate in the project.|Barcha talabalar loyihada ishtirok etishi kerak.|B2|ielts|participation (n), participant (n)
+perceive|idrok etmoq|People perceive risk in different ways.|Odamlar xavfni turlicha idrok etadi.|B2|ielts|perception (n)
+positive|ijobiy|Exercise has a positive effect on mood.|Jismoniy mashq kayfiyatga ijobiy taʼsir qiladi.|B2|ielts|positively (adv)
+potential|salohiyat / ehtimoliy|She has great potential.|Uning salohiyati katta.|B2|ielts|potentially (adv)
+previous|oldingi|My previous job was in a bank.|Oldingi ishim bankda edi.|B2|ielts|previously (adv)
+primary|asosiy / boshlangʻich|Our primary goal is safety.|Asosiy maqsadimiz – xavfsizlik.|B2|ielts|primarily (adv)
+purchase|xarid qilmoq|You can purchase tickets online.|Chiptalarni onlayn xarid qilishingiz mumkin.|B2|ielts
+range|doira / turlar|The shop sells a wide range of products.|Doʻkonda keng turdagi mahsulotlar sotiladi.|B2|ielts
+region|mintaqa|This region is famous for its fruit.|Bu mintaqa mevalari bilan mashhur.|B2|ielts|regional (adj)
+regulate|tartibga solmoq|Laws regulate the use of water.|Qonunlar suvdan foydalanishni tartibga soladi.|B2|ielts|regulation (n)
+relevant|tegishli / dolzarb|This information is not relevant.|Bu maʼlumot tegishli emas.|B2|ielts|relevance (n), irrelevant (adj)
+resident|yashovchi / aholi|Every resident must pay the tax.|Har bir yashovchi soliq toʻlashi kerak.|B2|ielts|reside (v), residence (n), residential (adj)
+resource|resurs / manba|Water is a valuable resource.|Suv – qimmatli resurs.|B2|ielts
+restrict|cheklamoq|The new law will restrict smoking in public places.|Yangi qonun jamoat joylarida chekishni cheklaydi.|B2|ielts|restriction (n)
+secure|xavfsiz / taʼminlamoq|Keep your password secure.|Parolingizni xavfsiz saqlang.|B2|ielts|security (n)
+seek|izlamoq|Many young people seek work abroad.|Koʻp yoshlar chet elda ish izlaydi.|B2|ielts
+select|tanlamoq|Select the correct answer.|Toʻgʻri javobni tanlang.|B2|ielts|selection (n), selective (adj)
+site|joy / maydon|This is a good site for a new hospital.|Bu yangi kasalxona uchun yaxshi joy.|B2|ielts
+strategy|strategiya|We need a clear strategy.|Bizga aniq strategiya kerak.|B2|ielts|strategic (adj)
+survey|soʻrovnoma|The survey shows that people want more parks.|Soʻrovnoma odamlar koʻproq bogʻ istashini koʻrsatadi.|B2|ielts
+text|matn|Read the text and answer the questions.|Matnni oʻqing va savollarga javob bering.|B2|ielts|textual (adj)
+tradition|anʼana|Navruz is an old tradition.|Navroʻz – qadimiy anʼana.|B2|ielts|traditional (adj), traditionally (adv)
+transfer|oʻtkazmoq|You can transfer money by phone.|Pulni telefon orqali oʻtkazishingiz mumkin.|B2|ielts
+
+# --- collocations (B2) — IELTS kollokatsiyalari ---
+make a decision|qaror qabul qilmoq|It is time to make a decision.|Qaror qabul qilish vaqti keldi.|B2|collocations
+take a break|tanaffus qilmoq|Let's take a break for ten minutes.|Keling, oʻn daqiqa tanaffus qilaylik.|B2|collocations
+pay attention|eʼtibor bermoq|Please pay attention to the details.|Iltimos, tafsilotlarga eʼtibor bering.|B2|collocations
+do research|tadqiqot olib bormoq|Students do research in the library.|Talabalar kutubxonada tadqiqot olib boradi.|B2|collocations
+make progress|olgʻa siljimoq|You will make progress if you practise every day.|Har kuni mashq qilsangiz, olgʻa siljiysiz.|B2|collocations
+heavy traffic|kuchli tirbandlik|We were late because of heavy traffic.|Kuchli tirbandlik sababli kechikdik.|B2|collocations
+heavy rain|kuchli yomgʻir|Heavy rain caused floods.|Kuchli yomgʻir suv toshqiniga sabab boʻldi.|B2|collocations
+strong coffee|achchiq (quyuq) qahva|I need a cup of strong coffee.|Menga bir chashka quyuq qahva kerak.|B2|collocations
+a significant increase|sezilarli oʻsish|There was a significant increase in prices.|Narxlarda sezilarli oʻsish boʻldi.|B2|collocations
+a sharp decline|keskin pasayish|The graph shows a sharp decline in sales.|Grafikda sotuvlarning keskin pasayishi koʻrsatilgan.|B2|collocations
+play a role|rol oʻynamoq|Exercise can play a role in mental health.|Jismoniy mashq ruhiy salomatlikda rol oʻynashi mumkin.|B2|collocations
+have an impact on|...ga taʼsir koʻrsatmoq|Social media can have an impact on young people.|Ijtimoiy tarmoqlar yoshlarga taʼsir koʻrsatishi mumkin.|B2|collocations
+raise awareness|xabardorlikni oshirmoq|We must raise awareness about pollution.|Ifloslanish haqida xabardorlikni oshirishimiz kerak.|B2|collocations
+solve a problem|muammoni hal qilmoq|Teamwork helps to solve a problem faster.|Jamoaviy ish muammoni tezroq hal qilishga yordam beradi.|B2|collocations
+reach a conclusion|xulosaga kelmoq|It took hours to reach a conclusion.|Xulosaga kelish uchun soatlab vaqt ketdi.|B2|collocations
+meet a deadline|muddatga ulgurmoq|It is hard to meet a deadline when you are tired.|Charchaganingizda muddatga ulgurish qiyin.|B2|collocations
+gain experience|tajriba orttirmoq|Students work in summer to gain experience.|Talabalar tajriba orttirish uchun yozda ishlaydi.|B2|collocations
+save time|vaqtni tejamoq|Online shopping helps to save time.|Onlayn xarid vaqtni tejashga yordam beradi.|B2|collocations
+waste time|vaqtni behuda sarflamoq|Don't waste time on social media.|Ijtimoiy tarmoqlarda vaqtni behuda sarflamang.|B2|collocations
+keep in touch|aloqada boʻlmoq|Let's keep in touch!|Keling, aloqada boʻlaylik!|B2|collocations
+catch a cold|shamollab qolmoq|Wear a hat or you will catch a cold.|Shapka kiying, aks holda shamollab qolasiz.|B2|collocations
+take responsibility|masʼuliyatni zimmaga olmoq|Adults must take responsibility for their actions.|Kattalar oʻz harakatlari uchun masʼuliyatni zimmasiga olishi kerak.|B2|collocations
+make an effort|kuch sarflamoq / harakat qilmoq|You need to make an effort to learn grammar.|Grammatikani oʻrganish uchun harakat qilishingiz kerak.|B2|collocations
+fast food|fast-fud|Fast food is cheap but unhealthy.|Fast-fud arzon, lekin zararli.|B2|collocations
+public transport|jamoat transporti|Public transport is cheap in Tashkent.|Toshkentda jamoat transporti arzon.|B2|collocations
+climate change|iqlim oʻzgarishi|Climate change is a global problem.|Iqlim oʻzgarishi – global muammo.|B2|collocations
+renewable energy|qayta tiklanadigan energiya|Many countries invest in renewable energy.|Koʻp mamlakatlar qayta tiklanadigan energiyaga sarmoya kiritadi.|B2|collocations
+higher education|oliy taʼlim|Higher education should be free.|Oliy taʼlim bepul boʻlishi kerak.|B2|collocations
+job satisfaction|ishdan qoniqish|Job satisfaction is more important than salary.|Ishdan qoniqish maoshdan muhimroq.|B2|collocations
+quality of life|hayot sifati|Parks improve the quality of life.|Bogʻlar hayot sifatini yaxshilaydi.|B2|collocations
+standard of living|turmush darajasi|The standard of living is rising.|Turmush darajasi oshmoqda.|B2|collocations
+traffic jam|tirbandlik (yoʻlda)|I was stuck in a traffic jam.|Tirbandlikda qolib ketdim.|B2|collocations
+crime rate|jinoyatchilik darajasi|The crime rate has fallen.|Jinoyatchilik darajasi pasaydi.|B2|collocations
+peer pressure|tengdoshlar bosimi|Teenagers often face peer pressure.|Oʻsmirlar koʻpincha tengdoshlar bosimiga duch keladi.|B2|collocations
+generation gap|avlodlar oʻrtasidagi tafovut|There is a generation gap between parents and children.|Ota-onalar va bolalar oʻrtasida avlodlar tafovuti bor.|B2|collocations
+it is widely believed that|keng tarqalgan fikrga koʻra|It is widely believed that exercise improves memory.|Keng tarqalgan fikrga koʻra, jismoniy mashq xotirani yaxshilaydi.|B2|collocations
+there is no doubt that|shubhasiz|There is no doubt that education is important.|Shubhasiz, taʼlim muhim.|B2|collocations
+to a large extent|katta darajada|I agree with this view to a large extent.|Bu fikrga katta darajada qoʻshilaman.|B2|collocations
+as a result|natijada|He trained hard. As a result, he won.|U qattiq mashq qildi. Natijada, u gʻalaba qozondi.|B2|collocations
+in addition|bundan tashqari|In addition, cars cause pollution.|Bundan tashqari, mashinalar havoni ifloslaydi.|B2|collocations

@@ -18,20 +18,39 @@ class CoreTest {
         assertEquals("salom", w[0].uz)
     }
 
-    @Test fun cardStateRoundTrip() {
-        val s = CardState(3, 15, 2.36, 123456789L, 1)
+    @Test fun cardStateRoundTripAndLegacyMigration() {
+        val s = CardState(3, 15, 14.7, 5.2, 1000L, 123456789L, 1)
         assertEquals(s, CardState.decode(s.encode()))
         assertEquals(null, CardState.decode("garbage"))
+        val legacy = CardState.decode("3;15;2.5;123456789;1")!!
+        assertEquals(15.0, legacy.stability, 1e-9)
+        assertEquals(5.0, legacy.difficulty, 1e-9)
+        assertEquals(123456789L, legacy.dueAt)
+        assertEquals(123456789L - 15 * DAY_MS, legacy.lastReview)
     }
 
-    @Test fun sm2Intervals() {
-        var s = CardState()
-        s = Sm2.review(s, 5, 0); assertEquals(1, s.intervalDays)
-        s = Sm2.review(s, 5, 0); assertEquals(6, s.intervalDays)
-        s = Sm2.review(s, 5, 0); assertTrue(s.intervalDays >= 15)
-        val failed = Sm2.review(s, 1, 0)
-        assertEquals(0, failed.reps); assertEquals(1, failed.intervalDays); assertEquals(1, failed.lapses)
-        assertTrue(failed.ease >= 1.3)
+    @Test fun fsrsIntervals() {
+        var s = Fsrs.review(CardState(), Fsrs.GOOD, 0)
+        assertEquals(4, s.intervalDays)
+        var prev = s.intervalDays
+        repeat(4) {
+            s = Fsrs.review(s, Fsrs.GOOD, s.dueAt) // har safar oʻz vaqtida takrorlanadi
+            assertTrue("interval oʻsishi kerak: ${s.intervalDays} > $prev", s.intervalDays > prev)
+            prev = s.intervalDays
+        }
+        assertTrue(s.intervalDays > 60)
+        val failed = Fsrs.review(s, Fsrs.AGAIN, s.dueAt)
+        assertEquals(0, failed.reps); assertEquals(1, failed.lapses)
+        assertTrue(failed.stability < s.stability)
+        assertTrue(failed.difficulty in 1.0..10.0 && failed.difficulty > s.difficulty)
+        // Vaqtida takrorlashda eslash ehtimoli ~90%
+        assertEquals(0.9, Fsrs.retrievability(s.intervalDays.toDouble(), s.stability), 0.02)
+        // Hard < Good < Easy
+        val base = Fsrs.review(CardState(), Fsrs.GOOD, 0)
+        val h = Fsrs.review(base, Fsrs.HARD, base.dueAt).intervalDays
+        val g = Fsrs.review(base, Fsrs.GOOD, base.dueAt).intervalDays
+        val e = Fsrs.review(base, Fsrs.EASY, base.dueAt).intervalDays
+        assertTrue("$h < $g < $e", h < g && g < e)
     }
 
     @Test fun textMatching() {
@@ -52,7 +71,7 @@ class CoreTest {
     }
 
     @Test fun plannerPrefersDueThenNew() {
-        val states = mapOf(words[0].id to CardState(1, 1, 2.5, 50, 0), words[1].id to CardState(1, 1, 2.5, 500, 0))
+        val states = mapOf(words[0].id to CardState(dueAt = 50), words[1].id to CardState(dueAt = 500))
         val plan = LessonPlanner.plan(words, states, now = 100, newCount = 5, maxReviews = 10)
         assertEquals(listOf(words[0]), plan.reviewWords)
         assertEquals(words.subList(2, 7), plan.newWords)
@@ -92,7 +111,7 @@ class CoreTest {
     }
 
     @Test fun plannerFallbackWhenNothingDue() {
-        val states = words.associate { it.id to CardState(3, 20, 2.5, Long.MAX_VALUE, 0) }
+        val states = words.associate { it.id to CardState(dueAt = Long.MAX_VALUE) }
         val plan = LessonPlanner.plan(words, states, now = 100, newCount = 5, maxReviews = 10, random = Random(1))
         assertTrue(plan.newWords.isEmpty()); assertEquals(5, plan.reviewWords.size)
     }
@@ -125,7 +144,7 @@ class CoreTest {
         assertEquals(ExerciseType.INTRO, s.current!!.type)
         assertEquals(34, solveAll(s, wrongFirst = false))
         assertEquals(1f, s.accuracy)
-        assertTrue(s.results().all { it.second == 5 })
+        assertTrue(s.results().all { it.second == Fsrs.GOOD })
     }
 
     @Test fun wrongAnswersAreRequeued() {
@@ -135,7 +154,7 @@ class CoreTest {
         val steps = solveAll(s, wrongFirst = true)
         assertTrue(steps > initial)
         assertTrue(s.accuracy < 1f)
-        assertTrue(s.results().all { it.second < 5 })
+        assertTrue(s.results().all { it.second < Fsrs.GOOD })
         assertEquals(1f, s.progress)
     }
 

@@ -7,7 +7,7 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xarita
 
 ## Imkoniyatlar
 - 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, bo‘sh joyni to‘ldirish (IELTS uslubi), gap tuzish, gapirish.
-- SM-2 oraliqli takrorlash, chastotali lug‘at (544 ta so‘z/ibora, 15 mavzu, jumladan IELTS Academic Word List, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
+- FSRS oraliqli takrorlash (Anki’dagi zamonaviy algoritm), chastotali lug‘at (642 ta so‘z/ibora, 16 mavzu, jumladan IELTS Academic Word List, kollokatsiyalar, so‘z oilalari, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
 - Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
 - Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
 - Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.
@@ -38,5 +38,5 @@ adb shell dpm set-device-owner uz.tilqulf.app/.lock.AdminReceiver
 Bekor qilish: ilova ichidan Device Owner’ni olib tashlash yoki zavod sozlamalariga qaytarish.
 
 ## Lug‘atni kengaytirish
-`app/src/main/assets/words.tsv` — har qator: `inglizcha|o‘zbekcha|inglizcha misol|o‘zbekcha misol|daraja|mavzu` (masalan `A2|travel`).
+`app/src/main/assets/words.tsv` — har qator: `inglizcha|o‘zbekcha|inglizcha misol|o‘zbekcha misol|daraja|mavzu|so‘z oilasi` (masalan `B2|ielts|analysis (n), analytical (adj)`).
 Qatorlar chastota bo‘yicha tartiblangan: yuqoridagilar birinchi o‘rgatiladi.

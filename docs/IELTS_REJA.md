@@ -22,13 +22,16 @@ shuning uchun ilova faqat lug‘at emas — 4 modulli tizimga aylanadi.
 - [x] Academic Word List 1-kichik ro‘yxat (55 so‘z), B2 daraja.
 - [x] “Bo‘sh joyni to‘ldiring” mashqi (IELTS Reading/Writing’dagi kabi so‘zni kontekstda qo‘llash).
 - [x] Chalg‘ituvchi variantlar shu mavzudan — tanlov qiyinroq va foydaliroq.
+- [x] AWL 2-kichik ro‘yxat (58 so‘z) — jami 113 akademik so‘z.
 - [ ] AWL to‘liq: 570 so‘z oilasi (10 kichik ro‘yxat).
-- [ ] So‘z oilalari: analyse → analysis, analytical, analyst (band 7+ uchun muhim).
-- [ ] Kollokatsiyalar: *make a decision, heavy traffic, a significant increase* (Lexical Resource 8–9).
+- [x] So‘z oilalari: analyse → analysis, analytical, analyst (100+ so‘zda, tanishish kartasida ko‘rinadi).
+- [x] Kollokatsiyalar: 40 ta (*make a decision, a significant increase, it is widely believed that*).
+- [ ] Kollokatsiyalarni 300+ ga yetkazish (Lexical Resource 8–9).
 - [ ] IELTS mavzu lug‘ati: atrof-muhit, ta’lim, texnologiya, sog‘liq, jinoyat, globallashuv, shahar hayoti.
 
-### B. FSRS algoritmi
-Minglab so‘zda SM-2 ortiqcha takrorlash beradi. FSRS bir xil eslab qolishga 20–30% kam takrorlash bilan erishadi.
+### B. FSRS algoritmi ✅
+SM-2 o‘rniga FSRS-4.5 (90% eslash maqsadi). Eski progress avtomatik ko‘chiriladi.
+Keyingi qadam: shaxsiy tarixingiz bo‘yicha parametrlarni moslash (optimizer).
 
 ### C. Reading moduli
 - Qisqa akademik matnlar (asl, ilova uchun yozilgan) + savol turlari: True/False/Not Given,

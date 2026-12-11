@@ -228,6 +228,9 @@ private fun IntroCard(word: Word, speaker: Speaker) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(word.en, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
             Text(word.uz, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
+            if (word.forms.isNotBlank()) {
+                Text("Soʻz oilasi: ${word.forms}", style = MaterialTheme.typography.bodyMedium)
+            }
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Text(word.exampleEn, style = MaterialTheme.typography.titleMedium)
             Text(word.exampleUz, style = MaterialTheme.typography.bodyMedium)

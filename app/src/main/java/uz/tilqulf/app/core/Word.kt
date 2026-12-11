@@ -8,6 +8,8 @@ data class Word(
     val exampleUz: String,
     val level: String = "A1",
     val topic: String = Topics.CORE,
+    /** Soʻz oilasi: boshqa soʻz turkumidagi shakllari, masalan "analysis (n), analytical (adj)". */
+    val forms: String = "",
 ) {
     /** Progress saqlash uchun barqaror kalit. */
     val id: String get() = en.lowercase()
@@ -15,7 +17,7 @@ data class Word(
 
 object WordParser {
     /**
-     * Format: `en|uz|example_en|example_uz|daraja|mavzu` (oxirgi ikkitasi ixtiyoriy),
+     * Format: `en|uz|example_en|example_uz|daraja|mavzu|soʻz_oilasi` (oxirgi uchtasi ixtiyoriy),
      * `#` bilan boshlangan qatorlar izoh.
      */
     fun parse(text: String): List<Word> = text.lineSequence()
@@ -28,6 +30,7 @@ object WordParser {
                 p[0], p[1], p[2], p[3],
                 level = p.getOrNull(4)?.takeIf { it.isNotEmpty() } ?: "A1",
                 topic = p.getOrNull(5)?.takeIf { it.isNotEmpty() } ?: Topics.CORE,
+                forms = p.getOrNull(6) ?: "",
             )
         }
         .distinctBy { it.id }
@@ -54,6 +57,7 @@ object Topics {
         "tech" to "Texnologiya",
         "academic" to "Akademik bogʻlovchilar",
         "ielts" to "IELTS: Academic Word List",
+        "collocations" to "Kollokatsiyalar (Band 7+)",
     )
 
     val keys: Set<String> = all.map { it.first }.toSet()

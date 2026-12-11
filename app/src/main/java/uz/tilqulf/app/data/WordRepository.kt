@@ -4,7 +4,7 @@ import android.content.Context
 import uz.tilqulf.app.core.CardState
 import uz.tilqulf.app.core.LessonPlan
 import uz.tilqulf.app.core.LessonPlanner
-import uz.tilqulf.app.core.Sm2
+import uz.tilqulf.app.core.Fsrs
 import uz.tilqulf.app.core.Topics
 import uz.tilqulf.app.core.Word
 import uz.tilqulf.app.core.WordParser
@@ -43,7 +43,7 @@ class WordRepository(context: Context) {
         val current = states()
         val e = sp.edit()
         for ((w, q) in results) {
-            e.putString(w.id, Sm2.review(current[w.id] ?: CardState(), q, now).encode())
+            e.putString(w.id, Fsrs.review(current[w.id] ?: CardState(), q, now).encode())
         }
         e.apply()
     }
