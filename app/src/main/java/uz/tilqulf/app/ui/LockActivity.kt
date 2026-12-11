@@ -28,6 +28,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
 import uz.tilqulf.app.core.LockGame
 import uz.tilqulf.app.core.MiniGame
+import uz.tilqulf.app.core.game
 import uz.tilqulf.app.data.MiniGameStore
 import uz.tilqulf.app.speech.Speaker
 import androidx.compose.foundation.layout.padding
