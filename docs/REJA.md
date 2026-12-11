@@ -47,4 +47,8 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 8. ✅ **C1–C2 kontenti** (0.16.0) — 120 phrasal verbs (C1), 78 idioma (C2), 272 yangi akademik kollokatsiya (jami 312; C1 131 + C2 141), C2 darajasi kurs xaritasida toʻldi, darajani aniqlash testi C2 gacha.
 9. ✅ **Diagnostika** (0.17.0) — 4 koʻnikma (lugʻat, grammatika, tinglash, oʻqish) boʻyicha moslashuvchan test va taxminiy CEFR daraja, kuchli/zaif tomon tahlili va shaxsiy tavsiyalar, natijalar tarixi, haftalik XP hisoboti (7 kunlik grafik, oʻtgan hafta bilan solishtirish).
 
+## Rejadan keyingi kengaytmalar
+
+- ✅ **B1 lugʻati** (0.18.0) — 30 → 628 soʻz: 15 mavzu (yangi: Sport va hobbi, Jamiyat va yangiliklar, Madaniyat va sanʼat), har biri oʻzbekcha tarjima va misol gap bilan.
+
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.

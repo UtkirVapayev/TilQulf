@@ -1647,3 +1647,602 @@ a downward trend|pasayish tendensiyasi|Birth rates show a downward trend.|Tugʻi
 by a narrow margin|ozgina farq bilan|The team won by a narrow margin.|Jamoa ozgina farq bilan gʻalaba qozondi.|C2|colloc_adv
 by a wide margin|katta farq bilan|Option A was preferred by a wide margin.|A varianti katta farq bilan afzal koʻrildi.|C2|colloc_adv
 roughly the same|taxminan bir xil|The two figures are roughly the same.|Ikki koʻrsatkich taxminan bir xil.|C2|colloc_adv
+# --- B1 kengaytmasi (0.18.0): 15 mavzu, kundalik va mustaqil muloqot lugʻati ---
+admit|tan olmoq|He admitted that he was wrong.|U xato qilganini tan oldi.|B1|core|admission (n)
+advise|maslahat bermoq|The doctor advised me to rest.|Shifokor menga dam olishni maslahat berdi.|B1|core|advice (n)
+afford|qurbi yetmoq|We can't afford a new car.|Yangi mashinaga qurbimiz yetmaydi.|B1|core|affordable (adj)
+allow|ruxsat bermoq|My parents allowed me to go.|Ota-onam menga borishga ruxsat berdi.|B1|core|allowance (n)
+announce|eʼlon qilmoq|They announced the winner today.|Ular bugun gʻolibni eʼlon qilishdi.|B1|core|announcement (n)
+apologize|uzr soʻramoq|He apologized for being late.|U kechikkani uchun uzr soʻradi.|B1|core|apology (n)
+appear|paydo boʻlmoq|A cat appeared at the door.|Eshik oldida mushuk paydo boʻldi.|B1|core|appearance (n)
+argue|bahslashmoq|They often argue about money.|Ular tez-tez pul haqida bahslashadi.|B1|core|argument (n)
+arrange|tashkil qilmoq|I arranged a meeting for Monday.|Dushanbaga uchrashuv tashkil qildim.|B1|core|arrangement (n)
+avoid|qochmoq / chetlab oʻtmoq|Try to avoid sugar.|Shakardan qochishga harakat qiling.|B1|core
+borrow|qarzga olmoq|Can I borrow your pen?|Ruchkangizni olib tursam boʻladimi?|B1|core
+breathe|nafas olmoq|Breathe slowly and relax.|Sekin nafas oling va boʻshashing.|B1|core|breath (n)
+complain|shikoyat qilmoq|She complained about the noise.|U shovqindan shikoyat qildi.|B1|core|complaint (n)
+consider|koʻrib chiqmoq / oʻylab koʻrmoq|I am considering a new job.|Yangi ishni oʻylab koʻryapman.|B1|core|consideration (n)
+contain|oʻz ichiga olmoq|This box contains old letters.|Bu qutida eski xatlar bor.|B1|core|container (n)
+continue|davom ettirmoq|Please continue your story.|Iltimos, hikoyangizni davom ettiring.|B1|core
+depend on|bogʻliq boʻlmoq|It depends on the weather.|Bu ob-havoga bogʻliq.|B1|core|dependent (adj)
+describe|tasvirlamoq|Can you describe the man?|Oʻsha odamni tasvirlab bera olasizmi?|B1|core|description (n)
+deserve|loyiq boʻlmoq|You deserve a holiday.|Siz taʼtilga loyiqsiz.|B1|core
+destroy|vayron qilmoq|The fire destroyed the house.|Yongʻin uyni vayron qildi.|B1|core|destruction (n)
+disappear|gʻoyib boʻlmoq|My keys disappeared again.|Kalitlarim yana gʻoyib boʻldi.|B1|core
+discover|kashf qilmoq|They discovered a new island.|Ular yangi orolni kashf qilishdi.|B1|core|discovery (n)
+discuss|muhokama qilmoq|Let's discuss it tomorrow.|Buni ertaga muhokama qilaylik.|B1|core|discussion (n)
+encourage|ruhlantirmoq|My teacher encouraged me to read.|Oʻqituvchim meni kitob oʻqishga ruhlantirdi.|B1|core|encouragement (n)
+expect|kutmoq (umid bilan)|I expect good results.|Yaxshi natijalar kutyapman.|B1|core|expectation (n)
+fix|tuzatmoq|Dad fixed my bike.|Dadam velosipedimni tuzatdi.|B1|core
+forgive|kechirmoq|Please forgive me.|Iltimos, meni kechiring.|B1|core|forgiveness (n)
+gain|qoʻlga kiritmoq / ortmoq|He gained a lot of experience.|U koʻp tajriba orttirdi.|B1|core
+guess|taxmin qilmoq|Guess how old I am.|Necha yoshdaligimni taxmin qiling.|B1|core
+hide|yashirmoq|She hid the gift under the bed.|U sovgʻani karavot tagiga yashirdi.|B1|core
+imagine|tasavvur qilmoq|Imagine a world without phones.|Telefonsiz dunyoni tasavvur qiling.|B1|core|imagination (n)
+include|kiritmoq (tarkibiga)|The price includes breakfast.|Narxga nonushta kiradi.|B1|core
+intend|niyat qilmoq|I intend to study abroad.|Chet elda oʻqishni niyat qilganman.|B1|core|intention (n)
+invite|taklif qilmoq|She invited us to dinner.|U bizni kechki ovqatga taklif qildi.|B1|core|invitation (n)
+join|qoʻshilmoq|Can I join your team?|Jamoangizga qoʻshilsam boʻladimi?|B1|core
+manage|eplamoq / boshqarmoq|I managed to finish on time.|Oʻz vaqtida tugatishni epladim.|B1|core|management (n)
+mention|tilga olmoq|He didn't mention the price.|U narxni tilga olmadi.|B1|core
+notice|payqamoq|I noticed a mistake in the text.|Matnda xatoni payqadim.|B1|core
+offer|taklif qilmoq (biror narsa)|They offered me a job.|Ular menga ish taklif qilishdi.|B1|core
+own|egalik qilmoq|They own two cars.|Ularning ikkita mashinasi bor.|B1|core|owner (n)
+persuade|koʻndirmoq|I persuaded him to come.|Uni kelishga koʻndirdim.|B1|core
+prevent|oldini olmoq|Washing hands prevents illness.|Qoʻl yuvish kasallikning oldini oladi.|B1|core|prevention (n)
+promise|vaʼda bermoq|I promise to call you.|Sizga qoʻngʻiroq qilishga vaʼda beraman.|B1|core
+protect|himoya qilmoq|Sunglasses protect your eyes.|Quyosh koʻzoynagi koʻzlaringizni himoya qiladi.|B1|core|protection (n)
+prove|isbotlamoq|Can you prove it?|Buni isbotlay olasizmi?|B1|core|proof (n)
+realize|anglab yetmoq|I realized I was lost.|Adashib qolganimni angladim.|B1|core
+recognize|tanimoq|I didn't recognize you!|Sizni tanimabman!|B1|core
+recommend|tavsiya qilmoq|Can you recommend a good book?|Yaxshi kitob tavsiya qila olasizmi?|B1|core|recommendation (n)
+refuse|rad etmoq|He refused to answer.|U javob berishni rad etdi.|B1|core|refusal (n)
+remind|eslatmoq|Remind me to buy milk.|Sut olishni eslatib qoʻying.|B1|core|reminder (n)
+replace|almashtirmoq|We need to replace the old window.|Eski derazani almashtirishimiz kerak.|B1|core
+reply|javob bermoq|She didn't reply to my message.|U xabarimga javob bermadi.|B1|core
+succeed|muvaffaqiyat qozonmoq|If you work hard, you will succeed.|Qattiq mehnat qilsangiz, muvaffaqiyat qozonasiz.|B1|core|success (n), successful (adj)
+suggest|taklif qilmoq (gʻoya)|I suggest we take a taxi.|Taksi olishni taklif qilaman.|B1|core|suggestion (n)
+suppose|deb hisoblamoq / faraz qilmoq|I suppose you are right.|Menimcha, siz haqsiz.|B1|core
+waste|isrof qilmoq|Don't waste your time.|Vaqtingizni isrof qilmang.|B1|core
+wonder|qiziqmoq / hayron boʻlmoq|I wonder where he is.|U qayerda ekan, deb oʻylayapman.|B1|core
+certain|aniq / ishonchli|Are you certain about that?|Bunga aniq ishonasizmi?|B1|core|certainly (adv)
+common|keng tarqalgan / umumiy|It is a common mistake.|Bu keng tarqalgan xato.|B1|core
+convenient|qulay|Is Friday convenient for you?|Juma sizga qulaymi?|B1|core|convenience (n)
+huge|ulkan|They live in a huge house.|Ular ulkan uyda yashashadi.|B1|core
+likely|ehtimoli bor|It is likely to rain tonight.|Bugun kechqurun yomgʻir yogʻishi ehtimoli bor.|B1|core
+necessary|zarur|Is it necessary to book a table?|Stolni oldindan band qilish shartmi?|B1|core
+ordinary|oddiy|It was an ordinary day.|Bu oddiy kun edi.|B1|core
+possible|mumkin|Is it possible to change the date?|Sanani oʻzgartirish mumkinmi?|B1|core|possibility (n)
+serious|jiddiy|This is a serious problem.|Bu jiddiy muammo.|B1|core|seriously (adv)
+suitable|mos / yaroqli|This film is not suitable for children.|Bu film bolalar uchun mos emas.|B1|core
+unusual|gʻayrioddiy|What an unusual name!|Qanday gʻayrioddiy ism!|B1|core
+relative|qarindosh|We visited our relatives in Samarkand.|Samarqanddagi qarindoshlarimizni yoʻqlab bordik.|B1|family
+relationship|munosabat|They have a good relationship.|Ularning munosabati yaxshi.|B1|family
+marriage|nikoh|Their marriage lasted fifty years.|Ularning nikohi ellik yil davom etdi.|B1|family|marry (v), married (adj)
+divorce|ajrashish|Her parents got a divorce.|Uning ota-onasi ajrashishdi.|B1|family|divorced (adj)
+engaged|unashtirilgan|My sister got engaged last week.|Opam oʻtgan hafta unashtirildi.|B1|family|engagement (n)
+wedding|toʻy|The wedding was in a big hall.|Toʻy katta zalda boʻldi.|B1|family
+bride|kelin|The bride wore a white dress.|Kelin oq koʻylak kiygan edi.|B1|family
+groom|kuyov|The groom was very nervous.|Kuyov juda hayajonlangan edi.|B1|family
+twin|egizak|I have a twin brother.|Mening egizak akam bor.|B1|family
+nephew|jiyan (oʻgʻil)|My nephew is five years old.|Jiyanim besh yoshda.|B1|family
+niece|jiyan (qiz)|My niece loves drawing.|Jiyanim rasm chizishni yaxshi koʻradi.|B1|family
+cousin|amakivachcha / xolavachcha|My cousin lives in Tashkent.|Amakivachcham Toshkentda yashaydi.|B1|family
+grandchild|nevara|She has six grandchildren.|Uning oltita nevarasi bor.|B1|family
+childhood|bolalik|I had a happy childhood.|Bolaligim baxtli oʻtgan.|B1|family
+teenager|oʻsmir|Teenagers love social media.|Oʻsmirlar ijtimoiy tarmoqlarni yaxshi koʻradi.|B1|family
+elderly|keksa|We should help elderly people.|Keksa odamlarga yordam berishimiz kerak.|B1|family
+stranger|notanish odam|Don't talk to strangers.|Notanish odamlar bilan gaplashmang.|B1|family
+host|mezbon|The host welcomed everyone.|Mezbon hammani kutib oldi.|B1|family
+grow up|voyaga yetmoq|I grew up in a small village.|Men kichik qishloqda voyaga yetganman.|B1|family
+get on with|yaxshi chiqishmoq|I get on well with my brother.|Akam bilan yaxshi chiqishaman.|B1|family
+respect|hurmat|Children should show respect to adults.|Bolalar kattalarga hurmat koʻrsatishi kerak.|B1|family|respectful (adj)
+trust|ishonch|Trust is important in a friendship.|Doʻstlikda ishonch muhim.|B1|family
+appearance|tashqi koʻrinish|Don't judge people by their appearance.|Odamlarni tashqi koʻrinishiga qarab baholamang.|B1|family
+personality|xarakter / shaxsiyat|She has a strong personality.|Uning xarakteri kuchli.|B1|family
+generous|saxiy|My uncle is very generous.|Amakim juda saxiy.|B1|family|generosity (n)
+selfish|xudbin|Don't be so selfish.|Bunchalik xudbin boʻlmang.|B1|family
+polite|xushmuomala|He is always polite to everyone.|U har doim hammaga xushmuomala.|B1|family|politely (adv)
+rude|qoʻpol|It's rude to interrupt people.|Odamlarning gapini boʻlish qoʻpollik.|B1|family
+shy|uyatchan|She was too shy to speak.|U gapirishga juda uyaldi.|B1|family
+confident|oʻziga ishongan|He feels confident before exams.|U imtihonlar oldidan oʻziga ishonadi.|B1|family|confidence (n)
+reliable|ishonchli|She is a reliable friend.|U ishonchli doʻst.|B1|family
+cheerful|quvnoq|My grandmother is always cheerful.|Buvim har doim quvnoq.|B1|family
+furniture|mebel|We bought new furniture.|Yangi mebel sotib oldik.|B1|home
+apartment|kvartira|They rent a small apartment.|Ular kichik kvartira ijaraga olishgan.|B1|home
+rent|ijara haqi / ijaraga olmoq|The rent is too high.|Ijara haqi juda baland.|B1|home
+landlord|uy egasi|The landlord fixed the heating.|Uy egasi isitish tizimini tuzatdi.|B1|home
+move|koʻchmoq|We moved to a new flat.|Yangi kvartiraga koʻchdik.|B1|home
+ceiling|shift|The ceiling is very high.|Shift juda baland.|B1|home
+stairs|zinapoya|Take the stairs, not the lift.|Liftdan emas, zinadan chiqing.|B1|home
+roof|tom|The roof needs repairing.|Tomni taʼmirlash kerak.|B1|home
+garage|garaj|The car is in the garage.|Mashina garajda.|B1|home
+balcony|balkon|We have breakfast on the balcony.|Balkonda nonushta qilamiz.|B1|home
+shelf|javon|Put the books on the shelf.|Kitoblarni javonga qoʻying.|B1|home
+drawer|tortma|The scissors are in the top drawer.|Qaychi yuqori tortmada.|B1|home
+carpet|gilam|They have a beautiful carpet.|Ularning chiroyli gilami bor.|B1|home
+curtain|parda|Close the curtains, please.|Pardalarni yoping, iltimos.|B1|home
+pillow|yostiq|I need a soft pillow.|Menga yumshoq yostiq kerak.|B1|home
+blanket|adyol|It's cold. Take a blanket.|Sovuq. Adyol oling.|B1|home
+fridge|muzlatgich|There is milk in the fridge.|Muzlatgichda sut bor.|B1|home
+washing machine|kir yuvish mashinasi|The washing machine is broken.|Kir yuvish mashinasi buzilgan.|B1|home
+heating|isitish tizimi|Turn on the heating.|Isitishni yoqing.|B1|home
+housework|uy ishlari|We share the housework.|Uy ishlarini boʻlishib qilamiz.|B1|home
+tidy|tartibli / yigʻishtirmoq|Keep your room tidy.|Xonangizni tartibli saqlang.|B1|home
+mess|tartibsizlik|Your room is a mess!|Xonang ostin-ustin-ku!|B1|home|messy (adj)
+iron|dazmol / dazmollamoq|I need to iron my shirt.|Koʻylagimni dazmollashim kerak.|B1|home
+rubbish|chiqindi|Take out the rubbish, please.|Chiqindini chiqarib tashlang, iltimos.|B1|home
+switch on|yoqmoq|Switch on the light.|Chiroqni yoqing.|B1|home
+switch off|oʻchirmoq|Switch off the TV before bed.|Uxlashdan oldin televizorni oʻchiring.|B1|home
+repair|taʼmirlamoq|They repaired the old house.|Ular eski uyni taʼmirlashdi.|B1|home
+decorate|bezamoq|We decorated the room for the party.|Bayram uchun xonani bezadik.|B1|home|decoration (n)
+comfortable|qulay / shinam|This sofa is very comfortable.|Bu divan juda qulay.|B1|home|comfort (n)
+neighbourhood|mahalla / atrof|It's a quiet neighbourhood.|Bu tinch mahalla.|B1|home
+routine|kun tartibi|My morning routine starts at six.|Ertalabki kun tartibim soat oltida boshlanadi.|B1|home
+oversleep|uxlab qolmoq|I overslept and missed the bus.|Uxlab qolib, avtobusdan qoldim.|B1|home
+ingredient|masalliq|What are the ingredients of plov?|Palovning masalliqlari nimalar?|B1|food
+recipe|retsept|This is my mother's recipe.|Bu onamning retsepti.|B1|food
+flavour|taʼm|I like the flavour of mint.|Yalpizning taʼmi menga yoqadi.|B1|food
+spicy|achchiq (ziravorli)|I don't like spicy food.|Achchiq ovqatni yoqtirmayman.|B1|food
+sour|nordon|Lemons are sour.|Limon nordon.|B1|food
+bitter|taxir|This coffee is too bitter.|Bu qahva juda taxir.|B1|food
+raw|xom|Don't eat raw meat.|Xom goʻsht yemang.|B1|food
+frozen|muzlatilgan|We bought frozen vegetables.|Muzlatilgan sabzavot sotib oldik.|B1|food
+boil|qaynatmoq|Boil the water first.|Avval suvni qaynating.|B1|food
+fry|qovurmoq|Fry the onions in oil.|Piyozni yogʻda qovuring.|B1|food|fried (adj)
+bake|pishirmoq (pechda)|My grandmother bakes bread.|Buvim non yopadi.|B1|food|bakery (n)
+roast|qovurilgan / qovurmoq|We had roast chicken for dinner.|Kechki ovqatga qovurilgan tovuq yedik.|B1|food
+grill|panjarada pishirmoq|Let's grill some meat.|Goʻsht kabob qilaylik.|B1|food
+mix|aralashtirmoq|Mix the flour and the eggs.|Un va tuxumni aralashtiring.|B1|food|mixture (n)
+pour|quymoq|Pour the milk into a glass.|Sutni stakanga quying.|B1|food
+slice|boʻlak / toʻgʻramoq|Can I have a slice of cake?|Bir boʻlak tort olsam boʻladimi?|B1|food
+peel|poʻstini archimoq|Peel the potatoes, please.|Kartoshkalarni arching, iltimos.|B1|food
+flour|un|We need flour to make bread.|Non yopish uchun un kerak.|B1|food
+oil|yogʻ|Add a little oil to the pan.|Tovaga ozgina yogʻ qoʻshing.|B1|food
+pepper|qalampir / murch|Add salt and pepper.|Tuz va murch qoʻshing.|B1|food
+garlic|sarimsoq|This sauce has a lot of garlic.|Bu sousda sarimsoq koʻp.|B1|food
+sauce|sous|Pasta with tomato sauce, please.|Pomidor sousli makaron, iltimos.|B1|food
+dessert|shirinlik (desert)|What's for dessert?|Shirinlikka nima bor?|B1|food
+snack|yengil tamaddi|I eat a snack at four o'clock.|Soat toʻrtda yengil tamaddi qilaman.|B1|food
+tip|choychaqa|We left a tip for the waiter.|Ofitsiantga choychaqa qoldirdik.|B1|food
+vegetarian|vegetarian|Do you have vegetarian dishes?|Vegetarian taomlaringiz bormi?|B1|food
+dish|taom / likopcha|Plov is our national dish.|Palov milliy taomimiz.|B1|food
+meal|ovqat (bir mahal)|We have three meals a day.|Kuniga uch mahal ovqatlanamiz.|B1|food
+appetite|ishtaha|I have no appetite today.|Bugun ishtaham yoʻq.|B1|food
+pack|qadoq / joylamoq|Buy a pack of biscuits.|Bir quti pechenye oling.|B1|food
+jar|banka|Open this jar of honey.|Bu asal bankasini oching.|B1|food
+pollution|ifloslanish|Air pollution is a big problem.|Havoning ifloslanishi katta muammo.|B1|nature|pollute (v)
+climate|iqlim|The climate is changing.|Iqlim oʻzgaryapti.|B1|nature
+temperature|harorat|The temperature is 35 degrees.|Harorat 35 daraja.|B1|nature
+degree|daraja (harorat)|It's minus five degrees today.|Bugun minus besh daraja.|B1|nature
+forecast|prognoz|The forecast says it will snow.|Prognozga koʻra qor yogʻadi.|B1|nature
+storm|boʻron|The storm broke many trees.|Boʻron koʻp daraxtlarni sindirdi.|B1|nature|stormy (adj)
+thunder|momaqaldiroq|I heard thunder last night.|Kecha kechasi momaqaldiroq eshitdim.|B1|nature
+lightning|chaqmoq|Lightning hit the tall tree.|Chaqmoq baland daraxtga urildi.|B1|nature
+fog|tuman|There was thick fog this morning.|Bugun ertalab quyuq tuman bor edi.|B1|nature|foggy (adj)
+flood|toshqin|The flood damaged many homes.|Toshqin koʻp uylarga zarar yetkazdi.|B1|nature
+drought|qurgʻoqchilik|The drought killed the crops.|Qurgʻoqchilik ekinlarni nobud qildi.|B1|nature
+earthquake|zilzila|The earthquake was very strong.|Zilzila juda kuchli boʻldi.|B1|nature
+valley|vodiy|The Fergana Valley is very green.|Fargʻona vodiysi juda yam-yashil.|B1|nature
+hill|tepalik|We climbed the hill.|Tepalikka chiqdik.|B1|nature
+coast|qirgʻoq|They live on the coast.|Ular dengiz qirgʻogʻida yashashadi.|B1|nature
+island|orol|The island has beautiful beaches.|Orolda chiroyli plyajlar bor.|B1|nature
+wildlife|yovvoyi tabiat|The park is full of wildlife.|Bogʻ yovvoyi hayvonlarga toʻla.|B1|nature
+species|tur (biologik)|Many species are in danger.|Koʻplab turlar xavf ostida.|B1|nature
+insect|hasharot|Bees are useful insects.|Asalarilar foydali hasharotlar.|B1|nature
+plant|oʻsimlik / ekmoq|Water the plants every day.|Oʻsimliklarni har kuni sugʻoring.|B1|nature
+seed|urugʻ|Plant the seeds in spring.|Urugʻlarni bahorda eking.|B1|nature
+soil|tuproq|The soil here is very rich.|Bu yerdagi tuproq juda unumdor.|B1|nature
+recycle|qayta ishlamoq|We recycle paper and plastic.|Qogʻoz va plastikni qayta ishlaymiz.|B1|nature|recycling (n)
+plastic|plastik|Don't use plastic bags.|Plastik paketlardan foydalanmang.|B1|nature
+natural|tabiiy|This juice is 100% natural.|Bu sharbat 100% tabiiy.|B1|nature|nature (n)
+damage|zarar / zarar yetkazmoq|Smoke damages your lungs.|Tutun oʻpkangizga zarar yetkazadi.|B1|nature
+sunrise|quyosh chiqishi|We watched the sunrise.|Quyosh chiqishini tomosha qildik.|B1|nature
+sunset|quyosh botishi|The sunset was beautiful.|Quyosh botishi chiroyli edi.|B1|nature
+journey|safar (yoʻl)|The journey took six hours.|Safar olti soat davom etdi.|B1|travel
+destination|manzil|Samarkand is a popular destination.|Samarqand mashhur manzil.|B1|travel
+accommodation|turar joy|The price includes accommodation.|Narxga turar joy kiradi.|B1|travel
+reservation|bron|I have a reservation for two nights.|Ikki kechaga bronim bor.|B1|travel|reserve (v)
+departure|joʻnash|Departure is at 7 a.m.|Joʻnash ertalab soat 7 da.|B1|travel|depart (v)
+arrival|yetib kelish|The arrival time is 10:30.|Yetib kelish vaqti 10:30.|B1|travel
+delay|kechikish|There is a two-hour delay.|Ikki soatlik kechikish bor.|B1|travel|delayed (adj)
+cancel|bekor qilmoq|They cancelled our flight.|Reysimizni bekor qilishdi.|B1|travel|cancellation (n)
+flight|reys / parvoz|The flight was very long.|Parvoz juda uzoq edi.|B1|travel
+boarding pass|bort taloni|Show your boarding pass, please.|Bort taloningizni koʻrsating, iltimos.|B1|travel
+gate|chiqish yoʻlagi (aeroportda)|Our flight leaves from gate 5.|Reysimiz 5-chiqishdan joʻnaydi.|B1|travel
+platform|platforma|The train leaves from platform 2.|Poyezd 2-platformadan joʻnaydi.|B1|travel
+return ticket|borib-kelish chiptasi|A return ticket to Bukhara, please.|Buxoroga borib-kelish chiptasi, iltimos.|B1|travel
+single ticket|bir tomonlama chipta|A single ticket is cheaper.|Bir tomonlama chipta arzonroq.|B1|travel
+customs|bojxona|We waited at customs for an hour.|Bojxonada bir soat kutdik.|B1|travel
+tourist|sayyoh|The city is full of tourists.|Shahar sayyohlarga toʻla.|B1|travel|tourism (n)
+guide|gid / yoʻl koʻrsatuvchi|Our guide spoke good English.|Gidimiz yaxshi inglizcha gapirardi.|B1|travel
+sightseeing|diqqatga sazovor joylarni koʻrish|We went sightseeing in the old city.|Eski shaharda diqqatga sazovor joylarni koʻrdik.|B1|travel
+souvenir|esdalik sovgʻa|I bought souvenirs for my friends.|Doʻstlarimga esdalik sovgʻalar oldim.|B1|travel
+view|manzara|The view from the hotel was amazing.|Mehmonxonadan manzara ajoyib edi.|B1|travel
+crowded|odam gavjum|The bus was very crowded.|Avtobus juda gavjum edi.|B1|travel|crowd (n)
+direction|yoʻnalish|Which direction is the station?|Bekat qaysi tomonda?|B1|travel
+corner|burchak / muyulish|The bank is on the corner.|Bank muyulishda.|B1|travel
+crossroads|chorraha|Turn left at the crossroads.|Chorrahada chapga buriling.|B1|travel
+underground|metro|Let's take the underground.|Metroda boraylik.|B1|travel
+pedestrian|piyoda|This street is for pedestrians only.|Bu koʻcha faqat piyodalar uchun.|B1|travel
+fare|yoʻl haqi|The bus fare is two thousand soums.|Avtobus yoʻl haqi ikki ming soʻm.|B1|travel
+suitcase|chamadon|My suitcase is too heavy.|Chamadonim juda ogʻir.|B1|travel
+backpack|ryukzak|He travels with just a backpack.|U faqat ryukzak bilan sayohat qiladi.|B1|travel
+explore|tadqiq qilmoq / aylanib chiqmoq|We explored the mountains.|Togʻlarni aylanib chiqdik.|B1|travel|exploration (n)
+adventure|sarguzasht|The trip was a real adventure.|Sayohat haqiqiy sarguzasht boʻldi.|B1|travel
+local|mahalliy|Try the local food.|Mahalliy taomni tatib koʻring.|B1|travel
+ancient|qadimiy|Bukhara is an ancient city.|Buxoro qadimiy shahar.|B1|travel
+employer|ish beruvchi|My employer pays me well.|Ish beruvchim menga yaxshi maosh toʻlaydi.|B1|work|employ (v)
+employee|xodim|The company has 200 employees.|Kompaniyada 200 nafar xodim bor.|B1|work
+staff|xodimlar|The staff are very helpful.|Xodimlar juda yordamga tayyor.|B1|work
+apply|ariza bermoq|I applied for the job.|Ishga ariza berdim.|B1|work|application (n)
+candidate|nomzod|There are ten candidates for this job.|Bu ishga oʻnta nomzod bor.|B1|work
+qualification|malaka|What qualifications do you have?|Qanday malakangiz bor?|B1|work|qualified (adj)
+hire|ishga olmoq|They hired two new teachers.|Ular ikkita yangi oʻqituvchini ishga olishdi.|B1|work
+fire|ishdan boʻshatmoq|He was fired for being late.|Kechikkani uchun ishdan boʻshatildi.|B1|work
+quit|tashlab ketmoq (ishni)|She quit her job last month.|U oʻtgan oy ishini tashlab ketdi.|B1|work
+retire|nafaqaga chiqmoq|My father retired at sixty.|Otam oltmish yoshda nafaqaga chiqdi.|B1|work|retirement (n)
+promotion|lavozimga koʻtarilish|She got a promotion.|U lavozimga koʻtarildi.|B1|work|promote (v)
+part-time|yarim stavka|I have a part-time job.|Mening yarim stavkali ishim bor.|B1|work
+full-time|toʻliq stavka|He works full-time in a bank.|U bankda toʻliq stavkada ishlaydi.|B1|work
+overtime|qoʻshimcha ish vaqti|We worked overtime yesterday.|Kecha qoʻshimcha vaqt ishladik.|B1|work
+wage|ish haqi (soatbay)|The minimum wage went up.|Eng kam ish haqi oshdi.|B1|work
+unemployed|ishsiz|He has been unemployed for a year.|U bir yildan beri ishsiz.|B1|work|unemployment (n)
+responsible|masʼul|Who is responsible for this?|Bunga kim masʼul?|B1|work|responsibility (n)
+duty|vazifa / burch|It's my duty to help.|Yordam berish mening burchim.|B1|work
+report|hisobot|I must finish the report today.|Hisobotni bugun tugatishim kerak.|B1|work
+negotiate|muzokara qilmoq|They negotiated a better price.|Ular yaxshiroq narx boʻyicha kelishishdi.|B1|work|negotiation (n)
+sign|imzolamoq|Please sign here.|Iltimos, shu yerga imzo qoʻying.|B1|work|signature (n)
+profit|foyda|The company made a big profit.|Kompaniya katta foyda koʻrdi.|B1|work
+loss|zarar / yoʻqotish|The shop made a loss this year.|Doʻkon bu yil zarar koʻrdi.|B1|work
+business|biznes|He runs a small business.|U kichik biznes yuritadi.|B1|work
+factory|zavod|My uncle works in a factory.|Amakim zavodda ishlaydi.|B1|work
+lawyer|advokat / huquqshunos|She wants to become a lawyer.|U huquqshunos boʻlmoqchi.|B1|work
+accountant|buxgalter|The accountant checks the money.|Buxgalter pullarni tekshiradi.|B1|work
+architect|meʼmor|An architect designed this building.|Bu binoni meʼmor loyihalagan.|B1|work
+journalist|jurnalist|The journalist asked many questions.|Jurnalist koʻp savol berdi.|B1|work
+mechanic|mexanik / usta|The mechanic fixed my car.|Usta mashinamni tuzatdi.|B1|work
+pilot|uchuvchi|The pilot welcomed the passengers.|Uchuvchi yoʻlovchilarni qutladi.|B1|work
+receptionist|qabulxona xodimi|Ask the receptionist for the key.|Kalitni qabulxona xodimidan soʻrang.|B1|work
+volunteer|koʻngilli|She works as a volunteer.|U koʻngilli boʻlib ishlaydi.|B1|work
+ambition|intilish / ambitsiya|His ambition is to be a doctor.|Uning orzusi shifokor boʻlish.|B1|work|ambitious (adj)
+subject|fan (maktabda)|My favourite subject is history.|Eng sevimli fanim tarix.|B1|study
+graduate|bitirmoq|He graduated from university in 2020.|U 2020-yilda universitetni bitirdi.|B1|study|graduation (n)
+course|kurs|I'm taking an English course.|Ingliz tili kursida oʻqiyapman.|B1|study
+term|semestr / chorak|The new term starts in September.|Yangi semestr sentabrda boshlanadi.|B1|study
+timetable|dars jadvali|Check the timetable for Monday.|Dushanba kungi dars jadvalini tekshiring.|B1|study
+professor|professor|Our professor is very strict.|Professorimiz juda talabchan.|B1|study
+classmate|sinfdosh / kursdosh|My classmates helped me.|Sinfdoshlarim menga yordam berishdi.|B1|study
+essay|insho|Write an essay about your city.|Shahringiz haqida insho yozing.|B1|study
+mark|baho|I got a good mark in maths.|Matematikadan yaxshi baho oldim.|B1|study
+certificate|sertifikat|You will get a certificate at the end.|Oxirida sertifikat olasiz.|B1|study
+scholarship|stipendiya / grant|He won a scholarship to study in Korea.|U Koreyada oʻqish uchun grant yutdi.|B1|study
+memorize|yodlamoq|Memorize these ten words.|Bu oʻnta soʻzni yodlang.|B1|study|memory (n)
+cheat|koʻchirmoq (aldamoq)|Don't cheat in the exam.|Imtihonda koʻchirmang.|B1|study
+attend|qatnashmoq|I attend classes every day.|Har kuni darslarga qatnashaman.|B1|study|attendance (n)
+absent|yoʻq / qatnashmagan|Two students were absent today.|Bugun ikki talaba darsda yoʻq edi.|B1|study|absence (n)
+education|taʼlim|Education is the key to success.|Taʼlim muvaffaqiyat kaliti.|B1|study|educational (adj)
+fluent|ravon|She speaks fluent English.|U ravon inglizcha gapiradi.|B1|study|fluency (n)
+native speaker|ona tili sohibi|Our teacher is a native speaker.|Oʻqituvchimiz ingliz tili sohibi.|B1|study
+vocabulary|lugʻat boyligi|Reading improves your vocabulary.|Oʻqish lugʻat boyligingizni oshiradi.|B1|study
+translate|tarjima qilmoq|Can you translate this letter?|Bu xatni tarjima qila olasizmi?|B1|study|translation (n)
+handwriting|qoʻl yozuvi|His handwriting is hard to read.|Uning qoʻl yozuvini oʻqish qiyin.|B1|study
+experiment|tajriba (ilmiy)|We did an experiment in chemistry.|Kimyo darsida tajriba oʻtkazdik.|B1|study
+solve|yechmoq|Can you solve this problem?|Bu masalani yecha olasizmi?|B1|study|solution (n)
+instructions|koʻrsatmalar|Read the instructions carefully.|Koʻrsatmalarni diqqat bilan oʻqing.|B1|study
+headache|bosh ogʻrigʻi|I have a terrible headache.|Boshim qattiq ogʻriyapti.|B1|health
+toothache|tish ogʻrigʻi|I have toothache, I need a dentist.|Tishim ogʻriyapti, stomatolog kerak.|B1|health
+cough|yoʻtal / yoʻtalmoq|He has a bad cough.|U qattiq yoʻtalyapti.|B1|health
+sneeze|aksirmoq|I sneeze a lot in spring.|Bahorda koʻp aksiraman.|B1|health
+sore throat|tomoq ogʻrigʻi|I have a sore throat.|Tomogʻim ogʻriyapti.|B1|health
+flu|gripp|She is in bed with flu.|U gripp boʻlib yotibdi.|B1|health
+allergy|allergiya|I have an allergy to cats.|Menda mushukka allergiya bor.|B1|health|allergic (adj)
+wound|yara|Clean the wound with water.|Yarani suv bilan tozalang.|B1|health
+bleed|qon ketmoq|His nose is bleeding.|Uning burnidan qon ketyapti.|B1|health
+broken|singan|I think my arm is broken.|Menimcha, qoʻlim singan.|B1|health
+treatment|davolash|The treatment takes two weeks.|Davolash ikki hafta davom etadi.|B1|health|treat (v)
+cure|davo / davolamoq|There is no cure for a cold.|Shamollashning aniq davosi yoʻq.|B1|health
+prescription|retsept (dori)|You need a prescription for this medicine.|Bu dori uchun retsept kerak.|B1|health|prescribe (v)
+pill|tabletka|Take two pills a day.|Kuniga ikki tabletka iching.|B1|health
+nurse|hamshira|The nurse gave me an injection.|Hamshira menga ukol qildi.|B1|health
+surgeon|jarroh|The surgeon operated on his heart.|Jarroh uning yuragini operatsiya qildi.|B1|health|surgery (n)
+operation|operatsiya|The operation was successful.|Operatsiya muvaffaqiyatli oʻtdi.|B1|health
+symptom|alomat|What are your symptoms?|Qanday alomatlaringiz bor?|B1|health
+check-up|tibbiy koʻrik|I have a check-up every year.|Har yili tibbiy koʻrikdan oʻtaman.|B1|health
+fit|baquvvat / sogʻlom|He keeps fit by running.|U yugurib, sogʻligʻini saqlaydi.|B1|health|fitness (n)
+lifestyle|turmush tarzi|A healthy lifestyle is important.|Sogʻlom turmush tarzi muhim.|B1|health
+smoke|chekmoq|He stopped smoking last year.|U oʻtgan yili chekishni tashladi.|B1|health
+vitamin|vitamin|Oranges have a lot of vitamin C.|Apelsinda C vitamini koʻp.|B1|health
+dizzy|boshi aylanayotgan|I feel dizzy when I stand up.|Oʻrnimdan tursam, boshim aylanadi.|B1|health
+sick|kasal|I feel sick after the bus ride.|Avtobusda yurgandan keyin koʻnglim ayniyapti.|B1|health
+swollen|shishgan|My ankle is swollen.|Toʻpigʻim shishib ketgan.|B1|health
+bargain|arzon xarid|This jacket was a real bargain.|Bu kurtka juda arzonga tushdi.|B1|shopping
+refund|pulni qaytarish|Can I get a refund?|Pulimni qaytarib olsam boʻladimi?|B1|shopping
+exchange|almashtirmoq|Can I exchange these shoes?|Bu poyabzalni almashtirsam boʻladimi?|B1|shopping
+customer service|mijozlarga xizmat|Call customer service for help.|Yordam uchun mijozlarga xizmat boʻlimiga qoʻngʻiroq qiling.|B1|shopping
+brand|brend / marka|What brand is your phone?|Telefoningiz qaysi markada?|B1|shopping
+quality|sifat|The quality of this bag is good.|Bu sumkaning sifati yaxshi.|B1|shopping
+advertisement|reklama|I saw an advertisement on TV.|Televizorda reklama koʻrdim.|B1|shopping|advertise (v)
+sale|chegirmali savdo|There is a sale at the mall.|Savdo markazida chegirmalar boʻlyapti.|B1|shopping
+shopping centre|savdo markazi|Let's meet at the shopping centre.|Savdo markazida uchrashaylik.|B1|shopping
+checkout|kassa|Pay at the checkout.|Kassada toʻlang.|B1|shopping
+queue|navbat|There was a long queue at the bank.|Bankda uzun navbat bor edi.|B1|shopping
+trolley|aravacha (doʻkonda)|Take a trolley, we need a lot.|Aravacha oling, koʻp narsa kerak.|B1|shopping
+deliver|yetkazib bermoq|They will deliver the sofa tomorrow.|Divanni ertaga yetkazib berishadi.|B1|shopping|delivery (n)
+order online|onlayn buyurtma qilmoq|I often order clothes online.|Kiyimlarni koʻpincha onlayn buyurtma qilaman.|B1|shopping
+suit|yarashmoq|That colour suits you.|Bu rang sizga yarashadi.|B1|shopping
+fashion|moda|She loves fashion.|U modani yaxshi koʻradi.|B1|shopping|fashionable (adj)
+second-hand|ishlatilgan|I bought a second-hand car.|Ishlatilgan mashina sotib oldim.|B1|shopping
+wallet|hamyon|I lost my wallet.|Hamyonimni yoʻqotib qoʻydim.|B1|shopping
+coin|tanga|I have some coins in my pocket.|Choʻntagimda bir nechta tanga bor.|B1|shopping
+note|qogʻoz pul|Do you have a smaller note?|Maydaroq pulingiz bormi?|B1|shopping
+credit card|kredit karta|Can I pay by credit card?|Kredit karta bilan toʻlasam boʻladimi?|B1|shopping
+loan|qarz / kredit|He took a loan from the bank.|U bankdan kredit oldi.|B1|shopping
+owe|qarzdor boʻlmoq|I owe you ten dollars.|Sizdan oʻn dollar qarzdorman.|B1|shopping
+budget|byudjet|We are on a tight budget.|Byudjetimiz cheklangan.|B1|shopping
+worth|arziydi / qiymatga ega|This ring is worth a lot.|Bu uzuk juda qimmat turadi.|B1|shopping
+price tag|narx yorligʻi|There's no price tag on it.|Unda narx yorligʻi yoʻq.|B1|shopping
+emotion|his-tuygʻu|It's hard to hide your emotions.|His-tuygʻularingizni yashirish qiyin.|B1|feelings|emotional (adj)
+anxious|xavotirli|I feel anxious before exams.|Imtihonlar oldidan xavotirlanaman.|B1|feelings|anxiety (n)
+disappointed|hafsalasi pir boʻlgan|I was disappointed with the film.|Filmdan hafsalam pir boʻldi.|B1|feelings|disappointment (n)
+embarrassed|xijolat boʻlgan|I was embarrassed by my mistake.|Xatoyimdan xijolat boʻldim.|B1|feelings|embarrassing (adj)
+frightened|qoʻrqib ketgan|The child was frightened by the dog.|Bola itdan qoʻrqib ketdi.|B1|feelings
+grateful|minnatdor|I'm grateful for your help.|Yordamingiz uchun minnatdorman.|B1|feelings|gratitude (n)
+jealous|rashkchi / hasadgoʻy|He is jealous of his brother.|U akasiga hasad qiladi.|B1|feelings|jealousy (n)
+lonely|yolgʻiz (oʻzini)|She felt lonely in the new city.|U yangi shaharda oʻzini yolgʻiz his qildi.|B1|feelings|loneliness (n)
+relaxed|xotirjam|I feel relaxed after yoga.|Yogadan keyin oʻzimni xotirjam his qilaman.|B1|feelings
+satisfied|mamnun|Are you satisfied with the result?|Natijadan mamnunmisiz?|B1|feelings|satisfaction (n)
+upset|xafa|She was upset about the news.|U yangilikdan xafa boʻldi.|B1|feelings
+annoyed|jahli chiqqan|I'm annoyed with my brother.|Akamdan jahlim chiqqan.|B1|feelings|annoying (adj)
+confused|chalkashib qolgan|I'm confused. Can you explain again?|Chalkashib ketdim. Yana tushuntira olasizmi?|B1|feelings|confusing (adj)
+amazed|hayratda|We were amazed by the view.|Manzaradan hayratda qoldik.|B1|feelings|amazing (adj)
+delighted|juda xursand|I'm delighted to meet you.|Siz bilan tanishganimdan juda xursandman.|B1|feelings
+miserable|baxtsiz / ahvoli yomon|I felt miserable in the rain.|Yomgʻirda ahvolim yomon edi.|B1|feelings
+homesick|vatanini sogʻingan|Students abroad often feel homesick.|Chet eldagi talabalar koʻpincha uyini sogʻinadi.|B1|feelings
+scared|qoʻrqqan|Are you scared of spiders?|Oʻrgimchakdan qoʻrqasizmi?|B1|feelings
+stressed|asabiylashgan|I feel stressed at work.|Ishda asabiylashaman.|B1|feelings
+mood|kayfiyat|He is in a good mood today.|Bugun uning kayfiyati yaxshi.|B1|feelings
+fear|qoʻrquv|She has a fear of flying.|U samolyotda uchishdan qoʻrqadi.|B1|feelings
+joy|shodlik|Her face was full of joy.|Uning yuzi shodlikka toʻla edi.|B1|feelings
+anger|gʻazab|He couldn't control his anger.|U gʻazabini boshqara olmadi.|B1|feelings
+regret|afsuslanmoq|I regret not studying harder.|Koʻproq oʻqimaganimdan afsuslanaman.|B1|feelings
+admire|qoyil qolmoq|I admire my mother.|Onamga qoyil qolaman.|B1|feelings|admiration (n)
+calm down|tinchlanmoq|Calm down and tell me what happened.|Tinchlaning va nima boʻlganini ayting.|B1|feelings
+cheer up|koʻnglini koʻtarmoq|Cheer up! It's not so bad.|Boshingizni koʻtaring! Unchalik yomon emas.|B1|feelings
+laptop|noutbuk|I do my homework on my laptop.|Uy vazifamni noutbukda qilaman.|B1|tech
+keyboard|klaviatura|The keyboard is not working.|Klaviatura ishlamayapti.|B1|tech
+upload|yuklash (internetga)|I uploaded the photos.|Rasmlarni yuklab qoʻydim.|B1|tech
+install|oʻrnatmoq|Install the app on your phone.|Ilovani telefoningizga oʻrnating.|B1|tech|installation (n)
+log in|tizimga kirmoq|Log in with your email.|Elektron pochtangiz bilan tizimga kiring.|B1|tech
+log out|tizimdan chiqmoq|Don't forget to log out.|Tizimdan chiqishni unutmang.|B1|tech
+username|foydalanuvchi nomi|Enter your username and password.|Foydalanuvchi nomi va parolni kiriting.|B1|tech
+social media|ijtimoiy tarmoqlar|She spends hours on social media.|U ijtimoiy tarmoqlarda soatlab vaqt oʻtkazadi.|B1|tech
+post|post / joylamoq|He posted a photo online.|U internetga rasm joyladi.|B1|tech
+share|ulashmoq|Share the link with your friends.|Havolani doʻstlaringiz bilan ulashing.|B1|tech
+wireless|simsiz|Is there wireless internet here?|Bu yerda simsiz internet bormi?|B1|tech
+signal|signal / aloqa|There is no signal in the mountains.|Togʻlarda aloqa yoʻq.|B1|tech
+virus|virus|My computer has a virus.|Kompyuterimga virus tushgan.|B1|tech
+hacker|xaker|A hacker stole the data.|Xaker maʼlumotlarni oʻgʻirladi.|B1|tech
+print|chop etmoq|Can you print this page?|Bu sahifani chop eta olasizmi?|B1|tech|printer (n)
+backup|zaxira nusxa|Always make a backup of your files.|Fayllaringizning doim zaxira nusxasini oling.|B1|tech
+invention|ixtiro|The phone is a great invention.|Telefon buyuk ixtiro.|B1|tech|invent (v), inventor (n)
+digital|raqamli|We live in a digital world.|Biz raqamli dunyoda yashaymiz.|B1|tech
+gadget|gadjet / moslama|He loves new gadgets.|U yangi gadjetlarni yaxshi koʻradi.|B1|tech
+smartphone|smartfon|Almost everyone has a smartphone.|Deyarli hammada smartfon bor.|B1|tech
+notification|bildirishnoma|Turn off notifications at night.|Kechasi bildirishnomalarni oʻchiring.|B1|tech
+browser|brauzer|Open the browser and search.|Brauzerni ochib, qidiring.|B1|tech
+hobby|xobbi / sevimli mashgʻulot|My hobby is collecting stamps.|Mening xobbim marka yigʻish.|B1|hobbies
+leisure|hordiq|Parks are places for leisure.|Bogʻlar hordiq chiqarish joyi.|B1|hobbies
+collect|yigʻmoq (kolleksiya)|He collects old coins.|U eski tangalarni yigʻadi.|B1|hobbies|collection (n)
+gardening|bogʻdorchilik|My father loves gardening.|Otam bogʻdorchilikni yaxshi koʻradi.|B1|hobbies
+photography|fotografiya|She is interested in photography.|U fotografiyaga qiziqadi.|B1|hobbies|photographer (n)
+knit|toʻqimoq|My grandmother knits sweaters.|Buvim sviter toʻqiydi.|B1|hobbies
+chess|shaxmat|Can you play chess?|Shaxmat oʻynay olasizmi?|B1|hobbies
+board game|stol oʻyini|We play board games on Sundays.|Yakshanba kunlari stol oʻyinlari oʻynaymiz.|B1|hobbies
+puzzle|jumboq / boshqotirma|He loves crossword puzzles.|U krossvordlarni yaxshi koʻradi.|B1|hobbies
+camping|lager / chodirda dam olish|We went camping in the mountains.|Togʻlarda chodir tikib dam oldik.|B1|hobbies
+hiking|piyoda sayr (togʻda)|Hiking is good exercise.|Togʻda piyoda sayr qilish yaxshi mashq.|B1|hobbies
+fishing|baliq ovi|My uncle goes fishing every weekend.|Amakim har dam olish kuni baliq oviga boradi.|B1|hobbies
+cycling|velosipedda yurish|Cycling to work is healthy.|Ishga velosipedda borish foydali.|B1|hobbies
+athlete|sportchi|She is a professional athlete.|U professional sportchi.|B1|hobbies|athletic (adj)
+coach|murabbiy|Our coach is very strict.|Murabbiyimiz juda talabchan.|B1|hobbies
+player|oʻyinchi|He is the best player in the team.|U jamoadagi eng yaxshi oʻyinchi.|B1|hobbies
+match|oʻyin / uchrashuv (sport)|Did you watch the match last night?|Kecha oʻyinni koʻrdingizmi?|B1|hobbies
+competition|musobaqa|She won a singing competition.|U qoʻshiq musobaqasida gʻolib boʻldi.|B1|hobbies|compete (v)
+championship|chempionat|They won the championship.|Ular chempionatda gʻolib boʻlishdi.|B1|hobbies|champion (n)
+tournament|turnir|The chess tournament starts tomorrow.|Shaxmat turniri ertaga boshlanadi.|B1|hobbies
+score|hisob / gol urmoq|What's the score?|Hisob qanday?|B1|hobbies
+draw|durang|The match ended in a draw.|Oʻyin durang bilan tugadi.|B1|hobbies
+beat|yengmoq|We beat them three to one.|Biz ularni uch-bir hisobida yengdik.|B1|hobbies
+lose|yutqazmoq|Our team lost the final.|Jamoamiz finalda yutqazdi.|B1|hobbies
+referee|hakam|The referee gave a red card.|Hakam qizil kartochka koʻrsatdi.|B1|hobbies
+fan|muxlis|He is a big football fan.|U katta futbol muxlisi.|B1|hobbies
+stadium|stadion|The stadium was full.|Stadion toʻla edi.|B1|hobbies
+gym|sport zali|I go to the gym three times a week.|Haftada uch marta sport zaliga boraman.|B1|hobbies
+race|poyga|He won the race easily.|U poygada osongina gʻolib boʻldi.|B1|hobbies
+medal|medal|She won a gold medal.|U oltin medal yutdi.|B1|hobbies
+prize|sovrin|The first prize is a new bike.|Birinchi sovrin yangi velosiped.|B1|hobbies
+wrestling|kurash|Wrestling is popular in Uzbekistan.|Oʻzbekistonda kurash mashhur.|B1|hobbies
+boxing|boks|He started boxing at ten.|U oʻn yoshida boks bilan shugʻullana boshladi.|B1|hobbies
+skiing|changʻi sporti|We go skiing in Chimgan.|Chimyonda changʻi uchamiz.|B1|hobbies
+skating|konkida uchish|Skating is fun in winter.|Qishda konkida uchish qiziqarli.|B1|hobbies
+yoga|yoga|Yoga helps me relax.|Yoga menga boʻshashishga yordam beradi.|B1|hobbies
+dance|raqs / raqsga tushmoq|She dances very well.|U juda yaxshi raqsga tushadi.|B1|hobbies|dancer (n)
+instrument|cholgʻu asbobi|Do you play an instrument?|Biror cholgʻu asbobida chalasizmi?|B1|hobbies
+guitar|gitara|He plays the guitar in a band.|U guruhda gitara chaladi.|B1|hobbies
+band|musiqa guruhi|My favourite band is from the UK.|Sevimli guruhim Britaniyadan.|B1|hobbies
+concert|konsert|We went to a concert on Saturday.|Shanba kuni konsertga bordik.|B1|hobbies
+paint|rasm chizmoq (boʻyoq bilan)|She paints beautiful landscapes.|U chiroyli manzaralar chizadi.|B1|hobbies|painting (n), painter (n)
+member|aʼzo|I'm a member of the chess club.|Men shaxmat klubi aʼzosiman.|B1|hobbies|membership (n)
+club|klub / toʻgarak|She joined the photography club.|U fotografiya toʻgaragiga qoʻshildi.|B1|hobbies
+amateur|havaskor|He is an amateur photographer.|U havaskor fotograf.|B1|hobbies
+entertainment|koʻngilochar|The hotel offers evening entertainment.|Mehmonxonada kechki koʻngilochar dasturlar bor.|B1|hobbies|entertain (v)
+president|prezident|The president gave a speech.|Prezident nutq soʻzladi.|B1|society
+election|saylov|The election is next month.|Saylov kelasi oyda.|B1|society|elect (v)
+vote|ovoz bermoq|Everyone over 18 can vote.|18 yoshdan oshganlarning hammasi ovoz bera oladi.|B1|society
+law|qonun|Everyone must obey the law.|Hamma qonunga boʻysunishi kerak.|B1|society
+rule|qoida|Follow the rules of the game.|Oʻyin qoidalariga amal qiling.|B1|society
+citizen|fuqaro|He is a citizen of Uzbekistan.|U Oʻzbekiston fuqarosi.|B1|society|citizenship (n)
+capital|poytaxt|Tashkent is the capital of Uzbekistan.|Toshkent Oʻzbekistonning poytaxti.|B1|society
+crime|jinoyat|Crime is low in this area.|Bu hududda jinoyatchilik past.|B1|society|criminal (n)
+police|politsiya|Call the police!|Politsiyaga qoʻngʻiroq qiling!|B1|society
+thief|oʻgʻri|The thief stole my bag.|Oʻgʻri sumkamni oʻgʻirladi.|B1|society|theft (n)
+steal|oʻgʻirlamoq|Someone stole my bike.|Kimdir velosipedimni oʻgʻirladi.|B1|society
+arrest|hibsga olmoq|The police arrested two men.|Politsiya ikki kishini hibsga oldi.|B1|society
+prison|qamoqxona|He spent five years in prison.|U besh yil qamoqda oʻtirdi.|B1|society
+court|sud|The case went to court.|Ish sudga oshirildi.|B1|society
+judge|sudya|The judge listened carefully.|Sudya diqqat bilan tingladi.|B1|society
+witness|guvoh|Were there any witnesses?|Guvohlar bormidi?|B1|society
+fine|jarima|I had to pay a fine for parking.|Toʻxtash joyi uchun jarima toʻlashim kerak boʻldi.|B1|society
+punish|jazolamoq|The boy was punished for lying.|Bola yolgʻon gapirgani uchun jazolandi.|B1|society|punishment (n)
+poverty|qashshoqlik|Many people live in poverty.|Koʻp odamlar qashshoqlikda yashaydi.|B1|society|poor (adj)
+wealthy|boy / badavlat|He comes from a wealthy family.|U badavlat oiladan.|B1|society|wealth (n)
+charity|xayriya|She gives money to charity.|U xayriyaga pul beradi.|B1|society
+custom|odat / urf|It is a custom to take off your shoes.|Poyabzalni yechish odat tusiga kirgan.|B1|society
+religion|din|Respect every religion.|Har bir dinni hurmat qiling.|B1|society|religious (adj)
+equal|teng|All people are equal.|Barcha odamlar teng.|B1|society|equality (n)
+freedom|erkinlik|Freedom of speech is important.|Soʻz erkinligi muhim.|B1|society|free (adj)
+war|urush|The war lasted four years.|Urush toʻrt yil davom etdi.|B1|society
+peace|tinchlik|We all want peace.|Hammamiz tinchlik istaymiz.|B1|society|peaceful (adj)
+army|armiya|My brother is in the army.|Akam armiyada.|B1|society
+soldier|askar|The soldiers returned home.|Askarlar uylariga qaytishdi.|B1|society
+refugee|qochoq|Thousands of refugees left the country.|Minglab qochoqlar mamlakatni tark etdi.|B1|society
+international|xalqaro|It's an international company.|Bu xalqaro kompaniya.|B1|society
+nation|millat / davlat|The whole nation celebrated.|Butun millat bayram qildi.|B1|society|national (adj)
+flag|bayroq|The flag has three colours.|Bayroq uch rangli.|B1|society
+tax|soliq|We pay tax on our income.|Daromadimizdan soliq toʻlaymiz.|B1|society
+price rise|narx oshishi|People are worried about price rises.|Odamlar narx oshishidan xavotirda.|B1|society
+news|yangiliklar|I watch the news every evening.|Har kuni kechqurun yangiliklarni koʻraman.|B1|society
+newspaper|gazeta|My grandfather reads the newspaper.|Bobom gazeta oʻqiydi.|B1|society
+headline|sarlavha (yangilik)|Did you see today's headlines?|Bugungi sarlavhalarni koʻrdingizmi?|B1|society
+article|maqola|I read an interesting article.|Qiziqarli maqola oʻqidim.|B1|society
+event|voqea / tadbir|It was the biggest event of the year.|Bu yilning eng katta tadbiri boʻldi.|B1|society
+protest|norozilik namoyishi|Students joined the protest.|Talabalar norozilik namoyishiga qoʻshilishdi.|B1|society
+accident|baxtsiz hodisa / avariya|There was an accident on the road.|Yoʻlda avariya boʻldi.|B1|society
+rescue|qutqarmoq|Firefighters rescued the family.|Oʻt oʻchiruvchilar oilani qutqarishdi.|B1|society
+disaster|ofat|The flood was a terrible disaster.|Toshqin dahshatli ofat boʻldi.|B1|society
+safety|xavfsizlik|Safety is our first priority.|Xavfsizlik birinchi oʻrinda.|B1|society|safe (adj)
+public|ommaviy / jamoat|Smoking is banned in public places.|Jamoat joylarida chekish taqiqlangan.|B1|society
+private|shaxsiy / xususiy|This is a private road.|Bu xususiy yoʻl.|B1|society
+ban|taqiqlamoq|The city banned plastic bags.|Shahar plastik paketlarni taqiqladi.|B1|society
+art|sanʼat|She studies art at university.|U universitetda sanʼatni oʻrganadi.|B1|culture|artist (n)
+gallery|galereya|We visited an art gallery.|Sanʼat galereyasiga bordik.|B1|culture
+exhibition|koʻrgazma|The exhibition opens on Monday.|Koʻrgazma dushanba kuni ochiladi.|B1|culture|exhibit (v)
+sculpture|haykal|There is a sculpture in the park.|Bogʻda haykal bor.|B1|culture
+masterpiece|durdona asar|This painting is a masterpiece.|Bu rasm durdona asar.|B1|culture
+theatre|teatr|We went to the theatre last night.|Kecha kechqurun teatrga bordik.|B1|culture
+stage|sahna|The actors came onto the stage.|Aktyorlar sahnaga chiqishdi.|B1|culture
+audience|tomoshabinlar|The audience loved the show.|Tomoshabinlarga shou juda yoqdi.|B1|culture
+actor|aktyor|He is a famous actor.|U mashhur aktyor.|B1|culture|actress (n)
+director|rejissyor|The director won an award.|Rejissyor mukofot oldi.|B1|culture|direct (v)
+character|qahramon (asarda)|The main character is a young girl.|Bosh qahramon yosh qiz.|B1|culture
+plot|syujet|The plot of the film is simple.|Filmning syujeti oddiy.|B1|culture
+scene|sahna (filmdagi)|The last scene made me cry.|Oxirgi sahna meni yigʻlatdi.|B1|culture
+comedy|komediya|I prefer comedies to horror films.|Men qoʻrqinchli filmlardan koʻra komediyani afzal koʻraman.|B1|culture
+documentary|hujjatli film|We watched a documentary about whales.|Kitlar haqida hujjatli film koʻrdik.|B1|culture
+episode|qism (serial)|I missed the last episode.|Oxirgi qismni oʻtkazib yubordim.|B1|culture
+novel|roman|He is reading a long novel.|U uzun roman oʻqiyapti.|B1|culture|novelist (n)
+poem|sheʼr|Alisher Navoi wrote beautiful poems.|Alisher Navoiy chiroyli sheʼrlar yozgan.|B1|culture|poet (n), poetry (n)
+fiction|badiiy adabiyot|I enjoy reading fiction.|Badiiy adabiyot oʻqishni yoqtiraman.|B1|culture
+biography|tarjimai hol|I read a biography of Amir Temur.|Amir Temurning tarjimai holini oʻqidim.|B1|culture
+classical|klassik|She listens to classical music.|U klassik musiqa tinglaydi.|B1|culture
+lyrics|qoʻshiq matni|I don't understand the lyrics.|Qoʻshiq matnini tushunmayapman.|B1|culture
+musician|musiqachi|He is a talented musician.|U isteʼdodli musiqachi.|B1|culture
+talent|isteʼdod|She has a talent for music.|Uning musiqaga isteʼdodi bor.|B1|culture|talented (adj)
+perform|ijro etmoq|The band performed three songs.|Guruh uchta qoʻshiq ijro etdi.|B1|culture|performance (n)
+festival|festival / bayram|The music festival lasts three days.|Musiqa festivali uch kun davom etadi.|B1|culture
+celebrate|nishonlamoq|We celebrate Navruz in March.|Navroʻzni martda nishonlaymiz.|B1|culture|celebration (n)
+ceremony|marosim|The ceremony was beautiful.|Marosim chiroyli oʻtdi.|B1|culture
+costume|kostyum (sahna, milliy)|They wore national costumes.|Ular milliy liboslar kiyishgan edi.|B1|culture
+heritage|meros|Samarkand is a world heritage site.|Samarqand jahon merosi obyekti.|B1|culture
+monument|yodgorlik|This monument is very old.|Bu yodgorlik juda qadimiy.|B1|culture
+palace|saroy|The palace has a beautiful garden.|Saroyning chiroyli bogʻi bor.|B1|culture
+history|tarix|Uzbekistan has a rich history.|Oʻzbekistonning boy tarixi bor.|B1|culture|historical (adj)
+century|asr|This mosque was built in the 15th century.|Bu masjid XV asrda qurilgan.|B1|culture
+famous|mashhur|Bukhara is famous for its old buildings.|Buxoro eski binolari bilan mashhur.|B1|culture|fame (n)
+popular|ommabop|This song is very popular.|Bu qoʻshiq juda ommabop.|B1|culture|popularity (n)
+review|taqriz / sharh|The film got good reviews.|Film yaxshi taqrizlar oldi.|B1|culture
+programme|dastur (TV)|My favourite programme starts at eight.|Sevimli dasturim soat sakkizda boshlanadi.|B1|culture
+broadcast|efirga uzatmoq|The match will be broadcast live.|Oʻyin jonli efirda koʻrsatiladi.|B1|culture
+podcast|podkast|I listen to English podcasts.|Ingliz tilidagi podkastlarni tinglayman.|B1|culture
+magazine|jurnal|She reads fashion magazines.|U moda jurnallarini oʻqiydi.|B1|culture
+actually|aslida|Actually, I'm from Bukhara.|Aslida, men Buxorodanman.|B1|core
+almost|deyarli|I'm almost ready.|Deyarli tayyorman.|B1|core
+anyway|baribir / har holda|It was raining, but we went anyway.|Yomgʻir yogʻayotgandi, baribir bordik.|B1|core
+apparently|koʻrinishidan|Apparently, he is ill.|Aytishlaricha, u kasal ekan.|B1|core
+completely|butunlay|I completely forgot.|Butunlay unutibman.|B1|core
+directly|toʻgʻridan-toʻgʻri|Go directly to the office.|Toʻgʻridan-toʻgʻri ofisga boring.|B1|core
+eventually|oxir-oqibat|Eventually, we found the hotel.|Oxir-oqibat mehmonxonani topdik.|B1|core
+exactly|aynan / aniq|That's exactly what I mean.|Aynan shuni nazarda tutyapman.|B1|core
+extremely|nihoyatda|It was extremely hot.|Nihoyatda issiq edi.|B1|core
+fortunately|baxtimizga|Fortunately, nobody was hurt.|Baxtimizga, hech kim jarohat olmadi.|B1|core|fortunate (adj)
+unfortunately|afsuski|Unfortunately, the shop was closed.|Afsuski, doʻkon yopiq edi.|B1|core
+gradually|asta-sekin|My English is gradually improving.|Ingliz tilim asta-sekin yaxshilanyapti.|B1|core
+immediately|darhol|Call me immediately.|Menga darhol qoʻngʻiroq qiling.|B1|core
+instead|oʻrniga|Let's walk instead of taking the bus.|Avtobus oʻrniga piyoda boraylik.|B1|core
+mostly|asosan|The students are mostly girls.|Talabalar asosan qizlar.|B1|core
+nearly|qariyb|It's nearly midnight.|Qariyb yarim tun.|B1|core
+quite|ancha|The test was quite easy.|Test ancha oson edi.|B1|core
+rarely|kamdan-kam|I rarely eat fast food.|Fastfudni kamdan-kam yeyman.|B1|core
+recently|yaqinda|I recently moved to Tashkent.|Yaqinda Toshkentga koʻchib keldim.|B1|core
+suddenly|toʻsatdan|Suddenly, the lights went out.|Toʻsatdan chiroqlar oʻchib qoldi.|B1|core|sudden (adj)
+totally|mutlaqo|I totally agree with you.|Siz bilan mutlaqo roziman.|B1|core
+unless|agar ... boʻlmasa|You will be late unless you hurry.|Shoshilmasangiz, kechikasiz.|B1|core
+whether|-mi yoʻqmi|I don't know whether he will come.|U kelish-kelmasligini bilmayman.|B1|core
+while|... ekan / vaqtida|I read while I wait.|Kutayotib kitob oʻqiyman.|B1|core
+since|-dan beri|I've lived here since 2015.|2015-yildan beri shu yerda yashayman.|B1|core
+ability|qobiliyat|She has the ability to learn fast.|Uning tez oʻrganish qobiliyati bor.|B1|core|able (adj)
+aim|moʻljal / maqsad|My aim is to speak English well.|Maqsadim ingliz tilida yaxshi gapirish.|B1|core
+cause|sabab / sabab boʻlmoq|What caused the fire?|Yongʻinga nima sabab boʻldi?|B1|core
+chance|imkon / ehtimol|This is your last chance.|Bu sizning oxirgi imkoniyatingiz.|B1|core
+choice|tanlov|You made the right choice.|Toʻgʻri tanlov qildingiz.|B1|core
+condition|holat / shart|The car is in good condition.|Mashina yaxshi holatda.|B1|core
+decision|qaror|It was a difficult decision.|Bu qiyin qaror edi.|B1|core
+effort|harakat / kuch|Learning a language takes effort.|Til oʻrganish harakat talab qiladi.|B1|core
+fact|fakt / dalil|It's a fact that smoking is harmful.|Chekish zararli ekani fakt.|B1|core
+habit|odat|Reading is a good habit.|Kitob oʻqish yaxshi odat.|B1|core
+idea|gʻoya / fikr|That's a great idea!|Bu ajoyib gʻoya!|B1|core
+influence|taʼsir|Friends have a big influence on teenagers.|Doʻstlar oʻsmirlarga katta taʼsir koʻrsatadi.|B1|core
+opportunity|imkoniyat|This job is a great opportunity.|Bu ish katta imkoniyat.|B1|core
+purpose|maqsad|What is the purpose of your visit?|Tashrifingizdan maqsad nima?|B1|core
+risk|xavf|Don't take risks on the road.|Yoʻlda tavakkal qilmang.|B1|core|risky (adj)
+situation|vaziyat|It's a difficult situation.|Bu qiyin vaziyat.|B1|core
+success|muvaffaqiyat|The party was a great success.|Bazm juda muvaffaqiyatli oʻtdi.|B1|core
+truth|haqiqat|Tell me the truth.|Menga haqiqatni ayting.|B1|core|true (adj)
+advice|maslahat|Can you give me some advice?|Menga maslahat bera olasizmi?|B1|core
+basic|asosiy / oddiy|I know basic French.|Fransuz tilini oddiy darajada bilaman.|B1|core
+complicated|murakkab|The rules are complicated.|Qoidalar murakkab.|B1|core
+dangerous|xavfli|Swimming here is dangerous.|Bu yerda suzish xavfli.|B1|core|danger (n)
+efficient|samarali|This machine is very efficient.|Bu mashina juda samarali.|B1|core|efficiency (n)
+essential|eng zarur|Water is essential for life.|Suv hayot uchun eng zarur.|B1|core
+familiar|tanish|Your face looks familiar.|Yuzingiz tanish koʻrinyapti.|B1|core
+fair|adolatli|It's not fair!|Bu adolatdan emas!|B1|core|fairly (adv)
+impressive|taassurotli|Your English is impressive.|Ingliz tilingiz taassurot qoldiradi.|B1|core|impress (v)
+independent|mustaqil|She is very independent.|U juda mustaqil.|B1|core|independence (n)
+main|asosiy|What is the main idea of the text?|Matnning asosiy gʻoyasi nima?|B1|core|mainly (adv)
+narrow|tor|The street is very narrow.|Koʻcha juda tor.|B1|core
+recent|yaqindagi|Here are the recent results.|Mana yaqindagi natijalar.|B1|core
+smooth|silliq|The road is smooth and new.|Yoʻl silliq va yangi.|B1|core
+strict|qatʼiy|Our teacher is very strict.|Oʻqituvchimiz juda qatʼiy.|B1|core
+typical|odatiy|It was a typical summer day.|Odatiy yoz kuni edi.|B1|core
+useful|foydali|This app is very useful.|Bu ilova juda foydali.|B1|core|useless (adj)
+various|turli xil|We sell various kinds of tea.|Turli xil choy sotamiz.|B1|core|variety (n)
+wide|keng|The river is very wide here.|Bu yerda daryo juda keng.|B1|core|width (n)
+put on|kiymoq|Put on your coat, it's cold.|Paltoingizni kiying, sovuq.|B1|core
+carry on|davom etmoq|Carry on, I'm listening.|Davom eting, eshityapman.|B1|core
+come back|qaytib kelmoq|When will you come back?|Qachon qaytib kelasiz?|B1|core
+get along|chiqishmoq|Do you get along with your boss?|Boshligʻingiz bilan chiqishasizmi?|B1|core
+look for|qidirmoq|I'm looking for my glasses.|Koʻzoynagimni qidiryapman.|B1|core
+turn into|aylanmoq|The rain turned into snow.|Yomgʻir qorga aylandi.|B1|core
+call back|qayta qoʻngʻiroq qilmoq|I'll call you back later.|Keyinroq qayta qoʻngʻiroq qilaman.|B1|core
+drop off|tushirib qoʻymoq|Can you drop me off at the station?|Meni bekatga tushirib qoʻya olasizmi?|B1|core
+eat out|tashqarida ovqatlanmoq|We eat out on Fridays.|Juma kunlari tashqarida ovqatlanamiz.|B1|core
+get back|qaytmoq|When did you get back from Moscow?|Moskvadan qachon qaytdingiz?|B1|core
+make a mistake|xato qilmoq|Everyone makes mistakes.|Hamma xato qiladi.|B1|core
+make friends|doʻstlashmoq|It's easy to make friends at school.|Maktabda doʻstlashish oson.|B1|core
+take a photo|suratga olmoq|Can you take a photo of us?|Bizni suratga olib qoʻya olasizmi?|B1|core
+take care of|gʻamxoʻrlik qilmoq|I take care of my little brother.|Ukamga gʻamxoʻrlik qilaman.|B1|core
+have fun|maza qilmoq|We had fun at the party.|Bazmda maza qildik.|B1|core
+lose weight|ozmoq|He wants to lose weight.|U ozmoqchi.|B1|core
+save money|pul yigʻmoq|I'm saving money for a car.|Mashina uchun pul yigʻyapman.|B1|core
+tell a lie|yolgʻon gapirmoq|Never tell a lie.|Hech qachon yolgʻon gapirmang.|B1|core

@@ -41,6 +41,7 @@ object Course {
         "core" to "⭐", "numbers" to "🔢", "family" to "👨‍👩‍👧", "home" to "🏠", "food" to "🍎",
         "nature" to "🌳", "travel" to "✈️", "work" to "💼", "study" to "🎓", "health" to "🩺",
         "shopping" to "🛒", "feelings" to "😊", "tech" to "💻", "academic" to "🧩",
+        "hobbies" to "⚽", "society" to "🏛️", "culture" to "🎨",
         "ielts" to "📘", "ielts_c1" to "📕", "collocations" to "🔗",
         "greetings" to "👋", "starter" to "🌱",
         "phrasal" to "🧗", "colloc_adv" to "🔗", "idioms" to "🎭",
