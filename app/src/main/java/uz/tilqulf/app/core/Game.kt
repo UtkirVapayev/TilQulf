@@ -1,0 +1,117 @@
+package uz.tilqulf.app.core
+
+/** Gamifikatsiya: XP qoidalari, oʻyinchi darajasi va nishonlar (sof Kotlin, test qilinadi). */
+object Xp {
+    /** Lugʻat darsi: har bir birinchi urinishda toʻgʻri topshiriq + yakunlash bonusi + xatosiz bonus. */
+    fun lesson(correctFirstTry: Int, tasks: Int): Int {
+        val perfect = tasks > 0 && correctFirstTry == tasks
+        return 20 + 5 * correctFirstTry + if (perfect) 20 else 0
+    }
+
+    /** Reading / Listening: har bir toʻgʻri javob + yakunlash. */
+    fun quiz(correct: Int, total: Int): Int = 15 + 4 * correct + if (total > 0 && correct == total) 20 else 0
+
+    const val WRITING = 80
+    const val SPEAKING = 80
+    const val LOCK_BONUS = 15
+
+    /** n-darajaga yetish uchun jami XP: 0, 100, 300, 600, 1000, ... */
+    fun forLevel(level: Int): Int = 50 * (level - 1) * level
+
+    fun level(totalXp: Int): Int {
+        var n = 1
+        while (forLevel(n + 1) <= totalXp) n++
+        return n
+    }
+
+    /** Joriy darajadagi progress (0..1). */
+    fun progress(totalXp: Int): Float {
+        val n = level(totalXp)
+        val from = forLevel(n)
+        val to = forLevel(n + 1)
+        return (totalXp - from).toFloat() / (to - from)
+    }
+
+    fun rank(level: Int): String = when {
+        level < 3 -> "Yangi boshlovchi"
+        level < 6 -> "Izlanuvchi"
+        level < 10 -> "Faol oʻquvchi"
+        level < 15 -> "Bilimdon"
+        level < 20 -> "Ustoz"
+        level < 30 -> "Ekspert"
+        else -> "Afsona"
+    }
+}
+
+/** Nishonlarni tekshirish uchun hisoblagichlar. */
+data class GameSnapshot(
+    val totalXp: Int = 0,
+    val streak: Int = 0,
+    val bestStreak: Int = 0,
+    val lessons: Int = 0,
+    val perfectLessons: Int = 0,
+    val wordsLearned: Int = 0,
+    val wordsMastered: Int = 0,
+    val readings: Int = 0,
+    val listenings: Int = 0,
+    val perfectQuizzes: Int = 0,
+    val writings: Int = 0,
+    val speakings: Int = 0,
+    val locks: Int = 0,
+    val goalDays: Int = 0,
+)
+
+data class Achievement(
+    val id: String,
+    val emoji: String,
+    val title: String,
+    val description: String,
+    val target: Int,
+    val value: (GameSnapshot) -> Int,
+) {
+    fun unlocked(s: GameSnapshot): Boolean = value(s) >= target
+    fun progress(s: GameSnapshot): Float = (value(s).toFloat() / target).coerceIn(0f, 1f)
+}
+
+object Achievements {
+    val all: List<Achievement> = listOf(
+        Achievement("first_lesson", "🌱", "Birinchi qadam", "Birinchi darsni tugating", 1) { it.lessons },
+        Achievement("lessons_10", "📘", "Oʻn dars", "10 ta darsni tugating", 10) { it.lessons },
+        Achievement("lessons_50", "📚", "Kitobxon", "50 ta darsni tugating", 50) { it.lessons },
+        Achievement("lessons_200", "🏛️", "Akademik", "200 ta darsni tugating", 200) { it.lessons },
+        Achievement("perfect_1", "🎯", "Mergan", "Darsni bitta ham xatosiz tugating", 1) { it.perfectLessons },
+        Achievement("perfect_20", "💎", "Benuqson", "20 ta darsni xatosiz tugating", 20) { it.perfectLessons },
+        Achievement("streak_3", "🔥", "Uchqun", "3 kunlik seriya", 3) { it.bestStreak },
+        Achievement("streak_7", "🔥", "Bir hafta", "7 kunlik seriya", 7) { it.bestStreak },
+        Achievement("streak_30", "🌋", "Bir oy olovda", "30 kunlik seriya", 30) { it.bestStreak },
+        Achievement("streak_100", "☄️", "Yuz kun", "100 kunlik seriya", 100) { it.bestStreak },
+        Achievement("words_50", "🔤", "Soʻz yigʻuvchi", "50 ta soʻz oʻrganing", 50) { it.wordsLearned },
+        Achievement("words_300", "🗂️", "Lugʻat boyligi", "300 ta soʻz oʻrganing", 300) { it.wordsLearned },
+        Achievement("words_1000", "🧠", "Ming soʻz", "1000 ta soʻz oʻrganing", 1000) { it.wordsLearned },
+        Achievement("mastered_100", "⭐", "Mustahkam xotira", "100 ta soʻzni mustahkamlang (21+ kun)", 100) { it.wordsMastered },
+        Achievement("reading_1", "📖", "Oʻquvchi", "Birinchi Reading matnini bajaring", 1) { it.readings },
+        Achievement("listening_1", "🎧", "Tinglovchi", "Birinchi Listening boʻlimini bajaring", 1) { it.listenings },
+        Achievement("quiz_perfect", "🏆", "Toʻliq ball", "Reading yoki Listening'da 100% natija", 1) { it.perfectQuizzes },
+        Achievement("writing_1", "✍️", "Yozuvchi", "Birinchi inshoni baholating", 1) { it.writings },
+        Achievement("speaking_1", "🎤", "Notiq", "Birinchi Speaking imtihonini topshiring", 1) { it.speakings },
+        Achievement("locks_10", "🔒", "Intizom", "Qulf darsini 10 marta bajaring", 10) { it.locks },
+        Achievement("locks_100", "🛡️", "Temir iroda", "Qulf darsini 100 marta bajaring", 100) { it.locks },
+        Achievement("goal_7", "📅", "Maqsadga sodiq", "Kunlik maqsadni 7 kun bajaring", 7) { it.goalDays },
+        Achievement("level_5", "🥉", "5-daraja", "5-darajaga yeting", Xp.forLevel(5)) { it.totalXp },
+        Achievement("level_10", "🥈", "10-daraja", "10-darajaga yeting", Xp.forLevel(10)) { it.totalXp },
+        Achievement("level_20", "🥇", "20-daraja", "20-darajaga yeting", Xp.forLevel(20)) { it.totalXp },
+    )
+
+    /** [before] holatida yoʻq, [after] holatida ochilgan nishonlar. */
+    fun newlyUnlocked(before: Set<String>, after: GameSnapshot): List<Achievement> =
+        all.filter { it.id !in before && it.unlocked(after) }
+}
+
+/** Mukofot: berilgan XP, yangi daraja (agar oshgan boʻlsa), yangi nishonlar, kunlik maqsad bajarildimi. */
+data class Reward(
+    val xp: Int,
+    val totalXp: Int,
+    val newLevel: Int?,
+    val badges: List<Achievement>,
+    val goalReachedNow: Boolean,
+)

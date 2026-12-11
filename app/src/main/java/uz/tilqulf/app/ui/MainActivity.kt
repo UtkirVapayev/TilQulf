@@ -75,6 +75,7 @@ import androidx.core.content.ContextCompat
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TimeUtil
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.data.Stats
@@ -109,13 +110,16 @@ private fun MainScreen(tick: Int) {
     // null = yopiq, "" = matnlar roʻyxati, aks holda ochiq matn id si.
     var reading by rememberSaveable { mutableStateOf<String?>(null) }
     var listening by rememberSaveable { mutableStateOf<String?>(null) }
-    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking"
+    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking" / "badges"
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
     } else if (aiScreen != null) {
         Scaffold { pad ->
             val m = Modifier.padding(pad).fillMaxSize().imePadding()
-            if (aiScreen == "writing") {
+            if (aiScreen == "badges") {
+                BackHandler { aiScreen = null }
+                AchievementsScreen(modifier = m, onBack = { aiScreen = null })
+            } else if (aiScreen == "writing") {
                 WritingHost(modifier = m, onExit = { aiScreen = null })
             } else {
                 SpeakingHost(modifier = m, onExit = { aiScreen = null })
@@ -253,7 +257,8 @@ private fun HomeTab(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("TilQulf", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        Text("NowEnglish", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        PlayerCard(tick, onAchievements = { onAi("badges") })
         Text("Ingliz tili — har kuni, qatʼiy intizom bilan.", style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard("🔥", "${stats.streak}", "kunlik seriya", Modifier.weight(1f))
@@ -322,6 +327,8 @@ private fun ScheduleTab() {
     var readingInLock by remember { mutableStateOf(settings.readingInLock) }
     var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
     var apiKey by remember { mutableStateOf(settings.apiKey) }
+    val game = remember { GameStore(context) }
+    var dailyGoal by remember { mutableIntStateOf(game.dailyGoal) }
     var keySaved by remember { mutableStateOf(false) }
     val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
@@ -372,6 +379,16 @@ private fun ScheduleTab() {
                     listeningInLock = it
                     settings.listeningInLock = it
                 })
+            }
+        }
+        Text("🎯 Kunlik XP maqsadi", style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((g, name) in listOf(30 to "Yengil", 50 to "Oddiy", 100 to "Jiddiy", 200 to "Kuchli")) {
+                FilterChip(
+                    selected = dailyGoal == g,
+                    onClick = { dailyGoal = g; game.dailyGoal = g },
+                    label = { Text("$name · $g XP") },
+                )
             }
         }
         Card(Modifier.fillMaxWidth()) {
@@ -578,7 +595,7 @@ private fun SetupTab(tick: Int) {
         PermissionRow(
             "Qulf qoʻriqchisi (Maxsus imkoniyatlar)",
             "Qulf paytida boshqa ilovaga oʻtilsa, darsga qaytaradi. Android 13+ da “Cheklangan sozlama” chiqsa: " +
-                "Sozlamalar → Ilovalar → TilQulf → ⋮ → “Cheklangan sozlamalarga ruxsat berish”.",
+                "Sozlamalar → Ilovalar → NowEnglish → ⋮ → “Cheklangan sozlamalarga ruxsat berish”.",
             guardOk, true,
         ) { context.open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         if (!guardOk) {
@@ -586,7 +603,7 @@ private fun SetupTab(tick: Int) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("“Ilovaga ruxsat rad etildi” chiqsa:", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "1) Pastdagi tugmani bosing → TilQulf maʼlumotlari ochiladi.\n" +
+                        "1) Pastdagi tugmani bosing → NowEnglish maʼlumotlari ochiladi.\n" +
                             "2) Yuqori oʻng burchakdagi ⋮ (uch nuqta) ni bosing.\n" +
                             "3) “Cheklangan sozlamalarga ruxsat berish” ni tanlang va tasdiqlang.\n" +
                             "4) Qaytib, “Qulf qoʻriqchisi”ni yana yoqing.",
@@ -608,7 +625,7 @@ private fun SetupTab(tick: Int) {
             context.open(
                 Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
                     .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, AdminReceiver.component(context))
-                    .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "TilQulf oʻchirib tashlanmasligi uchun."),
+                    .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "NowEnglish oʻchirib tashlanmasligi uchun."),
             )
         }
         PermissionRow(

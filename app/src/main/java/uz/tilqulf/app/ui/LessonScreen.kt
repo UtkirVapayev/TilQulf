@@ -49,7 +49,9 @@ import uz.tilqulf.app.core.Gap
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TextMatch
 import uz.tilqulf.app.core.Word
+import uz.tilqulf.app.core.Xp
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.Stats
 import uz.tilqulf.app.data.WordRepository
 import uz.tilqulf.app.speech.SpeechListener
@@ -88,6 +90,11 @@ fun LessonHost(modifier: Modifier = Modifier, onComplete: (LessonSession) -> Uni
             saved = true
             repo.saveResults(session.results())
             Stats(context).recordSession(System.currentTimeMillis() - startedAt)
+            val perfect = session.tasksDone > 0 && session.correctFirstTry >= session.tasksDone
+            session.reward = GameStore(context).award(
+                Xp.lesson(session.correctFirstTry, session.tasksDone),
+                mapOf("lessons" to 1, "perfect" to if (perfect) 1 else 0),
+            )
             onComplete(session)
         }
     }
@@ -408,6 +415,7 @@ fun ResultView(session: LessonSession, buttonText: String, onButton: () -> Unit)
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("🎉 Dars tugadi!", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        RewardCard(session.reward)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Aniqlik: ${(session.accuracy * 100).toInt()}%", style = MaterialTheme.typography.titleLarge)

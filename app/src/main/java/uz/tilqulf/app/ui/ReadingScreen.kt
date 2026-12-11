@@ -44,6 +44,9 @@ import uz.tilqulf.app.core.ReadingQuestion
 import uz.tilqulf.app.core.ReadingSession
 import uz.tilqulf.app.core.Tfng
 import uz.tilqulf.app.core.TfngQuestion
+import uz.tilqulf.app.core.Reward
+import uz.tilqulf.app.core.Xp
+import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.speech.Speaker
 
@@ -108,6 +111,7 @@ fun ReadingScreen(passage: Passage, finishLabel: String, modifier: Modifier = Mo
     var showQuestions by remember { mutableStateOf(false) }
     var checked by remember { mutableStateOf(false) }
     var elapsed by remember { mutableIntStateOf(0) }
+    var reward by remember { mutableStateOf<Reward?>(null) }
     val speaker = remember { Speaker(context) }
     DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
     LaunchedEffect(checked) {
@@ -194,6 +198,7 @@ fun ReadingScreen(passage: Passage, finishLabel: String, modifier: Modifier = Mo
                             )
                         }
                     }
+                    RewardCard(reward)
                     Button(onClick = onFinished, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(finishLabel) }
                 }
                 passage.questions.forEachIndexed { i, q ->
@@ -211,7 +216,12 @@ fun ReadingScreen(passage: Passage, finishLabel: String, modifier: Modifier = Mo
                     Button(
                         onClick = {
                             checked = true
-                            repo.record(passage.id, session.correctCount, session.total)
+                            val c = session.correctCount
+                            repo.record(passage.id, c, session.total)
+                            reward = GameStore(context).award(
+                                Xp.quiz(c, session.total),
+                                mapOf("readings" to 1, "perfect_quiz" to if (c == session.total) 1 else 0),
+                            )
                         },
                         enabled = answers.size == session.total,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),

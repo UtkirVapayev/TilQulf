@@ -117,6 +117,12 @@ class LessonSession(
     private var tasksCompleted = 0
 
     /** Birinchi urinishdagi aniqlik, 0..1. */
+    /** Bajarilgan topshiriqlar soni (qayta berilganlari bilan). */
+    val tasksDone: Int get() = tasksCompleted
+
+    /** Dars tugagach beriladigan mukofot (UI koʻrsatadi). */
+    var reward: Reward? = null
+
     val accuracy: Float
         get() = if (tasksCompleted == 0) 1f else correctFirstTry.toFloat() / tasksCompleted
 

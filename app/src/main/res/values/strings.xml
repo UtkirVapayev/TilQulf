@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TilQulf</string>
+    <string name="app_name">NowEnglish</string>
     <string name="channel_lock">Dars-qulf</string>
     <string name="channel_lock_desc">Belgilangan vaqtda dars boshlanishi haqida</string>
     <string name="notif_title">Dars vaqti! 🔒</string>
     <string name="notif_text">Telefon qulflandi. Darsni tugating — telefon ochiladi.</string>
-    <string name="guard_label">TilQulf qulf qoʻriqchisi</string>
+    <string name="guard_label">NowEnglish qulf qoʻriqchisi</string>
     <string name="guard_description">Faqat dars-qulf faol boʻlganda ishlaydi: boshqa ilovaga oʻtilsa, dars ekraniga qaytaradi. Hech qanday matn yoki shaxsiy maʼlumot oʻqilmaydi va saqlanmaydi.</string>
-    <string name="admin_label">TilQulf himoyasi</string>
+    <string name="admin_label">NowEnglish himoyasi</string>
     <string name="admin_description">Ilovani tasodifan oʻchirib tashlashdan himoya qiladi.</string>
     <string name="admin_disable_warning">Himoya oʻchirilsa, dars-qulf intizomi buziladi. Davom etasizmi?</string>
 </resources>

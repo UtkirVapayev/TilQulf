@@ -1,56 +1,50 @@
-# TilQulf — loyiha rejasi
+# NowEnglish — 0 dan C2 gacha: loyiha rejasi
 
-## 1. Gʻoya
-Belgilangan vaqtda telefon **qulflanadi** va ingliz tili darsi ochiladi. Dars to‘liq va
-to‘g‘ri bajarilgandagina telefon ochiladi. Intizom ilovaning o‘zida — “keyinroq” degan bahona yo‘q.
+**Maqsad:** ingliz tilini noldan (alifbo) **C2 (Proficiency)** darajasigacha tez va oson oʻrgatish —
+eng samarali metodikalar, gamifikatsiya va oʻyinlar bilan. **Qulf** (belgilangan vaqtda telefon bloklanadi,
+vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 
-## 2. Metodika (ilmiy asoslangan usullar)
-| Usul | Qanday qoʻllanadi | Nega samarali |
+## Metodikalar (ilmiy asoslangan)
+| Metodika | Ilovada qanday |
+|---|---|
+| Oraliqli takrorlash (FSRS) | Har bir soʻz/qoida unutilay deganda qaytariladi ✅ |
+| Faol eslash (active recall) | Tanlash → yozish → gapirish zinapoyasi ✅ |
+| Interleaving | Mashq turlari aralash ✅ |
+| Tushunarli input (Krashen i+1) | Darajalangan hikoyalar va matnlar (A1→C2) |
+| Shadowing | Diktor ortidan takrorlash (TTS + nutqni tanish) |
+| Diktant | Eshitib yozish |
+| Leksik yondashuv | Kollokatsiyalar, iboralar, phrasal verbs, idiomalar |
+| Induktiv grammatika | Avval misollar, keyin qoida (oʻzbekcha izoh) |
+| Minimal juftliklar | Talaffuz: ship/sheep, live/leave |
+| Vazifaga asoslangan oʻqitish | Writing/Speaking AI baholash ✅ |
+| Qulf orqali odat (habit stacking) | Har kuni belgilangan vaqtda dars ✅ |
+
+## CEFR zinapoyasi
+| Daraja | Mazmun | Taxminiy soʻz boyligi |
 |---|---|---|
-| Chastotali lugʻat | Eng ko‘p ishlatiladigan ~2000 so‘z/ibora birinchi o‘rgatiladi | 2000 so‘z oddiy matnlarning ~80% ini qoplaydi |
-| Oraliqli takrorlash (SRS, FSRS-4.5) | Har so‘z unutilish arafasida (90% eslash chegarasida) qaytariladi | Ebbinghaus unutish egri chizig‘iga qarshi |
-| Faol eslash (active recall) | Tanlash → tinglash → yozish → gap tuzish → gapirish | Eslab chiqarish xotirani o‘qishdan ko‘ra kuchliroq mustahkamlaydi |
-| Interleaving + pogʻonali tartib | So‘zlar va mashq turlari aralash, kengayib boruvchi oraliqlarda | Chalg‘itmasdan farqlashni o‘rgatadi |
-| Kontekst (chunks) | Har so‘z tayyor gap ichida | So‘z alohida emas, ishlatilishi bilan o‘rganiladi |
-| Shadowing + nutqni tanish | TTS talaffuzi → foydalanuvchi takrorlaydi → tekshiriladi | Talaffuz va gapirish ko‘nikmasi |
-| Mastery learning | Xato mashq qayta navbatga qo‘yiladi, hammasi to‘g‘ri bo‘lmaguncha dars tugamaydi | Har dars yakunida 100% o‘zlashtirish |
-| Odat (habit) + seriya | Kunlik qat’iy jadval, 🔥 streak | Barqarorlik — tez o‘rganishning asosi |
+| 0 (Pre-A1) | Alifbo, tovushlar, raqamlar, salomlashish, “to be” | 150 |
+| A1 | Kundalik mavzular, Present Simple/Continuous, savollar | 600 |
+| A2 | Past Simple, Future, solishtirish, modal fe’llar | 1 300 |
+| B1 | Perfect zamonlar, shart gaplar, passiv, hikoya qilish | 2 500 |
+| B2 | Murakkab grammatika, AWL, akademik matnlar, IELTS 6–7 | 4 000 |
+| C1 | Inversiya, nuance, idiomalar, IELTS 7.5–8.5 | 6 000+ |
+| C2 | Erkin, aniq, uslub boʻyicha nozik til, IELTS 9 | 8 000+ |
 
-## 3. Arxitektura
-```
-core/   — sof Kotlin mantiq (testlangan): Word, FSRS, LessonPlanner, LessonSession, TextMatch, TimeUtil
-data/   — WordRepository (assets/words.tsv + progress), AppSettings, Stats
-lock/   — AlarmScheduler, AlarmReceiver, BootReceiver, LockManager, LockGuardService, AdminReceiver
-speech/ — Speaker (TTS), SpeechListener (SpeechRecognizer, ilova ichida)
-ui/     — MainActivity (Bosh sahifa / Jadval / Ruxsatlar / Mashq), LockActivity, LessonScreen
-```
+## Gamifikatsiya
+- XP (tajriba ballari), oʻyinchi darajasi, kunlik maqsad, 🔥 seriya, 🏅 nishonlar (achievements).
+- Kurs xaritasi: daraja → boʻlim → dars, ketma-ket ochiladigan bosqichlar, ⭐ yulduzlar.
+- Oʻyinlar: juftlikni top, 60 soniyalik tezlik raundi, harflardan soʻz, imlo, tinglab tut.
+- Haftalik vazifalar va sovgʻa sandiqlari.
 
-### Qulf qanday ishlaydi (3 qatlam)
-1. **AlarmManager** (aniq vaqt) → `AlarmReceiver` → `LockManager.lock()` → `LockActivity` (qulf ekrani ustida ham ochiladi) + toʻliq ekranli bildirishnoma.
-2. **LockGuardService** (Accessibility): qulf paytida boshqa ilovaga (Home, Recents, Sozlamalar) o‘tilsa — darhol darsga qaytaradi. Telefon/112 ruxsat etilgan.
-3. **Device Owner / Lock Task** (ixtiyoriy, eng qat’iy): haqiqiy kiosk rejimi — tizim tugmalari ishlamaydi.
+## Bosqichlar
+1. ✅ **Rebrending + gamifikatsiya asosi** (0.9.0) — NowEnglish nomi, XP, darajalar, kunlik maqsad, nishonlar.
+2. **Kurs xaritasi + darajani aniqlash** — 0 dan boshlash yoki placement test; CEFR boʻyicha yoʻl.
+3. **Pre-A1 / A1 starter** — alifbo, fonetika (TTS), raqamlar, birinchi 300 soʻz, “to be”.
+4. **Grammatika moduli A1→C2** — ~80 mavzu, oʻzbekcha tushuntirish, mashqlar, FSRS takrorlash.
+5. **Mini oʻyinlar** — juftlik, tezlik raundi, soʻz yasash, imlo; qulfda ham ishlatish mumkin.
+6. **Darajalangan hikoyalar (A1–B1)** — tushunarli input, audio, lugʻat bilan.
+7. **Talaffuz** — shadowing, minimal juftliklar, diktant.
+8. **C1–C2 kontent** — phrasal verbs, idiomalar, 300+ kollokatsiya, nozik grammatika.
+9. **Diagnostika** — har daraja oxirida test, 4 koʻnikma boʻyicha profil.
 
-### Xavfsizlik
-- 📞 112 tugmasi doim mavjud, telefon ilovasi bloklanmaydi.
-- Maksimal qulf vaqti (standart 60 daqiqa) — keyin avtomatik ochiladi.
-- Favqulodda ochish: PIN (ota-ona nazorati) yoki PINsiz kuniga 1 marta.
-- Qo‘ng‘iroq paytida qulf 5 daqiqaga kechiktiriladi.
-- Qayta yuklashdan keyin qulf holati saqlanadi.
-
-## 4. Bosqichlar
-- [x] **1-bosqich (MVP)**: yadro mantiq + testlar, 130 ta so‘z/ibora, 6 xil mashq, qulf mexanizmi, jadval, ruxsatlar, statistika, CI.
-- [x] **2-bosqich (qisman)**: lug‘at 489 ta so‘zga kengaytirildi, 14 mavzu va CEFR darajalari (A1→B1), mavzu tanlash, oson→qiyin tartib.
-- [ ] **2b**: lug‘atni 2000+ so‘zga yetkazish; Room bazasi.
-- [x] FSRS algoritmi (0.4.0).
-- [ ] **3-bosqich**: adaptiv qiyinlik, haftalik jadval (kunlar bo‘yicha).
-- [ ] **4-bosqich**: grammatika mini-darslari, qisqa audio-hikoyalar (comprehensible input), dialog-mashqlar.
-- [ ] **5-bosqich**: AI suhbatdosh (gapirish amaliyoti, xatolarni tushuntirish), talaffuz baholash.
-- [ ] **6-bosqich**: ota-ona paneli, bulutli sinxronlash, Play Market’ga chiqarish (siyosatga moslash).
-
-## IELTS maqsadi
-Asosiy maqsad — IELTS 9.0. Batafsil yo‘l xaritasi: [IELTS_REJA.md](IELTS_REJA.md).
-
-## 5. Muhim cheklovlar
-- Android oddiy ilovaga telefonni **to‘liq** qulflashga ruxsat bermaydi; eng kuchli variant — Device Owner rejimi.
-- Google Play Accessibility API va `USE_EXACT_ALARM` dan foydalanishni qat’iy tekshiradi — Play’ga chiqarishda
-  ilovani “ota-ona nazorati / raqamli farovonlik” sifatida tavsiflash va deklaratsiya to‘ldirish kerak bo‘ladi.
+Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.

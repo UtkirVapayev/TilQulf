@@ -1,7 +1,9 @@
-# TilQulf 🔒🇬🇧
+# NowEnglish 🇬🇧🔒
 
-Ingliz tilini **majburiy kunlik intizom** bilan o‘rgatadigan Android ilova: belgilangan vaqtda
-telefon qulflanadi va faqat dars muvaffaqiyatli tugagach ochiladi.
+Ingliz tilini **noldan C2 (Proficiency) darajasigacha** tez va oson o‘rgatadigan Android ilova:
+ilmiy metodikalar (FSRS, faol eslash, tushunarli input, shadowing), gamifikatsiya (XP, darajalar,
+nishonlar, oʻyinlar) va **majburiy kunlik intizom** — belgilangan vaqtda telefon qulflanadi va
+faqat dars muvaffaqiyatli tugagach ochiladi.
 
 Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xaritasi: [docs/IELTS_REJA.md](docs/IELTS_REJA.md)
 
@@ -18,7 +20,7 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xarita
 
 ## Yigʻish
 **GitHub orqali (eng oson):** loyihani GitHub’ga yuklang → *Actions* → “Android APK” → tayyor
-`TilQulf-debug-apk` artefaktini yuklab oling.
+`NowEnglish-debug-apk` artefaktini yuklab oling.
 
 **Lokal:** Android Studio (Ladybug yoki yangiroq) bilan oching yoki:
 ```bash
@@ -29,7 +31,7 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xarita
 ## Telefonda sozlash
 1. APK’ni o‘rnating, ilovani oching → **Ruxsatlar** bo‘limi.
 2. ⚠️ belgili hamma ruxsatlarni yoqing. Android 13+ da “Maxsus imkoniyatlar” bloklansa:
-   *Sozlamalar → Ilovalar → TilQulf → ⋮ → “Cheklangan sozlamalarga ruxsat berish”*.
+   *Sozlamalar → Ilovalar → NowEnglish → ⋮ → “Cheklangan sozlamalarga ruxsat berish”*.
 3. **Jadval** bo‘limida vaqtlarni qo‘shing va “Avtomatik qulf”ni yoqing.
 4. “🔒 Qulfni hozir sinab ko‘rish” bilan tekshiring.
 

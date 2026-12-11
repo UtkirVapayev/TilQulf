@@ -45,7 +45,9 @@ import androidx.compose.ui.unit.dp
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.ListeningSection
 import uz.tilqulf.app.core.Passage
+import uz.tilqulf.app.core.Xp
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.lock.AdminReceiver
@@ -90,6 +92,7 @@ class LockActivity : ComponentActivity() {
                     onLessonDone = {
                         completedHere = true
                         LockManager.unlock(this, completed = true)
+                        GameStore(this).award(Xp.LOCK_BONUS, mapOf("locks" to 1))
                         exitKiosk()
                     },
                     onClose = { finish() },

@@ -52,6 +52,9 @@ import uz.tilqulf.app.core.SpokenAnswer
 import uz.tilqulf.app.data.AiJobs
 import uz.tilqulf.app.data.AiRepository
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.GameStore
+import uz.tilqulf.app.core.Reward
+import uz.tilqulf.app.core.Xp
 import uz.tilqulf.app.speech.ContinuousListener
 import uz.tilqulf.app.speech.Speaker
 
@@ -63,9 +66,11 @@ fun SpeakingHost(modifier: Modifier = Modifier, onExit: () -> Unit) {
     var setId by remember { mutableStateOf<String?>(null) }
     var viewing by remember { mutableStateOf<SpeakingAttempt?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
+    var fresh by remember { mutableStateOf<Reward?>(null) }
     fun back() {
         if (viewing != null) {
             viewing = null
+            fresh = null
         } else if (setId != null) {
             setId = null
             refresh++
@@ -82,8 +87,8 @@ fun SpeakingHost(modifier: Modifier = Modifier, onExit: () -> Unit) {
             Text("🎤 IELTS Speaking", style = MaterialTheme.typography.titleMedium)
         }
         when {
-            shown != null && set != null -> SpeakingFeedbackView(set, shown, Modifier.weight(1f))
-            set != null -> SpeakingExam(set, repo, Modifier.weight(1f)) { viewing = it }
+            shown != null && set != null -> SpeakingFeedbackView(set, shown, fresh, Modifier.weight(1f))
+            set != null -> SpeakingExam(set, repo, Modifier.weight(1f)) { a, r -> fresh = r; viewing = a }
             else -> SpeakingList(repo, refresh, Modifier.weight(1f), onOpen = { setId = it.id }, onView = { viewing = it })
         }
     }
@@ -144,7 +149,7 @@ private data class Step(val part: Int, val question: String)
 private enum class Phase { PREP, READY, RECORDING, REVIEW }
 
 @Composable
-private fun SpeakingExam(set: SpeakingSet, repo: AiRepository, modifier: Modifier, onResult: (SpeakingAttempt) -> Unit) {
+private fun SpeakingExam(set: SpeakingSet, repo: AiRepository, modifier: Modifier, onResult: (SpeakingAttempt, Reward) -> Unit) {
     val context = LocalContext.current
     val settings = remember { AppSettings(context) }
     val steps = remember(set.id) {
@@ -384,9 +389,10 @@ private fun SpeakingExam(set: SpeakingSet, repo: AiRepository, modifier: Modifie
                                     result.onSuccess { fb ->
                                         val a = SpeakingAttempt(set.id, System.currentTimeMillis(), list, fb)
                                         repo.saveSpeaking(a)
+                                        val r = GameStore(context).award(Xp.SPEAKING, mapOf("speakings" to 1))
                                         withContext(Dispatchers.Main) {
                                             grading = false
-                                            onResult(a)
+                                            onResult(a, r)
                                         }
                                     }
                                     result.onFailure { e ->
@@ -407,13 +413,14 @@ private fun SpeakingExam(set: SpeakingSet, repo: AiRepository, modifier: Modifie
 }
 
 @Composable
-private fun SpeakingFeedbackView(set: SpeakingSet, a: SpeakingAttempt, modifier: Modifier) {
+private fun SpeakingFeedbackView(set: SpeakingSet, a: SpeakingAttempt, reward: Reward?, modifier: Modifier) {
     val fb = a.feedback
     Column(
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(set.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        RewardCard(reward)
         BandHeader(
             fb.overallBand,
             "${dateText(a.at)} · 3 mezon boʻyicha (talaffuz matndan baholanmaydi). AI bahosi — taxminiy, rasmiy natija emas.",

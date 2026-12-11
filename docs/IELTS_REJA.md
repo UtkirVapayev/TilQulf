@@ -1,4 +1,4 @@
-# TilQulf → IELTS 9.0 yo‘l xaritasi
+# NowEnglish → IELTS 9.0 yo‘l xaritasi (C1–C2 bosqichi)
 
 ## Halol baho: IELTS 9 nima degani
 | IELTS band | CEFR | Taxminiy so‘z boyligi* | Kerakli o‘quv soatlari (noldan)** |

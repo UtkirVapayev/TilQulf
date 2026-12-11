@@ -36,6 +36,9 @@ import androidx.compose.ui.unit.dp
 import uz.tilqulf.app.core.IeltsBand
 import uz.tilqulf.app.core.ListeningSection
 import uz.tilqulf.app.core.ListeningSession
+import uz.tilqulf.app.core.Reward
+import uz.tilqulf.app.core.Xp
+import uz.tilqulf.app.data.GameStore
 import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.speech.ListeningPlayer
 
@@ -107,6 +110,7 @@ fun ListeningScreen(section: ListeningSection, finishLabel: String, modifier: Mo
     var examMode by remember { mutableStateOf(true) }
     var rate by remember { mutableFloatStateOf(1.0f) }
     var checked by remember { mutableStateOf(false) }
+    var reward by remember { mutableStateOf<Reward?>(null) }
     val scroll = rememberScrollState()
 
     DisposableEffect(Unit) {
@@ -207,6 +211,7 @@ fun ListeningScreen(section: ListeningSection, finishLabel: String, modifier: Mo
                         )
                     }
                 }
+                RewardCard(reward)
                 Button(onClick = onFinished, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(finishLabel) }
             } else {
                 Text(section.instruction, fontWeight = FontWeight.Bold)
@@ -239,7 +244,12 @@ fun ListeningScreen(section: ListeningSection, finishLabel: String, modifier: Mo
                         player.stop()
                         playing = false
                         checked = true
-                        repo.record(section.id, session.correctCount, session.total)
+                        val c = session.correctCount
+                        repo.record(section.id, c, session.total)
+                        reward = GameStore(context).award(
+                            Xp.quiz(c, session.total),
+                            mapOf("listenings" to 1, "perfect_quiz" to if (c == session.total) 1 else 0),
+                        )
                     },
                     enabled = canCheck,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),

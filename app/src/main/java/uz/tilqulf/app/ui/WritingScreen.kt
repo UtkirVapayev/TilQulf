@@ -44,6 +44,9 @@ import uz.tilqulf.app.core.WritingTask
 import uz.tilqulf.app.data.AiJobs
 import uz.tilqulf.app.data.AiRepository
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.GameStore
+import uz.tilqulf.app.core.Reward
+import uz.tilqulf.app.core.Xp
 
 /** Writing boʻlimi: roʻyxat → topshiriq (yozish) → AI natijasi; oldingi natijalar. */
 @Composable
@@ -53,9 +56,11 @@ fun WritingHost(modifier: Modifier = Modifier, onExit: () -> Unit) {
     var taskId by remember { mutableStateOf<String?>(null) }
     var viewing by remember { mutableStateOf<WritingAttempt?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
+    var fresh by remember { mutableStateOf<Reward?>(null) }
     fun back() {
         if (viewing != null) {
             viewing = null
+            fresh = null
         } else if (taskId != null) {
             taskId = null
             refresh++
@@ -72,8 +77,8 @@ fun WritingHost(modifier: Modifier = Modifier, onExit: () -> Unit) {
             Text("✍️ IELTS Writing", style = MaterialTheme.typography.titleMedium)
         }
         when {
-            shown != null && task != null -> WritingFeedbackView(task, shown, Modifier.weight(1f))
-            task != null -> WritingEditor(task, repo, Modifier.weight(1f)) { viewing = it }
+            shown != null && task != null -> WritingFeedbackView(task, shown, fresh, Modifier.weight(1f))
+            task != null -> WritingEditor(task, repo, Modifier.weight(1f)) { a, r -> fresh = r; viewing = a }
             else -> WritingList(repo, refresh, Modifier.weight(1f), onOpen = { taskId = it.id }, onView = { viewing = it })
         }
     }
@@ -155,7 +160,7 @@ internal fun TaskTable(rows: List<List<String>>) {
 }
 
 @Composable
-private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modifier, onResult: (WritingAttempt) -> Unit) {
+private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modifier, onResult: (WritingAttempt, Reward) -> Unit) {
     val context = LocalContext.current
     val settings = remember { AppSettings(context) }
     var text by remember(task.id) { mutableStateOf(repo.draft(task.id)) }
@@ -231,9 +236,10 @@ private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modif
                                 val a = WritingAttempt(task.id, System.currentTimeMillis(), essay, minutes, fb)
                                 repo.saveWriting(a)
                                 repo.saveDraft(task.id, "")
+                                val r = GameStore(context).award(Xp.WRITING, mapOf("writings" to 1))
                                 withContext(Dispatchers.Main) {
                                     grading = false
-                                    onResult(a)
+                                    onResult(a, r)
                                 }
                             }
                             result.onFailure { e ->
@@ -258,13 +264,14 @@ private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modif
 }
 
 @Composable
-private fun WritingFeedbackView(task: WritingTask, a: WritingAttempt, modifier: Modifier) {
+private fun WritingFeedbackView(task: WritingTask, a: WritingAttempt, reward: Reward?, modifier: Modifier) {
     val fb = a.feedback
     Column(
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text("Task ${task.task}: ${task.title}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        RewardCard(reward)
         BandHeader(fb.overallBand, "${dateText(a.at)} · ${Exam.wordCount(a.text)} soʻz · ${a.minutes} daq. AI bahosi — taxminiy, rasmiy natija emas.")
         Text(fb.summary, style = MaterialTheme.typography.bodyLarge)
         CriteriaCards(fb.criteria)

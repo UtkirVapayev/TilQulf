@@ -21,5 +21,5 @@ jobs:
         run: ./gradlew --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: TilQulf-debug-apk
+          name: NowEnglish-debug-apk
           path: app/build/outputs/apk/debug/*.apk
