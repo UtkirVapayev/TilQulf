@@ -126,8 +126,8 @@ private fun DiagnosticHome(
             if (last != null) {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Oxirgi natija · ${dateText(last.date)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("Umumiy daraja: ${levelText(last.overall)}")
+                        Text("Oxirgi natija · ${diagDate(last.date)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("Umumiy daraja: ${diagLevel(last.overall)}")
                         SkillBars(last)
                         OutlinedButton(onClick = { onShow(last) }, modifier = Modifier.fillMaxWidth()) { Text("Tavsiyalarni koʻrish") }
                     }
@@ -138,7 +138,7 @@ private fun DiagnosticHome(
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Natijalar tarixi", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             hist.reversed().forEach { h ->
-                                Text("${dateText(h.date)} — ${h.overall}  (" + Skill.entries.joinToString(" · ") { "${it.emoji} ${h.levels[it]}" } + ")")
+                                Text("${diagDate(h.date)} — ${h.overall}  (" + Skill.entries.joinToString(" · ") { "${it.emoji} ${h.levels[it]}" } + ")")
                             }
                         }
                     }
@@ -163,7 +163,7 @@ private fun WeeklyCard(report: WeeklyReport) {
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(if (xp > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant),
                         )
-                        Text(dayName(day), style = MaterialTheme.typography.labelSmall)
+                        Text(diagDay(day), style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }
@@ -178,7 +178,7 @@ private fun WeeklyCard(report: WeeklyReport) {
                     else -> "Oʻtgan hafta bilan bir xil"
                 },
             )
-            report.bestDay?.let { (d, xp) -> Text("🏆 Eng faol kun: ${dayName(d)} — $xp XP", style = MaterialTheme.typography.bodySmall) }
+            report.bestDay?.let { (d, xp) -> Text("🏆 Eng faol kun: ${diagDay(d)} — $xp XP", style = MaterialTheme.typography.bodySmall) }
             if (report.activeDays < 5) {
                 Text("Maslahat: haftada kamida 5 kun, kuniga 15 daqiqa — bir martalik uzun mashqdan samaraliroq.", style = MaterialTheme.typography.bodySmall)
             }
@@ -268,7 +268,7 @@ private fun DiagnosticResultView(r: DiagnosticResult, previous: DiagnosticResult
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Taxminiy daraja", style = MaterialTheme.typography.titleMedium)
-                    Text(levelText(r.overall), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text(diagLevel(r.overall), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     if (previous != null && previous.overall != r.overall) {
                         Text("Oldingi test: ${previous.overall} → hozir ${r.overall}")
                     }
@@ -321,13 +321,13 @@ private fun SkillBars(r: DiagnosticResult) {
     }
 }
 
-private fun levelText(lv: String) = if (lv == "PRE") "Boshlangʻich (A1 dan past)" else lv
+private fun diagLevel(lv: String) = if (lv == "PRE") "Boshlangʻich (A1 dan past)" else lv
 
-private fun dateText(ms: Long): String {
+private fun diagDate(ms: Long): String {
     val d = LocalDate.ofEpochDay(ms / 86_400_000L)
     return "%02d.%02d.%d".format(d.dayOfMonth, d.monthValue, d.year)
 }
 
-private val DAY_NAMES = listOf("Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya")
+private val DIAG_DAYS = listOf("Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya")
 
-private fun dayName(epochDay: Long): String = DAY_NAMES[LocalDate.ofEpochDay(epochDay).dayOfWeek.value - 1]
+private fun diagDay(epochDay: Long): String = DIAG_DAYS[LocalDate.ofEpochDay(epochDay).dayOfWeek.value - 1]
