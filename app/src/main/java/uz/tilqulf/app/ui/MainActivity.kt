@@ -126,6 +126,8 @@ private fun MainScreen(tick: Int) {
                 AchievementsScreen(modifier = m, onBack = { aiScreen = null })
             } else if (aiScreen == "grammar") {
                 GrammarHost(modifier = m, onExit = { aiScreen = null })
+            } else if (aiScreen == "games") {
+                GamesHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "writing") {
                 WritingHost(modifier = m, onExit = { aiScreen = null })
             } else {
@@ -331,6 +333,9 @@ private fun HomeTab(
         CourseCard(tick, onCourse)
         OutlinedButton(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("🔁  Erkin mashq (tanlangan mavzular)")
+        }
+        FilledTonalButton(onClick = { onAi("games") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("🎮  Mini oʻyinlar")
         }
         val grammarDue = remember(tick) { GrammarRepository(context).due().size }
         FilledTonalButton(onClick = { onAi("grammar") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {

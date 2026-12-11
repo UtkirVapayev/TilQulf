@@ -46,6 +46,8 @@ class GameStore(context: Context) {
             speakings = sp.getInt("speakings", 0),
             locks = sp.getInt("locks", 0),
             goalDays = sp.getInt("goal_days", 0),
+            games = sp.getInt("games", 0),
+            bestCombo = sp.getInt("best_combo", 0),
         )
     }
 
@@ -54,7 +56,7 @@ class GameStore(context: Context) {
      * Yangi daraja, yangi nishonlar va kunlik maqsad bajarilganini qaytaradi.
      */
     @Synchronized
-    fun award(xp: Int, counters: Map<String, Int> = emptyMap()): Reward {
+    fun award(xp: Int, counters: Map<String, Int> = emptyMap(), maxima: Map<String, Int> = emptyMap()): Reward {
         val beforeXp = totalXp
         val beforeToday = todayXp
         val goal = dailyGoal
@@ -66,6 +68,7 @@ class GameStore(context: Context) {
             .putInt("xp_today", afterToday)
             .putLong("xp_day", LocalDate.now().toEpochDay())
         for ((k, v) in counters) e.putInt(k, sp.getInt(k, 0) + v)
+        for ((k, v) in maxima) e.putInt(k, maxOf(sp.getInt(k, 0), v))
         if (goalNow) e.putInt("goal_days", sp.getInt("goal_days", 0) + 1)
         e.commit()
 

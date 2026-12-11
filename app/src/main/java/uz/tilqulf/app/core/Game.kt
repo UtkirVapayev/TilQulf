@@ -59,6 +59,8 @@ data class GameSnapshot(
     val speakings: Int = 0,
     val locks: Int = 0,
     val goalDays: Int = 0,
+    val games: Int = 0,
+    val bestCombo: Int = 0,
 )
 
 data class Achievement(
@@ -96,6 +98,9 @@ object Achievements {
         Achievement("speaking_1", "🎤", "Notiq", "Birinchi Speaking imtihonini topshiring", 1) { it.speakings },
         Achievement("locks_10", "🔒", "Intizom", "Qulf darsini 10 marta bajaring", 10) { it.locks },
         Achievement("locks_100", "🛡️", "Temir iroda", "Qulf darsini 100 marta bajaring", 100) { it.locks },
+        Achievement("games_1", "🎮", "Oʻyinchi", "Birinchi mini oʻyinni oʻynang", 1) { it.games },
+        Achievement("games_25", "🕹️", "Oʻyin ishqibozi", "25 ta mini oʻyin oʻynang", 25) { it.games },
+        Achievement("combo_15", "⚡", "Kombo ustasi", "Mini oʻyinda ketma-ket 15 ta toʻgʻri javob", 15) { it.bestCombo },
         Achievement("goal_7", "📅", "Maqsadga sodiq", "Kunlik maqsadni 7 kun bajaring", 7) { it.goalDays },
         Achievement("level_5", "🥉", "5-daraja", "5-darajaga yeting", Xp.forLevel(5)) { it.totalXp },
         Achievement("level_10", "🥈", "10-daraja", "10-darajaga yeting", Xp.forLevel(10)) { it.totalXp },

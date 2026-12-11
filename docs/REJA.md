@@ -41,7 +41,7 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 2. ✅ **Kurs xaritasi + darajani aniqlash** (0.10.0) — 0 dan boshlash yoki placement test; CEFR boʻyicha yoʻl.
 3. ✅ **Pre-A1 starter** (0.11.0) — alifbo (26 harf, TTS), 5 ta fonetika darsi, raqamlar 0–100, salomlashish va birinchi soʻzlar (50), “to be” (+/−/?), a/an, this/that, my/your.
 4. ✅ **Grammatika A1→C2** (0.12.0) — 45 mavzu (A1 10, A2 10, B1 9, B2 7, C1 5, C2 3 + Pre-A1 dagi 3 ta), oʻzbekcha qoida va misollar, 3 xil mashq (tanlash, soʻzlardan gap tuzish, shaklni yozish), kurs xaritasida lugʻat boʻlimlari orasida, alohida “📐 Grammatika” boʻlimi va FSRS takrorlash. Keyin: ~80 mavzugacha kengaytirish.
-5. **Mini oʻyinlar** — juftlik, tezlik raundi, soʻz yasash, imlo; qulfda ham ishlatish mumkin.
+5. ✅ **Mini oʻyinlar** (0.13.0) — 🧩 Juftini top, ⚡ Tezkor tanlov, 👂 Eshit va top, 🔠 Soʻz yasash, ✅ Toʻgʻri yoki xato (grammatika); vaqtga qarshi, kombo ball, shaxsiy rekordlar, XP va 3 ta yangi nishon.
 6. **Darajalangan hikoyalar (A1–B1)** — tushunarli input, audio, lugʻat bilan.
 7. **Talaffuz** — shadowing, minimal juftliklar, diktant.
 8. **C1–C2 kontent** — phrasal verbs, idiomalar, 300+ kollokatsiya, nozik grammatika.
