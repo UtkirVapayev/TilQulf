@@ -414,6 +414,23 @@ private fun SetupTab(tick: Int) {
                 "Sozlamalar → Ilovalar → TilQulf → ⋮ → “Cheklangan sozlamalarga ruxsat berish”.",
             guardOk, true,
         ) { context.open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        if (!guardOk) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("“Ilovaga ruxsat rad etildi” chiqsa:", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "1) Pastdagi tugmani bosing → TilQulf maʼlumotlari ochiladi.\n" +
+                            "2) Yuqori oʻng burchakdagi ⋮ (uch nuqta) ni bosing.\n" +
+                            "3) “Cheklangan sozlamalarga ruxsat berish” ni tanlang va tasdiqlang.\n" +
+                            "4) Qaytib, “Qulf qoʻriqchisi”ni yana yoqing.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    OutlinedButton(onClick = {
+                        context.open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri))
+                    }) { Text("Ilova sozlamalarini ochish") }
+                }
+            }
+        }
         PermissionRow("Mikrofon", "Gapirish (talaffuz) mashqlari uchun.", micOk, false) {
             launcher.launch(Manifest.permission.RECORD_AUDIO)
         }
