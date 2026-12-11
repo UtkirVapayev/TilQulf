@@ -1,0 +1,42 @@
+# TilQulf 🔒🇬🇧
+
+Ingliz tilini **majburiy kunlik intizom** bilan o‘rgatadigan Android ilova: belgilangan vaqtda
+telefon qulflanadi va faqat dars muvaffaqiyatli tugagach ochiladi.
+
+Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md)
+
+## Imkoniyatlar
+- 6 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, gap tuzish, gapirish (nutqni tanish).
+- SM-2 oraliqli takrorlash, chastotali lug‘at (130 ta so‘z/ibora, oʻzbekcha tarjima va misollar).
+- Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
+- Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
+- Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.
+- Statistika: 🔥 seriya, o‘rganilgan / mustahkam / takrorlash kerak bo‘lgan so‘zlar.
+
+## Yigʻish
+**GitHub orqali (eng oson):** loyihani GitHub’ga yuklang → *Actions* → “Android APK” → tayyor
+`TilQulf-debug-apk` artefaktini yuklab oling.
+
+**Lokal:** Android Studio (Ladybug yoki yangiroq) bilan oching yoki:
+```bash
+./gradlew testDebugUnitTest assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Telefonda sozlash
+1. APK’ni o‘rnating, ilovani oching → **Ruxsatlar** bo‘limi.
+2. ⚠️ belgili hamma ruxsatlarni yoqing. Android 13+ da “Maxsus imkoniyatlar” bloklansa:
+   *Sozlamalar → Ilovalar → TilQulf → ⋮ → “Cheklangan sozlamalarga ruxsat berish”*.
+3. **Jadval** bo‘limida vaqtlarni qo‘shing va “Avtomatik qulf”ni yoqing.
+4. “🔒 Qulfni hozir sinab ko‘rish” bilan tekshiring.
+
+### Eng qat’iy rejim (ixtiyoriy)
+Telefonda hech qanday Google akkaunt qo‘shilmagan holatda (yoki zavod sozlamalaridan keyin):
+```bash
+adb shell dpm set-device-owner uz.tilqulf.app/.lock.AdminReceiver
+```
+Bekor qilish: ilova ichidan Device Owner’ni olib tashlash yoki zavod sozlamalariga qaytarish.
+
+## Lug‘atni kengaytirish
+`app/src/main/assets/words.tsv` — har qator: `inglizcha|o‘zbekcha|inglizcha misol|o‘zbekcha misol`.
+Qatorlar chastota bo‘yicha tartiblangan: yuqoridagilar birinchi o‘rgatiladi.

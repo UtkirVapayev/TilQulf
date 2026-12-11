@@ -1,0 +1,441 @@
+package uz.tilqulf.app.ui
+
+import android.Manifest
+import android.app.TimePickerDialog
+import android.app.admin.DevicePolicyManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import uz.tilqulf.app.core.LessonSession
+import uz.tilqulf.app.core.TimeUtil
+import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.Stats
+import uz.tilqulf.app.data.WordRepository
+import uz.tilqulf.app.lock.AdminReceiver
+import uz.tilqulf.app.lock.AlarmScheduler
+import uz.tilqulf.app.lock.LockGuardService
+import uz.tilqulf.app.lock.LockManager
+import java.time.LocalDate
+import java.time.LocalDateTime
+
+class MainActivity : ComponentActivity() {
+    private var resumeTick by mutableIntStateOf(0)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { TilQulfTheme { MainScreen(resumeTick) } }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        resumeTick++
+        AlarmScheduler.scheduleAll(this)
+        if (LockManager.isLocked(this)) LockManager.launchLockScreen(this)
+    }
+}
+
+@Composable
+private fun MainScreen(tick: Int) {
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var practicing by rememberSaveable { mutableStateOf(false) }
+    if (practicing) {
+        PracticeScreen(onExit = { practicing = false })
+    } else {
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = tab == 0, onClick = { tab = 0 },
+                        icon = { Icon(Icons.Filled.Home, null) }, label = { Text("Bosh sahifa") },
+                    )
+                    NavigationBarItem(
+                        selected = tab == 1, onClick = { tab = 1 },
+                        icon = { Icon(Icons.Filled.DateRange, null) }, label = { Text("Jadval") },
+                    )
+                    NavigationBarItem(
+                        selected = tab == 2, onClick = { tab = 2 },
+                        icon = { Icon(Icons.Filled.Settings, null) }, label = { Text("Ruxsatlar") },
+                    )
+                }
+            },
+        ) { pad ->
+            Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
+                when (tab) {
+                    0 -> HomeTab(tick, onPractice = { practicing = true })
+                    1 -> ScheduleTab()
+                    else -> SetupTab(tick)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PracticeScreen(onExit: () -> Unit) {
+    val context = LocalContext.current
+    var done by remember { mutableStateOf<LessonSession?>(null) }
+    BackHandler { onExit() }
+    Scaffold { pad ->
+        Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
+            val finished = done
+            if (finished == null) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
+                    TextButton(onClick = onExit) { Text("← Chiqish") }
+                    Text("Erkin mashq", style = MaterialTheme.typography.titleMedium)
+                }
+                LessonHost(modifier = Modifier.weight(1f)) { s ->
+                    LockManager.markCompleted(context)
+                    done = s
+                }
+            } else {
+                ResultView(finished, "Bosh sahifaga qaytish", onExit)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
+    Card(modifier) {
+        Column(Modifier.padding(16.dp)) {
+            Text("$emoji $value", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(label, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+private fun nextLockText(settings: AppSettings): String {
+    if (!settings.lockEnabled) return "Avtomatik qulf oʻchirilgan. “Jadval” boʻlimida yoqing."
+    val now = LocalDateTime.now()
+    val next = settings.times.mapNotNull { TimeUtil.parseHhMm(it) }
+        .map { TimeUtil.nextOccurrence(it, now) }
+        .minOrNull() ?: return "Qulf vaqtlari belgilanmagan."
+    val day = if (next.toLocalDate() == LocalDate.now()) "bugun" else "ertaga"
+    return "Keyingi dars-qulf: $day, ${TimeUtil.format(next.hour, next.minute)}"
+}
+
+@Composable
+private fun HomeTab(tick: Int, onPractice: () -> Unit) {
+    val context = LocalContext.current
+    val summary = remember(tick) { WordRepository(context).summary() }
+    val stats = remember(tick) { Stats(context) }
+    val settings = remember(tick) { AppSettings(context) }
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("TilQulf", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+        Text("Ingliz tili — har kuni, qatʼiy intizom bilan.", style = MaterialTheme.typography.bodyMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            StatCard("🔥", "${stats.streak}", "kunlik seriya", Modifier.weight(1f))
+            StatCard("📚", "${summary.learned}/${summary.total}", "oʻrganilgan soʻz", Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            StatCard("⭐", "${summary.mastered}", "mustahkam (21+ kun)", Modifier.weight(1f))
+            StatCard("🔁", "${summary.due}", "takrorlash kerak", Modifier.weight(1f))
+        }
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Text(nextLockText(settings), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Belgilangan vaqtda telefon qulflanadi va dars tugagachgina ochiladi. " +
+                        "Agar oxirgi ${settings.skipIfRecentMinutes} daqiqada mashq qilgan boʻlsangiz, qulf oʻtkazib yuboriladi.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                if (stats.doneToday) Text("✅ Bugun dars bajarildi", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Button(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            Text("▶  Hozir mashq qilish")
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("• Chastotali lugʻat: eng koʻp ishlatiladigan soʻz va iboralar birinchi.")
+                Text("• Oraliqli takrorlash (SRS, SM-2): soʻz unutilay deganda qaytariladi.")
+                Text("• Faol eslash: tanlash → tinglash → yozish → gap tuzish → gapirish.")
+                Text("• Interleaving: mashqlar aralash va pogʻonali tartibda.")
+                Text("• Shadowing: ona tili egasi talaffuzini ovoz chiqarib takrorlash.")
+                Text("• Mastery: xato mashq qayta chiqadi — hammasi toʻgʻri boʻlmaguncha dars tugamaydi.")
+            }
+        }
+        Spacer(Modifier.heightIn(min = 8.dp))
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ScheduleTab() {
+    val context = LocalContext.current
+    val settings = remember { AppSettings(context) }
+    var times by remember { mutableStateOf(settings.times) }
+    var enabled by remember { mutableStateOf(settings.lockEnabled) }
+    var newWords by remember { mutableFloatStateOf(settings.newWordsPerSession.toFloat()) }
+    var maxLock by remember { mutableIntStateOf(settings.maxLockMinutes) }
+    var skipRecent by remember { mutableIntStateOf(settings.skipIfRecentMinutes) }
+    var pin by remember { mutableStateOf(settings.pin) }
+    val reschedule = { AlarmScheduler.scheduleAll(context) }
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("Jadval va sozlamalar", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Card(Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Avtomatik qulf", style = MaterialTheme.typography.titleMedium)
+                    Text("Belgilangan vaqtda telefonni qulflash", style = MaterialTheme.typography.bodySmall)
+                }
+                Switch(checked = enabled, onCheckedChange = {
+                    enabled = it
+                    settings.lockEnabled = it
+                    reschedule()
+                })
+            }
+        }
+
+        Text("Qulf vaqtlari (har kuni)", style = MaterialTheme.typography.titleMedium)
+        times.forEach { t ->
+            Card(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("⏰ $t", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    IconButton(onClick = {
+                        times = times - t
+                        settings.times = times
+                        reschedule()
+                    }) { Icon(Icons.Filled.Delete, contentDescription = "Oʻchirish") }
+                }
+            }
+        }
+        OutlinedButton(onClick = {
+            TimePickerDialog(context, { _, h, m ->
+                val t = TimeUtil.format(h, m)
+                if (t !in times) {
+                    times = (times + t).sorted()
+                    settings.times = times
+                    reschedule()
+                }
+            }, 8, 0, true).show()
+        }) {
+            Icon(Icons.Filled.Add, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text("Vaqt qoʻshish")
+        }
+
+        Text("Har darsda yangi soʻzlar: ${newWords.toInt()}", style = MaterialTheme.typography.titleMedium)
+        Slider(
+            value = newWords,
+            onValueChange = { newWords = it },
+            onValueChangeFinished = { settings.newWordsPerSession = newWords.toInt() },
+            valueRange = 3f..10f,
+            steps = 6,
+        )
+
+        Text("Maksimal qulf vaqti (xavfsizlik uchun)", style = MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(30, 60, 90, 120).forEach { m ->
+                FilterChip(
+                    selected = maxLock == m,
+                    onClick = { maxLock = m; settings.maxLockMinutes = m },
+                    label = { Text("$m daq") },
+                )
+            }
+        }
+
+        Text("Yaqinda mashq qilgan boʻlsa, qulfni oʻtkazib yuborish", style = MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(0, 30, 60, 120).forEach { m ->
+                FilterChip(
+                    selected = skipRecent == m,
+                    onClick = { skipRecent = m; settings.skipIfRecentMinutes = m },
+                    label = { Text(if (m == 0) "Yoʻq" else "$m daq") },
+                )
+            }
+        }
+
+        OutlinedTextField(
+            value = pin,
+            onValueChange = { v ->
+                if (v.length <= 8 && v.all { it.isDigit() }) {
+                    pin = v
+                    settings.pin = v
+                }
+            },
+            label = { Text("Nazoratchi PIN (ixtiyoriy)") },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            "PIN oʻrnatilsa, favqulodda ochish faqat PIN bilan ishlaydi (ota-ona nazorati). " +
+                "PIN boʻlmasa — kuniga 1 marta darssiz ochish mumkin.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+private fun Context.granted(permission: String) =
+    ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+
+private fun Context.open(intent: Intent) {
+    try {
+        startActivity(intent)
+    } catch (_: Exception) {
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        } catch (_: Exception) {
+        }
+    }
+}
+
+@Composable
+private fun PermissionRow(title: String, desc: String, granted: Boolean, required: Boolean, onClick: (() -> Unit)?) {
+    Card(Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    (if (granted) "✅ " else if (required) "⚠️ " else "◻️ ") + title,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(desc, style = MaterialTheme.typography.bodySmall)
+            }
+            if (!granted && onClick != null) {
+                Button(onClick = onClick) { Text("Yoqish") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SetupTab(tick: Int) {
+    val context = LocalContext.current
+    var localTick by remember { mutableIntStateOf(0) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { localTick++ }
+    // tick va localTick oʻqilishi qayta chizishni taʼminlaydi
+    @Suppress("UNUSED_VARIABLE") val refresh = tick + localTick
+    val pkgUri = Uri.parse("package:${context.packageName}")
+
+    val notifOk = Build.VERSION.SDK_INT < 33 || context.granted(Manifest.permission.POST_NOTIFICATIONS)
+    val overlayOk = Settings.canDrawOverlays(context)
+    val exactOk = AlarmScheduler.canScheduleExact(context)
+    val guardOk = LockGuardService.isEnabled(context)
+    val micOk = context.granted(Manifest.permission.RECORD_AUDIO)
+    val batteryOk = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
+    val adminOk = AdminReceiver.isAdmin(context)
+    val ownerOk = AdminReceiver.isDeviceOwner(context)
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text("Ruxsatlar", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(
+            "Qulf ishonchli ishlashi uchun ⚠️ belgili ruxsatlarni yoqing.",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        PermissionRow("Bildirishnomalar", "Qulf vaqti kelganda toʻliq ekranli ogohlantirish.", notifOk, true,
+            if (Build.VERSION.SDK_INT >= 33) ({ launcher.launch(Manifest.permission.POST_NOTIFICATIONS) }) else null)
+        PermissionRow("Boshqa ilovalar ustida koʻrsatish", "Qulf ekranini fondan ochish uchun zarur.", overlayOk, true) {
+            context.open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkgUri))
+        }
+        PermissionRow("Aniq vaqtli signallar", "Qulf aynan belgilangan daqiqada ishga tushishi uchun.", exactOk, true,
+            if (Build.VERSION.SDK_INT >= 31) ({ context.open(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkgUri)) }) else null)
+        PermissionRow(
+            "Qulf qoʻriqchisi (Maxsus imkoniyatlar)",
+            "Qulf paytida boshqa ilovaga oʻtilsa, darsga qaytaradi. Android 13+ da “Cheklangan sozlama” chiqsa: " +
+                "Sozlamalar → Ilovalar → TilQulf → ⋮ → “Cheklangan sozlamalarga ruxsat berish”.",
+            guardOk, true,
+        ) { context.open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        PermissionRow("Mikrofon", "Gapirish (talaffuz) mashqlari uchun.", micOk, false) {
+            launcher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+        PermissionRow("Batareya cheklovisiz", "Tizim ilovani “uxlatib” qoʻymasligi uchun.", batteryOk, true) {
+            context.open(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkgUri))
+        }
+        PermissionRow("Oʻchirishdan himoya", "Qurilma administratori: ilovani tasodifan oʻchirib boʻlmaydi.", adminOk, false) {
+            context.open(
+                Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+                    .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, AdminReceiver.component(context))
+                    .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "TilQulf oʻchirib tashlanmasligi uchun."),
+            )
+        }
+        PermissionRow(
+            "Qatʼiy kiosk rejimi (Device Owner)",
+            "Eng kuchli qulf. Kompyuterdan bir marta: adb shell dpm set-device-owner uz.tilqulf.app/.lock.AdminReceiver",
+            ownerOk, false, null,
+        )
+        Button(
+            onClick = { LockManager.lock(context) },
+            enabled = overlayOk,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        ) { Text("🔒 Qulfni hozir sinab koʻrish") }
+    }
+}

@@ -1,0 +1,41 @@
+package uz.tilqulf.app.data
+
+import android.content.Context
+import uz.tilqulf.app.core.TimeUtil
+
+class AppSettings(context: Context) {
+    private val sp = context.applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    /** Qulf vaqtlari, "HH:mm" koʻrinishida. */
+    var times: List<String>
+        get() = (sp.getStringSet("times", setOf("08:00", "20:00")) ?: emptySet())
+            .filter { TimeUtil.parseHhMm(it) != null }.sorted()
+        set(v) { sp.edit().putStringSet("times", v.toSet()).apply() }
+
+    var lockEnabled: Boolean
+        get() = sp.getBoolean("lock_enabled", false)
+        set(v) { sp.edit().putBoolean("lock_enabled", v).apply() }
+
+    var newWordsPerSession: Int
+        get() = sp.getInt("new_words", 5)
+        set(v) { sp.edit().putInt("new_words", v.coerceIn(1, 15)).apply() }
+
+    /** Shu muddatdan keyin qulf avtomatik ochiladi (xavfsizlik). 0 = cheklovsiz. */
+    var maxLockMinutes: Int
+        get() = sp.getInt("max_lock_minutes", 60)
+        set(v) { sp.edit().putInt("max_lock_minutes", v).apply() }
+
+    /** Agar foydalanuvchi shuncha daqiqa ichida darsni tugatgan boʻlsa, qulf oʻtkazib yuboriladi. */
+    var skipIfRecentMinutes: Int
+        get() = sp.getInt("skip_recent", 30)
+        set(v) { sp.edit().putInt("skip_recent", v).apply() }
+
+    /** Ota-ona / nazoratchi PIN kodi (favqulodda ochish uchun). Boʻsh = PINsiz rejim. */
+    var pin: String
+        get() = sp.getString("pin", "") ?: ""
+        set(v) { sp.edit().putString("pin", v).apply() }
+
+    var scheduledCodes: Set<String>
+        get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()
+        set(v) { sp.edit().putStringSet("scheduled_codes", v).apply() }
+}
