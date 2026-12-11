@@ -1,0 +1,509 @@
+# NowEnglish — darajalangan hikoyalar (graded readers) A1–B1.
+#   === id               — hikoya
+#   level: A1 / A2 / B1   title: nomi (inglizcha)   uz: nomi (oʻzbekcha)   emoji:
+#   p: abzas matni
+#   q: savol | toʻgʻri javob | variant ;; variant ;; variant | izoh
+#   gloss: soʻz | tarjima — shu hikoyadagi lugʻatda yoʻq soʻzlar uchun
+# @gloss soʻz | tarjima — barcha hikoyalar uchun umumiy izohlar (yordamchi soʻzlar va h.k.)
+
+@gloss is | -dir (to be: he/she/it)
+@gloss am | -man (to be: I)
+@gloss are | -miz/-siz/-dir (to be: you/we/they)
+@gloss was | edi (is/am ning oʻtgan zamoni)
+@gloss were | edi (are ning oʻtgan zamoni)
+@gloss be | boʻlmoq
+@gloss been | boʻlgan (be ning V3 shakli)
+@gloss to | -ga; …moq (feʼl oldidan)
+@gloss of | -ning; …dan
+@gloss in | ichida; -da
+@gloss on | ustida; -da (kun)
+@gloss at | -da (joy, vaqt)
+@gloss for | uchun; davomida
+@gloss with | bilan
+@gloss from | -dan
+@gloss by | yonida; orqali
+@gloss up | yuqoriga
+@gloss out | tashqariga
+@gloss into | ichiga
+@gloss about | haqida; taxminan
+@gloss after | keyin
+@gloss before | oldin
+@gloss then | keyin, soʻng
+@gloss so | shuning uchun; juda
+@gloss very | juda
+@gloss too | ham; haddan tashqari
+@gloss not | emas, yoʻq
+@gloss don't | …ma (inkor: do not)
+@gloss doesn't | …maydi (inkor: does not)
+@gloss didn't | …madi (oʻtgan zamon inkori)
+@gloss can't | …a olmaydi
+@gloss isn't | emas (is not)
+@gloss wasn't | emas edi (was not)
+@gloss it's | bu … (it is)
+@gloss i'm | men … (I am)
+@gloss he's | u … (he is)
+@gloss she's | u … (she is)
+@gloss we're | biz … (we are)
+@gloss they're | ular … (they are)
+@gloss that's | bu … (that is)
+@gloss there's | … bor (there is)
+@gloss what's | nima? (what is)
+@gloss i've | men …gan (I have)
+@gloss i'll | men …aman (I will)
+@gloss do | qilmoq; yordamchi feʼl
+@gloss does | qiladi; yordamchi feʼl
+@gloss did | qildi; yordamchi feʼl
+@gloss has | bor (he/she/it); -gan (Present Perfect)
+@gloss had | bor edi; -gan edi
+@gloss have | bor; -gan (Present Perfect)
+@gloss will | …adi (kelasi zamon)
+@gloss would | …ardi; …gan boʻlardi
+@gloss can | …a oladi
+@gloss could | …a olardi
+@gloss must | shart; …sa kerak
+@gloss should | kerak (maslahat)
+@gloss me | menga, meni
+@gloss him | unga, uni (erkak)
+@gloss us | bizga, bizni
+@gloss them | ularga, ularni
+@gloss its | uning (narsa)
+@gloss all | hamma, barcha
+@gloss some | biroz, baʼzi
+@gloss any | hech qanday; biror
+@gloss one | bir, bitta
+@gloss two | ikki
+@gloss three | uch
+@gloss four | toʻrt
+@gloss five | besh
+@gloss six | olti
+@gloss seven | yetti
+@gloss eight | sakkiz
+@gloss nine | toʻqqiz
+@gloss ten | oʻn
+@gloss twenty | yigirma
+@gloss twelve | oʻn ikki
+@gloss get | olmoq; get up — turmoq; got off — tushdi
+@gloss got | oldi; got home — uyga keldi; got off — (transportdan) tushdi
+@gloss face | yuz
+@gloss usually | odatda
+@gloss english | ingliz tili; inglizcha
+@gloss uzbek | oʻzbek tili; oʻzbekcha
+@gloss maths | matematika
+@gloss nice | yoqimli, yaxshi
+@gloss football | futbol
+@gloss park | bogʻ, park
+@gloss home | uy; go home — uyga bormoq
+@gloss teaches | oʻrgatadi, dars beradi
+@gloss sundays | yakshanbalar; on Sundays — yakshanba kunlari
+@gloss sunday | yakshanba
+@gloss saturday | shanba
+@gloss friday | juma
+@gloss talk | gaplashmoq
+@gloss talked | gaplashdik
+@gloss many | koʻp (sanaladigan)
+@gloss much | koʻp (sanalmaydigan); how much — qancha
+@gloss melon | qovun
+@gloss potatoes | kartoshkalar
+@gloss carrots | sabzilar
+@gloss onions | piyozlar
+@gloss heavy | ogʻir
+@gloss under | tagida
+@gloss behind | orqasida
+@gloss next | keyingi; next to — yonida
+@gloss lot | a lot (of) — koʻp
+@gloss buildings | binolar
+@gloss colours | ranglar
+@gloss afternoon | tushdan keyin
+@gloss present | sovgʻa
+@gloss birthday | tugʻilgan kun
+@gloss special | maxsus, alohida
+@gloss som | soʻm
+@gloss idea | gʻoya, fikr
+@gloss plant | oʻsimlik
+@gloss pictures | rasmlar
+@gloss short | qisqa
+@gloss long | uzun; how long — qancha vaqt
+@gloss woke | uygʻondi (wake up)
+@gloss desk | ish stoli
+@gloss use | foydalanmoq
+@gloss looked | qaradi
+@gloss games | oʻyinlar
+@gloss film | film
+@gloss stopped | toʻxtadi
+@gloss stop | bekat; toʻxtamoq
+@gloss maybe | balki
+@gloss rainy | yomgʻirli
+@gloss off | …dan (tushmoq)
+@gloss checked | tekshirdi
+@gloss twice | ikki marta
+@gloss hadn't | …magan edi (had not)
+@gloss couldn't | …a olmadim (could not)
+@gloss anything | hech narsa; biror narsa
+@gloss everything | hamma narsa
+@gloss someone | kimdir
+@gloss number | raqam
+@gloss own | oʻzining
+@gloss few | a few — bir nechta
+@gloss same | xuddi oʻsha
+@gloss things | narsalar, ishlar
+@gloss without | …siz
+@gloss second | ikkinchi
+@gloss down | pastga; write down — yozib olmoq
+@gloss most | eng (koʻp)
+@gloss found | topdi (find)
+@gloss when | qachon; …ganda
+@gloss if | agar
+@gloss because | chunki
+@gloss but | lekin
+@gloss also | ham
+@gloss just | hozirgina; faqat
+@gloss now | hozir
+@gloss there | u yerda; (there is — bor)
+@gloss here | bu yerda
+@gloss how | qanday; qancha
+@gloss why | nega
+@gloss which | qaysi
+@gloss every | har bir
+@gloss no | yoʻq; hech qanday
+@gloss yes | ha
+@gloss mr | janob
+@gloss mrs | xonim
+@gloss mum | oyi, onajon
+@gloss dad | dada, otajon
+@gloss tashkent | Toshkent
+@gloss samarkand | Samarqand
+@gloss uzbekistan | Oʻzbekiston
+@gloss aziz | Aziz (ism)
+@gloss malika | Malika (ism)
+@gloss dilnoza | Dilnoza (ism)
+@gloss timur | Temur (ism)
+@gloss bobur | Bobur (ism)
+@gloss nodira | Nodira (ism)
+@gloss sardor | Sardor (ism)
+@gloss lola | Lola (ism)
+@gloss jasur | Jasur (ism)
+@gloss kamola | Kamola (ism)
+@gloss rustam | Rustam (ism)
+@gloss osh | osh, palov
+@gloss registan | Registon
+@gloss chorsu | Chorsu (bozor)
+@gloss mosh | Mosh (mushukning ismi)
+@gloss o'clock | soat (aniq vaqt)
+
+# ============================ A1 ============================
+
+=== a1-day
+level: A1
+emoji: ☀️
+title: Aziz's Day
+uz: Azizning kuni
+p: Hello! My name is Aziz. I am twelve years old. I live in Tashkent with my family.
+p: I get up at seven o'clock. I wash my face and I eat breakfast. I usually eat bread and eggs, and I drink tea.
+p: I go to school at eight. My school is near my house, so I walk. I like English and maths. My English teacher is very nice.
+p: After school, I play football with my friends in the park. Then I go home and do my homework.
+p: In the evening, we have dinner together. My mother cooks osh. I read a book and I go to bed at ten o'clock.
+q: Where does Aziz live? | In Tashkent | In Tashkent ;; In Samarkand ;; In London | “I live in Tashkent.”
+q: What does Aziz drink for breakfast? | Tea | Tea ;; Coffee ;; Milk | “…and I drink tea.”
+q: How does Aziz go to school? | He walks | He walks ;; By bus ;; By car | “My school is near my house, so I walk.”
+q: What does Aziz do after school? | He plays football | He plays football ;; He reads a book ;; He cooks | “After school, I play football…”
+q: When does Aziz go to bed? | At ten o'clock | At ten o'clock ;; At seven o'clock ;; At eight o'clock | “…I go to bed at ten o'clock.”
+
+=== a1-family
+level: A1
+emoji: 👨‍👩‍👧‍👦
+title: Malika's Family
+uz: Malikaning oilasi
+p: This is Malika. She is a student. She has a big family.
+p: Her father is a doctor. He works in a hospital. Her mother is a teacher. She teaches children at school.
+p: Malika has one brother and two sisters. Her brother, Timur, is twenty. He is a student at university. Her sisters are young. They are six and nine.
+p: Malika's grandmother lives with them. She is old, but she is very happy. She makes very good bread.
+p: On Sundays, the family goes to the park. The children play and the parents talk. Malika loves her family.
+q: What is Malika's father's job? | A doctor | A doctor ;; A teacher ;; A student | “Her father is a doctor.”
+q: How many sisters does Malika have? | Two | Two ;; One ;; Three | “…one brother and two sisters.”
+q: How old is Timur? | Twenty | Twenty ;; Six ;; Nine | “Her brother, Timur, is twenty.”
+q: Who makes very good bread? | Her grandmother | Her grandmother ;; Her mother ;; Her sister | “She makes very good bread.”
+q: Where does the family go on Sundays? | To the park | To the park ;; To school ;; To the hospital | “On Sundays, the family goes to the park.”
+
+=== a1-market
+level: A1
+emoji: 🍉
+title: At the Market
+uz: Bozorda
+p: It is Saturday morning. Dilnoza and her mum go to Chorsu market. The market is big and there are many people.
+p: First, they buy fruit. Dilnoza likes apples. The apples are red and sweet. Her mum buys two kilos of apples and a big melon.
+p: Then they buy vegetables: potatoes, carrots and onions. “How much are the carrots?” asks Mum. “Ten thousand som,” says the man. “OK, one kilo, please.”
+p: Dilnoza is hungry. Her mum buys her a hot samsa. It is very good!
+p: Their bags are heavy now. They take a taxi home.
+q: When do they go to the market? | On Saturday morning | On Saturday morning ;; On Sunday evening ;; On Monday | “It is Saturday morning.”
+q: What fruit does Dilnoza like? | Apples | Apples ;; Melons ;; Bananas | “Dilnoza likes apples.”
+q: How much are the carrots? | Ten thousand som | Ten thousand som ;; Two thousand som ;; One kilo | “Ten thousand som,” says the man.
+q: What does Dilnoza eat? | A samsa | A samsa ;; An apple ;; A melon | “Her mum buys her a hot samsa.”
+q: How do they go home? | By taxi | By taxi ;; By bus ;; They walk | “They take a taxi home.”
+gloss: kilos | kilogramm (koʻplik)
+gloss: kilo | kilogramm
+gloss: som | soʻm
+gloss: samsa | somsa
+gloss: asks | soʻraydi
+gloss: says | aytadi
+gloss: ok | xoʻp, mayli
+
+=== a1-cat
+level: A1
+emoji: 🐱
+title: Where Is Mosh?
+uz: Mosh qayerda?
+p: Bobur has a small white cat. Her name is Mosh. Every morning, Mosh sits on Bobur's bed.
+p: But today Mosh is not on the bed. “Mum, where is Mosh?” asks Bobur.
+p: He looks under the bed. She is not there. He looks in the kitchen. She is not under the table. He looks behind the door. No cat!
+p: Bobur is sad. Then he opens the window. There is a tree next to the window, and Mosh is in the tree!
+p: “Come here, Mosh!” says Bobur. Mosh jumps into his arms. Now Bobur is happy.
+q: What colour is the cat? | White | White ;; Black ;; Red | “…a small white cat.”
+q: Where does Mosh sit every morning? | On Bobur's bed | On Bobur's bed ;; Under the table ;; In the tree | “Mosh sits on Bobur's bed.”
+q: Where does Bobur look first? | Under the bed | Under the bed ;; In the kitchen ;; Behind the door | “He looks under the bed.”
+q: Where is Mosh? | In the tree | In the tree ;; In the kitchen ;; Under the bed | “…Mosh is in the tree!”
+gloss: looks | qaraydi
+gloss: jumps | sakraydi
+gloss: arms | qoʻllar (quchoq)
+gloss: opens | ochadi
+gloss: sits | oʻtiradi
+
+# ============================ A2 ============================
+
+=== a2-trip
+level: A2
+emoji: 🕌
+title: A Trip to Samarkand
+uz: Samarqandga sayohat
+p: Last summer, Sardor and his friend Jasur went to Samarkand. They took the fast train from Tashkent. The journey was only two hours.
+p: When they arrived, the weather was very hot. They left their bags at a small hotel and went to the Registan. Sardor took a lot of photos. The buildings were beautiful, with blue and gold colours.
+p: In the afternoon, they visited the old market. Jasur bought a present for his mother — a beautiful plate. Sardor wanted to buy a hat, but it was too expensive.
+p: In the evening, they ate osh in a traditional restaurant. It was the best osh of their lives!
+p: The next day, they were tired but happy. “Let's come back next year,” said Jasur.
+q: How did they travel to Samarkand? | By train | By train ;; By plane ;; By car | “They took the fast train from Tashkent.”
+q: How long was the journey? | Two hours | Two hours ;; Five hours ;; One day | “The journey was only two hours.”
+q: What did Jasur buy? | A plate | A plate ;; A hat ;; A photo | “Jasur bought a present for his mother — a beautiful plate.”
+q: Why didn't Sardor buy a hat? | It was too expensive | It was too expensive ;; It was too big ;; The shop was closed | “…but it was too expensive.”
+q: Where did they eat osh? | In a traditional restaurant | In a traditional restaurant ;; At the hotel ;; At home | “…in a traditional restaurant.”
+gloss: journey | safar, yoʻl
+gloss: gold | oltin(rang)
+gloss: plate | likop, tarelka
+gloss: traditional | anʼanaviy
+gloss: let's | keling, …aylik
+
+=== a2-birthday
+level: A2
+emoji: 🎁
+title: The Birthday Present
+uz: Tugʻilgan kun sovgʻasi
+p: It was Nodira's mother's birthday on Friday. Nodira wanted to buy her a special present, but she didn't have much money.
+p: On Monday, she went to the shops. She saw a beautiful scarf, but it cost two hundred thousand som. She only had fifty thousand.
+p: Nodira went home and thought about it. Then she had an idea. Her mother loved flowers, so Nodira decided to make a card and grow a small plant.
+p: She bought a pot, some soil and some seeds. Every day, she gave the plant water. She also drew pictures on the card and wrote a short poem.
+p: On Friday, her mother opened the present. She read the poem and smiled. “This is the best present ever,” she said, and gave Nodira a big hug.
+q: When was the birthday? | On Friday | On Friday ;; On Monday ;; On Sunday | “…birthday on Friday.”
+q: Why didn't Nodira buy the scarf? | She didn't have enough money | She didn't have enough money ;; She didn't like it ;; The shop was closed | “She only had fifty thousand.”
+q: What did her mother love? | Flowers | Flowers ;; Scarves ;; Books | “Her mother loved flowers…”
+q: What did Nodira write on the card? | A short poem | A short poem ;; A letter ;; Her name only | “…and wrote a short poem.”
+q: How did her mother feel? | Happy | Happy ;; Angry ;; Sad | “…she smiled… and gave Nodira a big hug.”
+gloss: scarf | sharf, roʻmol
+gloss: cost | narxi … boʻldi
+gloss: hundred | yuz
+gloss: thousand | ming
+gloss: fifty | ellik
+gloss: pot | tuvak
+gloss: soil | tuproq
+gloss: seeds | urugʻlar
+gloss: drew | chizdi (draw)
+gloss: poem | sheʼr
+gloss: smiled | jilmaydi
+gloss: hug | quchoqlash
+gloss: ever | hech qachon; umuman
+
+=== a2-job
+level: A2
+emoji: 💼
+title: My First Day at Work
+uz: Ishdagi birinchi kunim
+p: Yesterday was my first day at a new job. I work in a small software company. I was very nervous, so I woke up at six and checked my bag three times.
+p: I arrived at the office at half past eight. My manager, Mrs Karimova, met me at the door. She showed me my desk and introduced me to the team. There were eight people, and they were all friendly.
+p: In the morning, I learned how to use the company's programs. It was difficult, but a colleague, Rustam, helped me a lot.
+p: At lunchtime, we went to a café near the office. We talked about our hobbies. Rustam also likes football, so we decided to play together on Saturday.
+p: When I got home, I was tired, but I felt good. I think I'm going to like this job.
+q: Where does the writer work? | In a software company | In a software company ;; In a café ;; In a school | “I work in a small software company.”
+q: Why did the writer wake up at six? | Because he was nervous | Because he was nervous ;; Because he was late ;; Because his manager called | “I was very nervous, so I woke up at six…”
+q: How many people were in the team? | Eight | Eight ;; Three ;; Six | “There were eight people…”
+q: Who helped the writer? | Rustam | Rustam ;; Mrs Karimova ;; Nobody | “…a colleague, Rustam, helped me a lot.”
+q: What are they going to do on Saturday? | Play football | Play football ;; Go to the café ;; Work | “…we decided to play together on Saturday.”
+gloss: software | dasturiy taʼminot
+gloss: nervous | hayajonda, asabiy
+gloss: checked | tekshirdi
+gloss: half | yarim
+gloss: past | …dan oʻtdi (vaqt)
+gloss: karimova | Karimova (familiya)
+gloss: showed | koʻrsatdi
+gloss: introduced | tanishtirdi
+gloss: programs | dasturlar
+gloss: colleague | hamkasb
+gloss: lunchtime | tushlik vaqti
+gloss: hobbies | qiziqishlar, xobbilar
+gloss: felt | his qildi (feel)
+gloss: café | kafe
+
+=== a2-rain
+level: A2
+emoji: 🌧️
+title: A Rainy Day
+uz: Yomgʻirli kun
+p: Lola wanted to go to the park with her friends on Sunday. They planned a picnic. But when she woke up, it was raining heavily.
+p: At first, Lola was disappointed. She looked out of the window and said, “What can we do now?”
+p: Then she called her friends and invited them to her house. They brought some food, and Lola's grandmother made hot tea.
+p: They sat on the floor and had their picnic in the living room! After that, they played board games and watched a funny film.
+p: In the evening, the rain stopped. Lola and her friends went out into the garden. The air was fresh and clean, and there was a rainbow in the sky. “Maybe a rainy day isn't so bad,” Lola thought.
+q: What did Lola and her friends plan? | A picnic | A picnic ;; A film ;; A football match | “They planned a picnic.”
+q: What was the weather like in the morning? | It was raining | It was raining ;; It was sunny ;; It was snowing | “…it was raining heavily.”
+q: Where did they have the picnic? | In the living room | In the living room ;; In the park ;; In the garden | “…had their picnic in the living room!”
+q: Who made tea? | Lola's grandmother | Lola's grandmother ;; Lola ;; Her friends | “…Lola's grandmother made hot tea.”
+q: What did they see in the evening? | A rainbow | A rainbow ;; The sun ;; Snow | “…there was a rainbow in the sky.”
+gloss: picnic | piknik (ochiq havoda ovqatlanish)
+gloss: heavily | qattiq (yomgʻir)
+gloss: disappointed | hafsalasi pir boʻlgan
+gloss: invited | taklif qildi
+gloss: brought | olib keldi (bring)
+gloss: board | taxta; board games — stol oʻyinlari
+gloss: rainbow | kamalak
+gloss: thought | oʻyladi (think)
+
+# ============================ B1 ============================
+
+=== b1-phone
+level: B1
+emoji: 📱
+title: The Lost Phone
+uz: Yoʻqolgan telefon
+p: Kamola had just got off the bus when she realised that her phone wasn't in her pocket. She checked her bag twice, but it wasn't there either. She must have left it on the seat.
+p: She felt panic. All her photos, contacts and notes were on that phone. She hadn't backed anything up for months.
+p: Luckily, a man at the bus stop noticed her worried face and offered to help. He called her number from his own phone. After a few rings, someone answered. It was the bus driver! He had found the phone and was keeping it safe.
+p: The driver explained that the bus would return to the same stop in forty minutes. Kamola waited, and when the bus arrived, the driver handed her the phone with a smile.
+p: That evening, Kamola did two things: she wrote a thank-you message to the bus company, and she finally backed up all her data. She has never lost her phone since then, but she has learned an important lesson.
+q: Where had Kamola left her phone? | On the bus | On the bus ;; At home ;; In a shop | “She must have left it on the seat.”
+q: Why was she so worried? | All her photos and contacts were on it | All her photos and contacts were on it ;; It was a new phone ;; She was late for work | “All her photos, contacts and notes were on that phone.”
+q: Who answered the call? | The bus driver | The bus driver ;; A police officer ;; Her friend | “It was the bus driver!”
+q: How long did she wait for the bus? | Forty minutes | Forty minutes ;; Four minutes ;; Two hours | “…in forty minutes.”
+q: What lesson did Kamola learn? | To back up her data | To back up her data ;; Never to take the bus ;; To buy a new phone | “…she finally backed up all her data.”
+gloss: realised | angladi (realise)
+gloss: pocket | choʻntak
+gloss: either | ham (inkor gapda)
+gloss: seat | oʻrindiq
+gloss: panic | vahima
+gloss: contacts | kontaktlar
+gloss: backed | backed up — zaxira nusxa olgan
+gloss: luckily | baxtiga
+gloss: noticed | payqadi
+gloss: worried | xavotirli
+gloss: offered | taklif qildi
+gloss: rings | qoʻngʻiroq ovozlari
+gloss: answered | javob berdi
+gloss: driver | haydovchi
+gloss: found | topdi (find)
+gloss: keeping | saqlab turgan
+gloss: safe | xavfsiz
+gloss: explained | tushuntirdi
+gloss: return | qaytmoq
+gloss: forty | qirq
+gloss: handed | qoʻliga berdi
+gloss: thank-you | minnatdorchilik
+gloss: data | maʼlumotlar
+gloss: since | …dan beri
+gloss: lesson | saboq, dars
+gloss: finally | nihoyat
+
+=== b1-english
+level: B1
+emoji: 🗣️
+title: How I Learned English
+uz: Ingliz tilini qanday oʻrgandim
+p: I have been learning English for three years now, and I want to share what has worked for me.
+p: At first, I studied only from textbooks. I memorised grammar rules, but when I tried to speak, I couldn't say anything. I was afraid of making mistakes.
+p: Everything changed when I started watching short videos in English every day — first with subtitles in Uzbek, then in English, and finally without subtitles. I also began to repeat sentences out loud, copying the speaker's intonation. This technique is called shadowing.
+p: The second thing that helped me was learning words in context. Instead of writing long lists, I wrote down whole phrases from the videos and reviewed them regularly with an app.
+p: Finally, I found a speaking partner online. We have talked twice a week for a year. I still make mistakes, but I am not afraid anymore. If you want to improve, don't wait until you feel ready — start speaking today!
+q: How long has the writer been learning English? | Three years | Three years ;; One year ;; Six months | “…for three years now…”
+q: What was the problem at first? | The writer couldn't speak | The writer couldn't speak ;; The writer didn't have textbooks ;; The writer didn't know any grammar | “…when I tried to speak, I couldn't say anything.”
+q: What is “shadowing”? | Repeating sentences after a speaker | Repeating sentences after a speaker ;; Writing long word lists ;; Reading textbooks | “…repeat sentences out loud, copying the speaker's intonation.”
+q: How did the writer learn new words? | In phrases from videos | In phrases from videos ;; From long lists ;; From a dictionary only | “…I wrote down whole phrases from the videos…”
+q: What is the writer's main advice? | Start speaking now | Start speaking now ;; Wait until you are ready ;; Never make mistakes | “…don't wait until you feel ready — start speaking today!”
+gloss: share | boʻlishmoq
+gloss: textbooks | darsliklar
+gloss: memorised | yodladim
+gloss: rules | qoidalar
+gloss: afraid | qoʻrqadigan
+gloss: subtitles | subtitrlar
+gloss: repeat | takrorlamoq
+gloss: loud | baland (ovoz)
+gloss: copying | nusxa koʻchirib, taqlid qilib
+gloss: intonation | ohang, intonatsiya
+gloss: technique | usul
+gloss: shadowing | shadowing (soya kabi takrorlash)
+gloss: context | kontekst
+gloss: instead | oʻrniga
+gloss: lists | roʻyxatlar
+gloss: phrases | iboralar
+gloss: reviewed | takrorladim
+gloss: regularly | muntazam
+gloss: app | ilova
+gloss: partner | sherik
+gloss: online | onlayn
+gloss: twice | ikki marta
+gloss: anymore | endi (inkor bilan)
+gloss: improve | yaxshilamoq
+gloss: until | …gacha
+gloss: ready | tayyor
+gloss: began | boshladi (begin)
+gloss: wrote | yozdi (write)
+gloss: whole | butun
+
+=== b1-dream
+level: B1
+emoji: 👨‍🍳
+title: The Chef's Dream
+uz: Oshpazning orzusi
+p: When Jasur was a child, he used to spend hours in the kitchen watching his grandmother cook. She taught him how to make the perfect osh: which rice to choose, how long to fry the onions, and when to add the carrots.
+p: After school, his parents wanted him to study economics. “Cooking is a hobby, not a job,” his father said. Jasur followed their advice and got a degree, but he was never happy working in an office.
+p: At twenty-six, he made a difficult decision. He left his job and enrolled in a cooking course. His friends thought he was crazy. If he had failed, he would have lost everything.
+p: But he didn't fail. Two years later, Jasur opened a small restaurant in Tashkent. At first, only a few people came, but soon the reviews online were excellent. Now people wait in line to try his grandmother's recipes.
+p: “If I hadn't followed my dream,” he says, “I would be sitting in an office now, feeling bored. The most important thing is to love what you do.”
+q: Who taught Jasur to cook? | His grandmother | His grandmother ;; His father ;; A cooking course | “…watching his grandmother cook. She taught him…”
+q: What did his parents want him to study? | Economics | Economics ;; Cooking ;; Medicine | “…his parents wanted him to study economics.”
+q: How old was Jasur when he left his office job? | Twenty-six | Twenty-six ;; Twenty ;; Thirty | “At twenty-six, he made a difficult decision.”
+q: What happened after he opened the restaurant? | It became popular | It became popular ;; It closed quickly ;; Nobody came | “…the reviews online were excellent. Now people wait in line…”
+q: What is Jasur's message? | Love what you do | Love what you do ;; Work in an office ;; Listen to your parents | “The most important thing is to love what you do.”
+gloss: chef | oshpaz
+gloss: dream | orzu
+gloss: spend | sarflamoq (vaqt)
+gloss: perfect | mukammal
+gloss: fry | qovurmoq
+gloss: add | qoʻshmoq
+gloss: economics | iqtisodiyot
+gloss: cooking | pazandachilik
+gloss: hobby | qiziqish, xobbi
+gloss: followed | amal qildi, ergashdi
+gloss: advice | maslahat
+gloss: degree | diplom, ilmiy daraja
+gloss: twenty-six | yigirma olti
+gloss: decision | qaror
+gloss: enrolled | yozildi (kursga)
+gloss: course | kurs
+gloss: crazy | aqldan ozgan
+gloss: failed | muvaffaqiyatsizlikka uchragan
+gloss: lost | yoʻqotgan (lose)
+gloss: later | keyinroq
+gloss: few | bir nechta
+gloss: reviews | sharhlar
+gloss: excellent | aʼlo
+gloss: line | navbat; wait in line — navbatda turmoq
+gloss: recipes | retseptlar
+gloss: bored | zerikkan
+gloss: taught | oʻrgatdi (teach)
+gloss: rice | guruch
+gloss: onions | piyozlar
+gloss: carrots | sabzilar

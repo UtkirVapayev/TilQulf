@@ -48,6 +48,7 @@ class GameStore(context: Context) {
             goalDays = sp.getInt("goal_days", 0),
             games = sp.getInt("games", 0),
             bestCombo = sp.getInt("best_combo", 0),
+            stories = sp.getInt("stories", 0),
         )
     }
 
