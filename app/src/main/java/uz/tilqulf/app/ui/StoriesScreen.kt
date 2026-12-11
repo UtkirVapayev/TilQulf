@@ -61,10 +61,10 @@ fun StoriesHost(modifier: Modifier, onExit: () -> Unit) {
         BackHandler { onExit() }
         StoryList(repo, refresh, modifier, onExit) { openId = it }
     } else {
-        StoryHost(story, repo, modifier) {
+        StoryHost(story, repo, modifier, onClose = {
             openId = null
             refresh++
-        }
+        })
     }
 }
 
