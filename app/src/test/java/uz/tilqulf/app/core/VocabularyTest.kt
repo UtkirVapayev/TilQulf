@@ -17,7 +17,7 @@ class VocabularyTest {
         val (text, words) = load()
         val dataLines = text.lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }
         assertEquals("har qator toʻgʻri va takrorlanmas boʻlishi kerak", dataLines.size, words.size)
-        assertTrue(words.size >= 600)
+        assertTrue(words.size >= 1000)
     }
 
     @Test fun topicsAndLevelsAreKnown() {
@@ -31,8 +31,8 @@ class VocabularyTest {
 
     @Test fun ieltsWordsSupportGapFill() {
         val (_, words) = load()
-        val ielts = words.filter { it.topic == "ielts" || it.topic == "collocations" }
-        assertTrue(ielts.size >= 150)
+        val ielts = words.filter { it.topic.startsWith("ielts") || it.topic == "collocations" }
+        assertTrue(ielts.size >= 550)
         ielts.forEach { assertTrue("boʻsh joy yasab boʻlmaydi: ${it.en}", Gap.canGap(it)) }
     }
 
@@ -41,6 +41,13 @@ class VocabularyTest {
         val analyse = words.first { it.en == "analyse" }
         assertTrue(analyse.forms.contains("analysis (n)"))
         assertTrue(words.count { it.forms.isNotBlank() } >= 80)
+    }
+
+    @Test fun academicWordListIsComplete() {
+        val (_, words) = load()
+        val awl = words.count { it.topic.startsWith("ielts") }
+        assertTrue("AWL soʻzlari: $awl", awl >= 550)
+        assertTrue(words.filter { it.topic == "ielts_c1" }.all { it.level == "C1" })
     }
 
     @Test fun everyWordCanBuildExercises() {

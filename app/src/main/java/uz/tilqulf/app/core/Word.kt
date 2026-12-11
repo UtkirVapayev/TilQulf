@@ -56,7 +56,8 @@ object Topics {
         "feelings" to "His-tuygʻular",
         "tech" to "Texnologiya",
         "academic" to "Akademik bogʻlovchilar",
-        "ielts" to "IELTS: Academic Word List",
+        "ielts" to "IELTS: AWL 1–5 (B2)",
+        "ielts_c1" to "IELTS: AWL 6–10 (C1)",
         "collocations" to "Kollokatsiyalar (Band 7+)",
     )
 

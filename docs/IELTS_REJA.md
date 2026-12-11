@@ -23,7 +23,7 @@ shuning uchun ilova faqat lug‘at emas — 4 modulli tizimga aylanadi.
 - [x] “Bo‘sh joyni to‘ldiring” mashqi (IELTS Reading/Writing’dagi kabi so‘zni kontekstda qo‘llash).
 - [x] Chalg‘ituvchi variantlar shu mavzudan — tanlov qiyinroq va foydaliroq.
 - [x] AWL 2-kichik ro‘yxat (58 so‘z) — jami 113 akademik so‘z.
-- [ ] AWL to‘liq: 570 so‘z oilasi (10 kichik ro‘yxat).
+- [x] AWL to‘liq: 10 kichik ro‘yxatning hammasi (~565 bosh so‘z; 1–5 → B2, 6–10 → C1). Har bir so‘z “bo‘sh joyni to‘ldiring” mashqiga yaroqli.
 - [x] So‘z oilalari: analyse → analysis, analytical, analyst (100+ so‘zda, tanishish kartasida ko‘rinadi).
 - [x] Kollokatsiyalar: 40 ta (*make a decision, a significant increase, it is widely believed that*).
 - [ ] Kollokatsiyalarni 300+ ga yetkazish (Lexical Resource 8–9).
