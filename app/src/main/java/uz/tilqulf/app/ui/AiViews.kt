@@ -99,7 +99,7 @@ internal fun GradingCard() {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CircularProgressIndicator()
             Column {
-                Text("Claude baholamoqda…", fontWeight = FontWeight.Bold)
+                Text("AI baholamoqda…", fontWeight = FontWeight.Bold)
                 Text(
                     "Odatda 1–3 daqiqa. Ekrandan chiqsangiz ham natija “Oldingi natijalar”ga saqlanadi.",
                     style = MaterialTheme.typography.bodySmall,
@@ -122,7 +122,7 @@ internal fun ErrorCard(message: String) {
 @Composable
 internal fun NoKeyCard() {
     ErrorCard(
-        "Claude API kaliti kiritilmagan. “Jadval” boʻlimidagi “AI baholash” kartasiga kalitni kiriting " +
-            "(console.anthropic.com → API Keys).",
+        "AI kaliti kiritilmagan. “Jadval” boʻlimidagi “AI baholash” kartasida provayderni tanlang va kalitni kiriting " +
+            "(bepul: aistudio.google.com → Get API key).",
     )
 }

@@ -59,6 +59,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import uz.tilqulf.app.ai.GeminiGrader
+import uz.tilqulf.app.ai.AiProvider
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -189,6 +195,98 @@ private fun MainScreen(tick: Int) {
                     else -> SetupTab(tick)
                 }
             }
+        }
+    }
+}
+
+/** AI baholash sozlamalari: provayder (Gemini / Claude), kalitlar va Gemini modelini tekshirish. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun AiSettingsCard(settings: AppSettings) {
+    val scope = rememberCoroutineScope()
+    var provider by remember { mutableStateOf(settings.aiProvider) }
+    var geminiKey by remember { mutableStateOf(settings.geminiKey) }
+    var claudeKey by remember { mutableStateOf(settings.apiKey) }
+    var model by remember { mutableStateOf(settings.geminiModel) }
+    var status by remember { mutableStateOf<String?>(null) }
+    var checking by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("🤖 AI baholash (Writing / Speaking)", style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (p in AiProvider.entries) {
+                    FilterChip(
+                        selected = provider == p,
+                        onClick = { provider = p; settings.aiProvider = p; status = null },
+                        label = { Text(if (p == AiProvider.GEMINI) "Gemini · bepul" else "Claude · pullik") },
+                    )
+                }
+            }
+            if (provider == AiProvider.GEMINI) {
+                Text(
+                    "Bepul kalit: aistudio.google.com → Get API key → Create API key. " +
+                        "Bepul tarifda kunlik soʻrovlar soni cheklangan va yuborilgan matnlardan Google oʻz mahsulotlarini yaxshilashda foydalanishi mumkin. " +
+                        "Kalit faqat shu telefonda saqlanadi va faqat Google serveriga yuboriladi.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                OutlinedTextField(
+                    value = geminiKey,
+                    onValueChange = { geminiKey = it; status = null },
+                    singleLine = true,
+                    label = { Text("Gemini API kalit (AIza…)") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        enabled = !checking && geminiKey.isNotBlank(),
+                        onClick = {
+                            settings.geminiKey = geminiKey
+                            checking = true
+                            status = "Tekshirilmoqda…"
+                            scope.launch {
+                                val r = withContext(Dispatchers.IO) {
+                                    runCatching { GeminiGrader(geminiKey).detectModel(settings.geminiModel) }
+                                }
+                                checking = false
+                                r.onSuccess { m ->
+                                    settings.geminiModel = m
+                                    model = m
+                                    status = "✓ Kalit ishlayapti. Model: $m"
+                                }.onFailure { e ->
+                                    status = "⚠️ " + (e.message ?: "Xato")
+                                }
+                            }
+                        },
+                    ) { Text("Saqlash va tekshirish") }
+                    if (geminiKey.isNotEmpty()) {
+                        TextButton(onClick = { geminiKey = ""; settings.geminiKey = ""; status = "Oʻchirildi" }) { Text("Oʻchirish") }
+                    }
+                }
+                Text("Model: $model", style = MaterialTheme.typography.labelMedium)
+            } else {
+                Text(
+                    "Claude uchun Anthropic API kaliti kerak: console.anthropic.com → API Keys → Create Key " +
+                        "(hisobga mablagʻ qoʻshilgan boʻlishi kerak). Bitta baholash taxminan $0.10–0.25. " +
+                        "Kalit faqat shu telefonda saqlanadi va faqat Anthropic serveriga yuboriladi.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                OutlinedTextField(
+                    value = claudeKey,
+                    onValueChange = { claudeKey = it; status = null },
+                    singleLine = true,
+                    label = { Text("Claude API kalit (sk-ant-…)") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Button(onClick = { settings.apiKey = claudeKey; status = "✓ Saqlandi" }) { Text("Saqlash") }
+                    if (claudeKey.isNotEmpty()) {
+                        TextButton(onClick = { claudeKey = ""; settings.apiKey = ""; status = "Oʻchirildi" }) { Text("Oʻchirish") }
+                    }
+                }
+            }
+            status?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }
@@ -450,10 +548,8 @@ private fun ScheduleTab() {
     var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
     var gameInLock by remember { mutableStateOf(settings.gameInLock) }
     var gameLimit by remember { mutableIntStateOf(settings.gameStreakLimit) }
-    var apiKey by remember { mutableStateOf(settings.apiKey) }
     val game = remember { GameStore(context) }
     var dailyGoal by remember { mutableIntStateOf(game.dailyGoal) }
-    var keySaved by remember { mutableStateOf(false) }
     val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
 
@@ -544,33 +640,7 @@ private fun ScheduleTab() {
                 )
             }
         }
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("🤖 AI baholash (Writing / Speaking)", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "Insho va nutqni Claude baholaydi. Buning uchun Anthropic API kaliti kerak: " +
-                        "console.anthropic.com → API Keys → Create Key (hisobga mablagʻ qoʻshilgan boʻlishi kerak). " +
-                        "Kalit faqat shu telefonda saqlanadi va faqat Anthropic serveriga yuboriladi. " +
-                        "Bitta baholash taxminan $0.10–0.25.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                OutlinedTextField(
-                    value = apiKey,
-                    onValueChange = { apiKey = it; keySaved = false },
-                    singleLine = true,
-                    label = { Text("API kalit (sk-ant-…)") },
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button(onClick = { settings.apiKey = apiKey; keySaved = true }) { Text("Saqlash") }
-                    if (apiKey.isNotEmpty()) {
-                        TextButton(onClick = { apiKey = ""; settings.apiKey = ""; keySaved = true }) { Text("Oʻchirish") }
-                    }
-                    if (keySaved) Text("✓ Saqlandi", color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
+        AiSettingsCard(settings)
 
         Text("Qulf vaqtlari (har kuni)", style = MaterialTheme.typography.titleMedium)
         times.forEach { t ->

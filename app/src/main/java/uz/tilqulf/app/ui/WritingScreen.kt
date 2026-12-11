@@ -35,7 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import uz.tilqulf.app.ai.ClaudeGrader
+import uz.tilqulf.app.ai.Graders
 import uz.tilqulf.app.ai.GradingException
 import uz.tilqulf.app.ai.WritingAttempt
 import uz.tilqulf.app.core.Exam
@@ -95,15 +95,15 @@ private fun WritingList(
 ) {
     val context = LocalContext.current
     val history = remember(refresh) { repo.writingHistory() }
-    val hasKey = remember { AppSettings(context).apiKey.isNotBlank() }
+    val hasKey = remember { Graders.ready(AppSettings(context)) }
     Column(
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (!hasKey) NoKeyCard()
         Text(
-            "Inshoni yozing — Claude uni IELTS mezonlari boʻyicha baholaydi: 4 mezon boʻyicha band, xatolar tahlili, " +
-                "soʻz boyligini oshirish va band 9 darajadagi qayta yozilgan variant. Bitta baholash taxminan $0.10–0.25 turadi.",
+            "Inshoni yozing — AI uni IELTS mezonlari boʻyicha baholaydi: 4 mezon boʻyicha band, xatolar tahlili, " +
+                "soʻz boyligini oshirish va band 9 darajadagi qayta yozilgan variant. " + Graders.costNote(AppSettings(context)),
             style = MaterialTheme.typography.bodyMedium,
         )
         for (t in listOf(1, 2)) {
@@ -215,9 +215,9 @@ private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modif
             } else {
                 Button(
                     onClick = {
-                        val key = settings.apiKey
-                        if (key.isBlank()) {
-                            error = "Avval “Jadval” boʻlimida Claude API kalitini kiriting."
+                        val grader = Graders.create(settings)
+                        if (grader == null) {
+                            error = Graders.NO_KEY
                         } else {
                         error = null
                         grading = true
@@ -225,7 +225,7 @@ private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modif
                         val minutes = (seconds + 59) / 60
                         AiJobs.scope.launch {
                             val result = runCatching {
-                                val g = ClaudeGrader(key)
+                                val g = grader
                                 try {
                                     g.gradeWriting(task, essay, minutes)
                                 } finally {
@@ -253,7 +253,7 @@ private fun WritingEditor(task: WritingTask, repo: AiRepository, modifier: Modif
                     },
                     enabled = words >= 20,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) { Text("🤖 Claude bilan baholash") }
+                ) { Text("🤖 ${Graders.name(settings)} bilan baholash") }
                 Text(
                     "Matn qoralama sifatida avtomatik saqlanadi.",
                     style = MaterialTheme.typography.bodySmall,

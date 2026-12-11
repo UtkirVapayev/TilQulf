@@ -43,7 +43,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import uz.tilqulf.app.ai.ClaudeGrader
+import uz.tilqulf.app.ai.Graders
 import uz.tilqulf.app.ai.GradingException
 import uz.tilqulf.app.ai.SpeakingAttempt
 import uz.tilqulf.app.core.IeltsBand
@@ -105,7 +105,7 @@ private fun SpeakingList(
 ) {
     val context = LocalContext.current
     val history = remember(refresh) { repo.speakingHistory() }
-    val hasKey = remember { AppSettings(context).apiKey.isNotBlank() }
+    val hasKey = remember { Graders.ready(AppSettings(context)) }
     Column(
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -113,8 +113,8 @@ private fun SpeakingList(
         if (!hasKey) NoKeyCard()
         Text(
             "Imtihondagidek: Part 1 (qisqa savollar), Part 2 (1 daqiqa tayyorgarlik, 1–2 daqiqa nutq), Part 3 (muhokama). " +
-                "Savollarni “imtihonchi” ovoz bilan beradi, javobingiz matnga aylantiriladi va Claude uni baholaydi. " +
-                "Talaffuz matndan baholanmaydi. Bitta baholash taxminan $0.10–0.20 turadi. Tinch joyda, telefonni yaqin tutib gapiring.",
+                "Savollarni “imtihonchi” ovoz bilan beradi, javobingiz matnga aylantiriladi va AI uni baholaydi. " +
+                "Talaffuz matndan baholanmaydi. " + Graders.costNote(AppSettings(context)) + " Tinch joyda, telefonni yaqin tutib gapiring.",
             style = MaterialTheme.typography.bodyMedium,
         )
         for (s in repo.speakingSets) {
@@ -370,16 +370,16 @@ private fun SpeakingExam(set: SpeakingSet, repo: AiRepository, modifier: Modifie
                 } else {
                     Button(
                         onClick = {
-                            val key = settings.apiKey
-                            if (key.isBlank()) {
-                                error = "Avval “Jadval” boʻlimida Claude API kalitini kiriting."
+                            val grader = Graders.create(settings)
+                            if (grader == null) {
+                                error = Graders.NO_KEY
                             } else {
                                 error = null
                                 grading = true
                                 val list = answers.toList()
                                 AiJobs.scope.launch {
                                     val result = runCatching {
-                                        val g = ClaudeGrader(key)
+                                        val g = grader
                                         try {
                                             g.gradeSpeaking(set, list)
                                         } finally {
@@ -405,7 +405,7 @@ private fun SpeakingExam(set: SpeakingSet, repo: AiRepository, modifier: Modifie
                             }
                         },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    ) { Text("🤖 Claude bilan baholash") }
+                    ) { Text("🤖 ${Graders.name(settings)} bilan baholash") }
                 }
             }
         }

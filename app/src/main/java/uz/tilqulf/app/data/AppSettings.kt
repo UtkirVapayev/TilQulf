@@ -72,6 +72,22 @@ class AppSettings(context: Context) {
         get() = sp.getString("ai_key", "") ?: ""
         set(v) { sp.edit().putString("ai_key", v.trim()).apply() }
 
+    /** Gemini (Google AI Studio) kaliti — faqat shu telefonda saqlanadi. */
+    var geminiKey: String
+        get() = sp.getString("gemini_key", "") ?: ""
+        set(v) { sp.edit().putString("gemini_key", v.trim()).apply() }
+
+    /** Gemini modeli (“Tekshirish” tugmasi mos modelni avtomatik tanlaydi). */
+    var geminiModel: String
+        get() = sp.getString("gemini_model", null) ?: uz.tilqulf.app.ai.GeminiProtocol.DEFAULT_MODEL
+        set(v) { sp.edit().putString("gemini_model", v.trim()).apply() }
+
+    /** Baholash provayderi. Tanlanmagan boʻlsa: Claude kaliti bor boʻlsa — Claude, aks holda Gemini. */
+    var aiProvider: uz.tilqulf.app.ai.AiProvider
+        get() = sp.getString("ai_provider", null)?.let { uz.tilqulf.app.ai.AiProvider.byId(it) }
+            ?: if (apiKey.isNotBlank()) uz.tilqulf.app.ai.AiProvider.CLAUDE else uz.tilqulf.app.ai.AiProvider.GEMINI
+        set(v) { sp.edit().putString("ai_provider", v.id).apply() }
+
     var scheduledCodes: Set<String>
         get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()
         set(v) { sp.edit().putStringSet("scheduled_codes", v).apply() }
