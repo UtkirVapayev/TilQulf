@@ -220,7 +220,7 @@ private fun HomeTab(tick: Int, onPractice: () -> Unit) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text("• Chastotali lugʻat: eng koʻp ishlatiladigan soʻz va iboralar birinchi.")
-                Text("• Oraliqli takrorlash (SRS, SM-2): soʻz unutilay deganda qaytariladi.")
+                Text("• Oraliqli takrorlash (FSRS): soʻz unutilay deganda (90% eslash chegarasida) qaytariladi.")
                 Text("• Faol eslash: tanlash → tinglash → yozish → gap tuzish → gapirish.")
                 Text("• Interleaving: mashqlar aralash va pogʻonali tartibda.")
                 Text("• Shadowing: ona tili egasi talaffuzini ovoz chiqarib takrorlash.")

@@ -8,7 +8,7 @@ to‘g‘ri bajarilgandagina telefon ochiladi. Intizom ilovaning o‘zida — �
 | Usul | Qanday qoʻllanadi | Nega samarali |
 |---|---|---|
 | Chastotali lugʻat | Eng ko‘p ishlatiladigan ~2000 so‘z/ibora birinchi o‘rgatiladi | 2000 so‘z oddiy matnlarning ~80% ini qoplaydi |
-| Oraliqli takrorlash (SRS, SM-2) | Har so‘z unutilish arafasida qaytariladi (1 → 6 → 15 → … kun) | Ebbinghaus unutish egri chizig‘iga qarshi |
+| Oraliqli takrorlash (SRS, FSRS-4.5) | Har so‘z unutilish arafasida (90% eslash chegarasida) qaytariladi | Ebbinghaus unutish egri chizig‘iga qarshi |
 | Faol eslash (active recall) | Tanlash → tinglash → yozish → gap tuzish → gapirish | Eslab chiqarish xotirani o‘qishdan ko‘ra kuchliroq mustahkamlaydi |
 | Interleaving + pogʻonali tartib | So‘zlar va mashq turlari aralash, kengayib boruvchi oraliqlarda | Chalg‘itmasdan farqlashni o‘rgatadi |
 | Kontekst (chunks) | Har so‘z tayyor gap ichida | So‘z alohida emas, ishlatilishi bilan o‘rganiladi |
@@ -18,7 +18,7 @@ to‘g‘ri bajarilgandagina telefon ochiladi. Intizom ilovaning o‘zida — �
 
 ## 3. Arxitektura
 ```
-core/   — sof Kotlin mantiq (testlangan): Word, SM-2, LessonPlanner, LessonSession, TextMatch, TimeUtil
+core/   — sof Kotlin mantiq (testlangan): Word, FSRS, LessonPlanner, LessonSession, TextMatch, TimeUtil
 data/   — WordRepository (assets/words.tsv + progress), AppSettings, Stats
 lock/   — AlarmScheduler, AlarmReceiver, BootReceiver, LockManager, LockGuardService, AdminReceiver
 speech/ — Speaker (TTS), SpeechListener (SpeechRecognizer, ilova ichida)
@@ -41,7 +41,8 @@ ui/     — MainActivity (Bosh sahifa / Jadval / Ruxsatlar / Mashq), LockActivit
 - [x] **1-bosqich (MVP)**: yadro mantiq + testlar, 130 ta so‘z/ibora, 6 xil mashq, qulf mexanizmi, jadval, ruxsatlar, statistika, CI.
 - [x] **2-bosqich (qisman)**: lug‘at 489 ta so‘zga kengaytirildi, 14 mavzu va CEFR darajalari (A1→B1), mavzu tanlash, oson→qiyin tartib.
 - [ ] **2b**: lug‘atni 2000+ so‘zga yetkazish; Room bazasi.
-- [ ] **3-bosqich**: FSRS algoritmi (SM-2 dan ~20–30% samaraliroq), adaptiv qiyinlik, haftalik jadval (kunlar bo‘yicha).
+- [x] FSRS algoritmi (0.4.0).
+- [ ] **3-bosqich**: adaptiv qiyinlik, haftalik jadval (kunlar bo‘yicha).
 - [ ] **4-bosqich**: grammatika mini-darslari, qisqa audio-hikoyalar (comprehensible input), dialog-mashqlar.
 - [ ] **5-bosqich**: AI suhbatdosh (gapirish amaliyoti, xatolarni tushuntirish), talaffuz baholash.
 - [ ] **6-bosqich**: ota-ona paneli, bulutli sinxronlash, Play Market’ga chiqarish (siyosatga moslash).
