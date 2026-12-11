@@ -27,6 +27,11 @@ class Speaker(context: Context) : TextToSpeech.OnInitListener {
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "u${System.nanoTime()}")
     }
 
+    fun stop() {
+        pending = null
+        if (ready) tts.stop()
+    }
+
     fun shutdown() {
         tts.stop()
         tts.shutdown()

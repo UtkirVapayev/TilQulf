@@ -109,8 +109,18 @@ private fun MainScreen(tick: Int) {
     // null = yopiq, "" = matnlar roʻyxati, aks holda ochiq matn id si.
     var reading by rememberSaveable { mutableStateOf<String?>(null) }
     var listening by rememberSaveable { mutableStateOf<String?>(null) }
+    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking"
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
+    } else if (aiScreen != null) {
+        Scaffold { pad ->
+            val m = Modifier.padding(pad).fillMaxSize().imePadding()
+            if (aiScreen == "writing") {
+                WritingHost(modifier = m, onExit = { aiScreen = null })
+            } else {
+                SpeakingHost(modifier = m, onExit = { aiScreen = null })
+            }
+        }
     } else if (listening != null) {
         ListeningHost(
             sectionId = listening!!,
@@ -144,7 +154,7 @@ private fun MainScreen(tick: Int) {
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
                 when (tab) {
-                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" }, onListening = { listening = "" })
+                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" }, onListening = { listening = "" }, onAi = { aiScreen = it })
                     1 -> ScheduleTab()
                     else -> SetupTab(tick)
                 }
@@ -228,7 +238,13 @@ private fun nextLockText(settings: AppSettings): String {
 }
 
 @Composable
-private fun HomeTab(tick: Int, onPractice: () -> Unit, onReading: () -> Unit, onListening: () -> Unit) {
+private fun HomeTab(
+    tick: Int,
+    onPractice: () -> Unit,
+    onReading: () -> Unit,
+    onListening: () -> Unit,
+    onAi: (String) -> Unit,
+) {
     val context = LocalContext.current
     val summary = remember(tick) { WordRepository(context).summary() }
     val stats = remember(tick) { Stats(context) }
@@ -270,6 +286,12 @@ private fun HomeTab(tick: Int, onPractice: () -> Unit, onReading: () -> Unit, on
         FilledTonalButton(onClick = onListening, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("🎧  IELTS Listening mashqi")
         }
+        FilledTonalButton(onClick = { onAi("writing") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("✍️  IELTS Writing — AI baholash")
+        }
+        FilledTonalButton(onClick = { onAi("speaking") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("🎤  IELTS Speaking — AI baholash")
+        }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -299,6 +321,8 @@ private fun ScheduleTab() {
     var topics by remember { mutableStateOf(settings.topics) }
     var readingInLock by remember { mutableStateOf(settings.readingInLock) }
     var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
+    var apiKey by remember { mutableStateOf(settings.apiKey) }
+    var keySaved by remember { mutableStateOf(false) }
     val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
 
@@ -348,6 +372,33 @@ private fun ScheduleTab() {
                     listeningInLock = it
                     settings.listeningInLock = it
                 })
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("🤖 AI baholash (Writing / Speaking)", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Insho va nutqni Claude baholaydi. Buning uchun Anthropic API kaliti kerak: " +
+                        "console.anthropic.com → API Keys → Create Key (hisobga mablagʻ qoʻshilgan boʻlishi kerak). " +
+                        "Kalit faqat shu telefonda saqlanadi va faqat Anthropic serveriga yuboriladi. " +
+                        "Bitta baholash taxminan $0.10–0.25.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                OutlinedTextField(
+                    value = apiKey,
+                    onValueChange = { apiKey = it; keySaved = false },
+                    singleLine = true,
+                    label = { Text("API kalit (sk-ant-…)") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Button(onClick = { settings.apiKey = apiKey; keySaved = true }) { Text("Saqlash") }
+                    if (apiKey.isNotEmpty()) {
+                        TextButton(onClick = { apiKey = ""; settings.apiKey = ""; keySaved = true }) { Text("Oʻchirish") }
+                    }
+                    if (keySaved) Text("✓ Saqlandi", color = MaterialTheme.colorScheme.primary)
+                }
             }
         }
 

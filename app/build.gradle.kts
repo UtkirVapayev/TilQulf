@@ -12,8 +12,8 @@ android {
         applicationId = "uz.tilqulf.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.7.0"
+        versionCode = 8
+        versionName = "0.8.0"
     }
 
     buildTypes {
@@ -32,6 +32,23 @@ android {
     buildFeatures {
         compose = true
     }
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*",
+                "META-INF/INDEX.LIST",
+                "META-INF/*.SF",
+                "META-INF/*.DSA",
+                "META-INF/*.RSA",
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "META-INF/versions/*/module-info.class",
+                "module-info.class",
+            )
+            pickFirsts += setOf("META-INF/*.kotlin_module")
+        }
+    }
 }
 
 dependencies {
@@ -44,5 +61,8 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
+    // Writing/Speaking AI baholash: Anthropic (Claude) API rasmiy Java SDK.
+    implementation("com.anthropic:anthropic-java:3.21.0")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.19.4")
     testImplementation("junit:junit:4.13.2")
 }

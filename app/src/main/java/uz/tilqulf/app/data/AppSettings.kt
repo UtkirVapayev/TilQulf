@@ -52,6 +52,11 @@ class AppSettings(context: Context) {
         get() = sp.getBoolean("listening_in_lock", false)
         set(v) { sp.edit().putBoolean("listening_in_lock", v).apply() }
 
+    /** Writing/Speaking baholash uchun Claude API kaliti (faqat shu telefonda saqlanadi). */
+    var apiKey: String
+        get() = sp.getString("ai_key", "") ?: ""
+        set(v) { sp.edit().putString("ai_key", v.trim()).apply() }
+
     var scheduledCodes: Set<String>
         get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()
         set(v) { sp.edit().putStringSet("scheduled_codes", v).apply() }

@@ -1,0 +1,97 @@
+# TilQulf — IELTS Speaking toʻplamlari (ilova uchun yozilgan).
+#   === id
+#   title: mavzu (oʻzbekcha)
+#   p1: Part 1 savoli
+#   cue: Part 2 karta mavzusi
+#   say: Part 2 "You should say" bandlari
+#   p3: Part 3 savoli
+
+=== hometown
+title: Tugʻilgan shahar · Muhim joy
+p1: Let's talk about where you live. Do you live in a house or an apartment?
+p1: What do you like most about your hometown?
+p1: Has your hometown changed much in recent years?
+p1: Would you like to live somewhere else in the future? Why?
+cue: Describe a place in your city or town that you enjoy visiting.
+say: where it is
+say: how often you go there
+say: what you do there
+say: and explain why you enjoy visiting this place.
+p3: Why do people like spending time in public places such as parks?
+p3: How have cities in your country changed over the last twenty years?
+p3: Do you think the government should spend more money on public spaces? Why or why not?
+
+=== study-work
+title: Oʻqish/ish · Foydali koʻnikma
+p1: Do you work or are you a student?
+p1: What do you enjoy most about your studies or your job?
+p1: Is there anything you would like to change about it?
+p1: Do you prefer studying in the morning or in the evening? Why?
+cue: Describe a skill you learned that you think is very useful.
+say: what the skill is
+say: when and how you learned it
+say: how often you use it
+say: and explain why you think it is useful.
+p3: Which skills are most important for young people to learn today?
+p3: Do you think schools teach enough practical skills?
+p3: Is it better to learn a skill from a teacher or by yourself online?
+
+=== technology
+title: Texnologiya · Foydali qurilma
+p1: How often do you use your mobile phone?
+p1: What apps do you use most often?
+p1: Do you think you spend too much time online?
+p1: Did you use computers when you were a child?
+cue: Describe a piece of technology that you find very useful.
+say: what it is
+say: when you started using it
+say: what you use it for
+say: and explain why it is so useful for you.
+p3: How has technology changed the way people communicate?
+p3: Do you think older people find it difficult to use new technology? Why?
+p3: What problems might technology cause in the future?
+
+=== people
+title: Odamlar · Ilhomlantiruvchi inson
+p1: Do you prefer spending time alone or with other people?
+p1: Who do you usually spend your weekends with?
+p1: Is it easy for you to make new friends?
+p1: Do you keep in touch with your old school friends?
+cue: Describe a person who has had an important influence on your life.
+say: who this person is
+say: how you know them
+say: what they have done for you
+say: and explain why they have been so important to you.
+p3: What qualities make a good role model?
+p3: Do you think famous people have a responsibility to behave well?
+p3: Are family members more influential than teachers? Why?
+
+=== travel
+title: Sayohat · Esda qolgan safar
+p1: Do you like travelling?
+p1: How do you usually travel long distances?
+p1: What kind of places do you like to visit?
+p1: Do you prefer travelling alone or with others?
+cue: Describe a journey that you remember well.
+say: where you went
+say: who you went with
+say: how you travelled
+say: and explain why you remember this journey.
+p3: Why do you think people enjoy travelling to other countries?
+p3: What are the effects of tourism on local communities?
+p3: How might travel change in the next fifty years?
+
+=== environment
+title: Atrof-muhit · Tabiat
+p1: Do you enjoy spending time in nature?
+p1: What is the weather usually like where you live?
+p1: Do you recycle at home?
+p1: Have you ever planted a tree or a garden?
+cue: Describe something you do to help protect the environment.
+say: what you do
+say: when you started doing it
+say: how difficult it is
+say: and explain why you think it is important.
+p3: What are the biggest environmental problems in your country?
+p3: Should individuals or governments be responsible for protecting the environment?
+p3: Do you think people will change their habits to save the planet?

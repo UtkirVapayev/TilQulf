@@ -48,15 +48,17 @@ Keyingi qadam: shaxsiy tarixingiz bo‘yicha parametrlarni moslash (optimizer).
 - [x] Ixtiyoriy: qulf ochilishi uchun Listening boʻlimi ham talab qilinadi.
 - [ ] Boʻlimlarni 30+ ga yetkazish; Map/Plan labelling, Matching turlari; toʻliq 4 qismli 30 daqiqalik test; haqiqiy inson ovozli audio.
 
-### E. Writing moduli (AI baholash)
-- Task 1 (grafik tavsifi) va Task 2 (insho): shablonlar, bog‘lovchilar, paragraf tuzilmasi.
-- Sun’iy intellekt rasmiy 4 mezon bo‘yicha baholaydi: Task Response, Coherence & Cohesion,
-  Lexical Resource, Grammatical Range & Accuracy — va band + tuzatishlar beradi.
-- Claude API kaliti kerak bo‘ladi (pullik, lekin har insho uchun arzon).
+### E. Writing moduli (AI baholash) ✅ (0.8.0)
+- [x] 3 ta Task 1 (jadval) va 8 ta Task 2 (insho) topshiriqlari, taymer, soʻz hisoblagich, qoralamani avtomatik saqlash.
+- [x] Claude (claude-opus-5-5) 4 rasmiy mezon boʻyicha baholaydi: band, oʻzbekcha izohlar, tuzatishlar,
+  soʻz boyligini oshirish, band 9 darajada qayta yozilgan variant. Natijalar tarixi.
+- [ ] Task 1 uchun grafiklar (bar/line/pie), jarayon diagrammalari, xarita.
 
-### F. Speaking moduli (AI baholash)
-- Part 1/2/3 savollari, 2 daqiqalik Cue Card taymer bilan, ovoz yozib olish → matnga aylantirish →
-  Fluency, Lexical Resource, Grammar, Pronunciation bo‘yicha fikr-mulohaza.
+### F. Speaking moduli (AI baholash) ✅ (0.8.0)
+- [x] 6 ta toʻplam: Part 1, Part 2 (1 daqiqa tayyorgarlik, 2 daqiqagacha nutq), Part 3; savollarni TTS imtihonchi oʻqiydi.
+- [x] Uzluksiz nutqni tanish → matn; Fluency & Coherence, Lexical Resource, Grammar boʻyicha band, tuzatishlar,
+  band 8–9 darajadagi javob namunalari.
+- [ ] Talaffuzni baholash (audio tahlil) — matn asosida imkonsiz, alohida yechim kerak.
 
 ### G. Diagnostika va nazorat
 - Boshlang‘ich daraja testi → taxminiy band.

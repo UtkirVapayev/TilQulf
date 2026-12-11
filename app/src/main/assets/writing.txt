@@ -1,0 +1,80 @@
+# TilQulf — IELTS Academic Writing topshiriqlari (ilova uchun yozilgan).
+#   === id
+#   task: 1 yoki 2
+#   title: qisqa nom (oʻzbekcha)
+#   prompt: topshiriq matni (inglizcha)
+#   table: ustun1 | ustun2 | ...      (faqat Task 1)
+#   row: qiymat1 | qiymat2 | ...
+
+=== t1-internet
+task: 1
+title: Internet foydalanuvchilari (jadval)
+prompt: The table below shows the percentage of adults who used the internet daily in four countries in 2005, 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.
+table: Country | 2005 | 2015 | 2025
+row: Canada | 52% | 78% | 91%
+row: Brazil | 18% | 49% | 80%
+row: Japan | 47% | 72% | 86%
+row: Nigeria | 4% | 27% | 61%
+
+=== t1-transport
+task: 1
+title: Ishga borish usullari (jadval)
+prompt: The table below shows how workers in one city travelled to work in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.
+table: Method of travel | 2000 | 2020
+row: Car | 48% | 36%
+row: Bus | 22% | 17%
+row: Metro | 15% | 24%
+row: Bicycle | 5% | 12%
+row: Walking | 10% | 8%
+row: Working from home | 0% | 3%
+
+=== t1-energy
+task: 1
+title: Elektr energiyasi manbalari (jadval)
+prompt: The table below shows the sources of electricity production in one country in 1990, 2010 and 2030 (projected). Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.
+table: Source | 1990 | 2010 | 2030 (projected)
+row: Coal | 55% | 38% | 10%
+row: Natural gas | 20% | 30% | 25%
+row: Nuclear | 18% | 17% | 15%
+row: Wind and solar | 1% | 9% | 42%
+row: Hydro | 6% | 6% | 8%
+
+=== t2-university
+task: 2
+title: Bepul oliy taʼlim
+prompt: Some people believe that university education should be free for all students, while others think that students should pay for their own studies. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-technology-children
+task: 2
+title: Bolalar va texnologiya
+prompt: Children today spend more time using phones and computers than playing outside. Do the advantages of this development outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-city-traffic
+task: 2
+title: Shahar tirbandligi
+prompt: Traffic congestion is becoming a serious problem in many large cities. What are the causes of this problem, and what measures could be taken to solve it? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-work-from-home
+task: 2
+title: Uydan ishlash
+prompt: More and more people are working from home rather than in an office. Is this a positive or negative development? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-environment-individual
+task: 2
+title: Atrof-muhit: shaxs yoki hukumat
+prompt: Some people think that protecting the environment is the responsibility of governments and large companies, not individuals. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-languages
+task: 2
+title: Chet tillarini erta oʻrganish
+prompt: Some people say that children should start learning a foreign language at primary school rather than secondary school. Do the advantages of this outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-elderly
+task: 2
+title: Keksalar va jamiyat
+prompt: In many countries, the proportion of older people is steadily increasing. What problems does this cause for society, and what solutions can you suggest? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.
+
+=== t2-advertising
+task: 2
+title: Bolalarga reklama
+prompt: Advertising aimed at children should be banned. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.

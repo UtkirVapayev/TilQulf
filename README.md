@@ -10,6 +10,7 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xarita
 - FSRS oraliqli takrorlash (Anki’dagi zamonaviy algoritm), chastotali lug‘at (1086 ta so‘z/ibora, 17 mavzu, jumladan to‘liq IELTS Academic Word List, kollokatsiyalar, so‘z oilalari, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
 - IELTS Reading: 6 ta akademik matn, T/F/NG, Multiple Choice, Matching Headings, Sentence Completion; taymer, taxminiy band, oʻzbekcha izohlar; ixtiyoriy ravishda qulfga ulanadi.
 - IELTS Listening: 6 ta boʻlim (Part 1–4), bir nechta TTS ovozi (UK/US/AU), imtihon va mashq rejimlari, qatʼiy imlo tekshiruvi, transkript; ixtiyoriy ravishda qulfga ulanadi.
+- IELTS Writing va Speaking: Claude API orqali AI baholash (4/3 mezon boʻyicha band, oʻzbekcha izohlar, tuzatishlar, band 9 namunalar). Foydalanuvchi oʻz Anthropic API kalitini “Jadval” boʻlimiga kiritadi.
 - Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
 - Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
 - Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.
