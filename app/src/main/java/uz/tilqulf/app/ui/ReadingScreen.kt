@@ -47,8 +47,8 @@ import uz.tilqulf.app.core.TfngQuestion
 import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.speech.Speaker
 
-private val Good = Color(0xFF2E7D32)
-private val Bad = Color(0xFFC62828)
+internal val Good = Color(0xFF2E7D32)
+internal val Bad = Color(0xFFC62828)
 
 /** Reading matnlari roʻyxati. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -229,10 +229,10 @@ fun ReadingScreen(passage: Passage, finishLabel: String, modifier: Modifier = Mo
     }
 }
 
-private fun mmss(sec: Int): String = "%d:%02d".format(sec / 60, sec % 60)
+internal fun mmss(sec: Int): String = "%d:%02d".format(sec / 60, sec % 60)
 
 @Composable
-private fun ToggleButton(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ToggleButton(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     if (selected) {
         FilledTonalButton(onClick = onClick, modifier = modifier) { Text(text, maxLines = 1) }
     } else {
@@ -241,7 +241,7 @@ private fun ToggleButton(text: String, selected: Boolean, modifier: Modifier = M
 }
 
 @Composable
-private fun AnswerButton(text: String, selected: Boolean, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun AnswerButton(text: String, selected: Boolean, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     if (selected) {
         Button(onClick = onClick, enabled = enabled, modifier = modifier) { Text(text) }
     } else {
@@ -250,7 +250,7 @@ private fun AnswerButton(text: String, selected: Boolean, enabled: Boolean, modi
 }
 
 @Composable
-private fun QuestionCard(
+internal fun QuestionCard(
     number: Int,
     question: ReadingQuestion,
     headingOptions: List<String>,
@@ -265,7 +265,11 @@ private fun QuestionCard(
                 is TfngQuestion -> "TRUE / FALSE / NOT GIVEN" to question.statement
                 is ChoiceQuestion -> "Toʻgʻri variantni tanlang" to question.question
                 is HeadingQuestion -> "Matching headings" to "${question.paragraph} xatboshisi uchun sarlavhani tanlang"
-                is GapQuestion -> "Gapni toʻldiring — matndan ko‘pi bilan IKKI soʻz" to question.sentence
+                is GapQuestion -> {
+                    val words = if (question.maxWords == 1) "BITTA soʻz" else "koʻpi bilan ${question.maxWords} soʻz"
+                    "Toʻldiring — $words (raqam ham boʻlishi mumkin)" + (if (question.strict) " · imlo muhim!" else "") to
+                        question.sentence
+                }
             }
             Text("$number. $kind", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Text(prompt, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)

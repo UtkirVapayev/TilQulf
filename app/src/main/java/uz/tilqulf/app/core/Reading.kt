@@ -38,19 +38,30 @@ data class HeadingQuestion(val paragraph: String, val heading: String, override 
     override fun isCorrect(answer: String?) = answer == heading
 }
 
-/** Sentence completion: "NO MORE THAN TWO WORDS". */
+/**
+ * Sentence / form / note completion: "NO MORE THAN [maxWords] WORDS AND/OR A NUMBER".
+ * [strict] boʻlsa (Listening), imlo aniq boʻlishi shart — IELTS'da xato yozilgan javob notoʻgʻri.
+ */
 data class GapQuestion(
     val sentence: String,
     val answers: List<String>,
     override val explanation: String,
     val maxWords: Int = 2,
+    val strict: Boolean = false,
 ) : ReadingQuestion() {
     override fun correctAnswer() = answers.first()
     override fun isCorrect(answer: String?): Boolean {
         val a = answer?.trim().orEmpty()
-        if (a.isEmpty()) return false
-        if (a.split(Regex("\\s+")).size > maxWords) return false
-        return answers.any { TextMatch.isTypedAnswerCorrect(a, it) }
+        if (TextMatch.normalize(a).isEmpty()) return false
+        if (wordCount(a) > maxWords) return false
+        return answers.any {
+            if (strict) TextMatch.normalize(a) == TextMatch.normalize(it) else TextMatch.isTypedAnswerCorrect(a, it)
+        }
+    }
+
+    companion object {
+        /** Raqamlar soʻz hisoblanmaydi ("AND/OR A NUMBER"). */
+        fun wordCount(s: String): Int = s.trim().split(Regex("\\s+")).count { t -> t.any { it.isLetter() } }
     }
 }
 
@@ -175,6 +186,28 @@ object IeltsBand {
         }
     }
 
+    /** Listening jadvali (40 ballik shkalaga keltiriladi). */
+    fun listening(correct: Int, total: Int): Double {
+        if (total <= 0) return 0.0
+        val raw = Math.round(correct.toDouble() * 40 / total).toInt()
+        return when {
+            raw >= 39 -> 9.0
+            raw >= 37 -> 8.5
+            raw >= 35 -> 8.0
+            raw >= 32 -> 7.5
+            raw >= 30 -> 7.0
+            raw >= 26 -> 6.5
+            raw >= 23 -> 6.0
+            raw >= 18 -> 5.5
+            raw >= 16 -> 5.0
+            raw >= 13 -> 4.5
+            raw >= 10 -> 4.0
+            raw >= 8 -> 3.5
+            raw >= 6 -> 3.0
+            else -> 2.5
+        }
+    }
+
     fun format(band: Double): String = if (band % 1.0 == 0.0) band.toInt().toString() + ".0" else band.toString()
 }
 
@@ -192,13 +225,18 @@ data class ReadingRecord(val correct: Int, val total: Int, val at: Long) {
     }
 }
 
-object ReadingPlanner {
-    /** Avval oʻqilmagan matnlar (daraja boʻyicha), keyin eng past natijali, tenglikda eng eskisi. */
-    fun next(passages: List<Passage>, history: Map<String, ReadingRecord>): Passage? {
-        if (passages.isEmpty()) return null
-        passages.filter { it.id !in history }
-            .minByOrNull { Topics.levelRank(it.level) }
+/** Keyingi mashqni tanlash: avval bajarilmaganlar (daraja boʻyicha), keyin eng past natijali, tenglikda eng eskisi. */
+object PracticePlanner {
+    fun <T> next(items: List<T>, history: Map<String, ReadingRecord>, id: (T) -> String, level: (T) -> String): T? {
+        if (items.isEmpty()) return null
+        items.filter { id(it) !in history }
+            .minByOrNull { Topics.levelRank(level(it)) }
             ?.let { return it }
-        return passages.minWith(compareBy<Passage>({ history[it.id]!!.ratio }, { history[it.id]!!.at }))
+        return items.minWith(compareBy<T>({ history[id(it)]!!.ratio }, { history[id(it)]!!.at }))
     }
+}
+
+object ReadingPlanner {
+    fun next(passages: List<Passage>, history: Map<String, ReadingRecord>): Passage? =
+        PracticePlanner.next(passages, history, { it.id }, { it.level })
 }

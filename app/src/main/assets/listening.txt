@@ -1,0 +1,225 @@
+# TilQulf — IELTS uslubidagi Listening boʻlimlari (ilova uchun yozilgan asl skriptlar).
+# Telefon TTS ovozlari bilan oʻqiladi.
+#   === id
+#   title: / part: / level: / limit: (javobdagi maksimal soʻzlar soni, raqamlar hisobga olinmaydi)
+#   context: vaziyat (oʻzbekcha)
+#   voice: Ism | f/m | GB/US/AU
+#   > Ism: gap
+#   ---
+#   GAP | ____ bor gap | javob1 / javob2 | izoh
+#   MCQ | savol | v1 ;; v2 ;; v3 ;; v4 | toʻgʻri raqam (1–4) | izoh
+
+=== sports-centre
+title: Joining a Sports Centre
+part: 1
+level: B1
+limit: 1
+context: Daniel sport markaziga aʼzo boʻlish uchun qoʻngʻiroq qilmoqda. Formani toʻldiring.
+voice: Receptionist | f | GB
+voice: Daniel | m | GB
+> Receptionist: Good morning, Riverside Sports Centre. How can I help you?
+> Daniel: Hi. I'd like to join the centre, but I have a few questions first.
+> Receptionist: Of course. Let me take some details while we talk. Could I have your name, please?
+> Daniel: Yes, it's Daniel Fletcher.
+> Receptionist: How do you spell your surname?
+> Daniel: F, L, E, T, C, H, E, R. Fletcher.
+> Receptionist: Thank you. And your address?
+> Daniel: It's 42 Park Road. That's in Westbridge.
+> Receptionist: Lovely. Now, what kind of membership are you interested in? We have three options: standard, off-peak and student.
+> Daniel: Well, I'm not a student any more, and I work during the day, so I'd probably come in the evenings. What's the difference between standard and off-peak?
+> Receptionist: Off-peak members can only use the centre before four o'clock on weekdays. So for you, standard would be better.
+> Daniel: OK. And how much is that?
+> Receptionist: It's 35 pounds a month. There's also a joining fee of 20 pounds, but this month we're not charging it.
+> Daniel: Great. What facilities does that include?
+> Receptionist: You get the gym, the swimming pool and all the fitness classes. The only thing that's extra is the tennis courts, which you book separately.
+> Daniel: I see. Actually, I'm quite interested in yoga. When are the classes?
+> Receptionist: There's a beginners' class on Tuesday evenings. Oh no, sorry, that's moved. It's on Thursday now, at half past seven.
+> Daniel: Perfect. Do I need to bring anything?
+> Receptionist: Just a towel. We provide the mats.
+> Daniel: And is there parking?
+> Receptionist: Yes, there's a car park behind the building. It's free for members, but you need to show your card at the entrance.
+> Daniel: Great. When can I start?
+> Receptionist: You'll need to have a short health check with one of our trainers first. The earliest appointment is on the 14th of May.
+> Daniel: That's fine. Thanks very much.
+---
+GAP | Surname: _____ | Fletcher | Daniel familiyasini harflab aytadi: F-L-E-T-C-H-E-R. Imloga eʼtibor bering.
+GAP | Address: _____ Park Road, Westbridge | 42 | "It's 42 Park Road."
+GAP | Type of membership: _____ | standard | Off-peak faqat soat 4 gacha; Daniel kechqurun keladi, shuning uchun standard.
+GAP | Monthly cost: £_____ | 35 | "It's 35 pounds a month." 20 funt — bu aʼzolik toʻlovi.
+MCQ | What does the receptionist say about the joining fee? | It must be paid today ;; It is not charged this month ;; It is included in the monthly cost ;; It is only for students | 2 | "this month we're not charging it".
+GAP | Extra cost: booking the _____ courts | tennis | "The only thing that's extra is the tennis courts".
+GAP | Yoga class day: _____ | Thursday | Tuzoq: avval Tuesday deydi, keyin tuzatadi — "It's on Thursday now".
+GAP | Need to bring: a _____ | towel | "Just a towel. We provide the mats."
+GAP | The car park is _____ the building | behind | "there's a car park behind the building".
+GAP | Health check date: _____ May | 14 / 14th | "on the 14th of May".
+
+=== flat-rental
+title: Renting a Flat
+part: 1
+level: B1
+limit: 2
+context: Sara kvartira ijaraga olish uchun agentlikka qoʻngʻiroq qilmoqda. Maʼlumotlarni yozing.
+voice: Agent | m | AU
+voice: Sara | f | US
+> Agent: Hello, City Homes letting agency, Mark speaking.
+> Sara: Hi, I saw an advert on your website for a flat in Green Street, and I'd like some more information.
+> Agent: Sure. Is that the one-bedroom flat or the two-bedroom one?
+> Sara: The two-bedroom one. I'm going to share it with a friend.
+> Agent: Right. That flat is on the third floor. There's no lift, I'm afraid, but the stairs are quite wide.
+> Sara: That's OK. How much is the rent?
+> Agent: It's 950 pounds a month. That includes water, but not electricity or gas.
+> Sara: And what about the internet?
+> Agent: You'd need to arrange that yourselves.
+> Sara: Is the flat furnished?
+> Agent: Partly. There are beds, wardrobes and a sofa, but there's no dining table at the moment. The kitchen has a new fridge and a washing machine.
+> Sara: What's the area like?
+> Agent: It's very convenient. There's a supermarket just across the road, and the nearest station is only a five-minute walk away. The only disadvantage is that the street can be quite noisy at weekends, because there are a couple of restaurants nearby.
+> Sara: I see. Is there a garden?
+> Agent: No, but there's a small balcony that faces south, so it gets plenty of sun.
+> Sara: That sounds nice. When would it be available?
+> Agent: The current tenants are leaving at the end of May, so from the first of June.
+> Sara: And how much is the deposit?
+> Agent: It's six weeks' rent. You'll also need a reference from your employer or your university.
+> Sara: Could we see it this week?
+> Agent: Let me check. I can show you the flat on Friday afternoon.
+> Sara: Great. My name is Sara Okafor. That's O, K, A, F, O, R.
+> Agent: Thanks, Sara. See you on Friday.
+---
+GAP | Location: _____ Street | Green | "a flat in Green Street".
+GAP | The flat is on the _____ floor | third | "That flat is on the third floor."
+GAP | Rent: £_____ per month | 950 | "It's 950 pounds a month."
+GAP | The rent includes _____ | water | Elektr va gaz kirmaydi — faqat suv.
+GAP | Missing furniture: a _____ | dining table | "there's no dining table at the moment".
+GAP | Disadvantage: the street is _____ at weekends | noisy / quite noisy | Yaqin atrofdagi restoranlar sababli.
+GAP | Outside space: a small _____ | balcony | Bogʻ yoʻq, lekin janubga qaragan balkon bor.
+GAP | Available from: 1st _____ | June | "from the first of June". May — hozirgi ijarachilar ketadigan oy.
+GAP | Deposit: six _____ rent | weeks | "It's six weeks' rent."
+MCQ | What document does Sara need to provide? | a bank statement ;; a reference ;; a copy of her passport ;; a letter from her friend | 2 | "You'll also need a reference from your employer or your university."
+GAP | Caller's name: Sara _____ | Okafor | Harflab aytiladi: O-K-A-F-O-R.
+
+=== harbour-museum
+title: A Museum Tour
+part: 2
+level: B2
+limit: 2
+context: Muzey gidi ekskursiya boshida tashrif buyuruvchilarga maʼlumot bermoqda.
+voice: Guide | f | GB
+> Guide: Good morning, everyone, and welcome to the Harbour Museum. My name is Helen, and I'll be your guide this morning.
+> Guide: Before we start, I'd like to give you some practical information. The tour lasts about ninety minutes, and we'll finish in the gift shop on the ground floor.
+> Guide: Please don't take photographs in the first two galleries, because some of the objects there are very sensitive to light. You are welcome to take pictures everywhere else.
+> Guide: If you need to leave your bags, there are lockers next to the main entrance. They're free, but you'll need a one-pound coin, which you get back when you return the key.
+> Guide: Now, a little about the museum itself. The building was originally a warehouse, built in 1852 to store tea and sugar arriving at the port. It became a museum in 1978, after the port closed.
+> Guide: Last year, the museum was completely renovated, and we added a new wing dedicated to shipbuilding.
+> Guide: We'll begin on the first floor with the Fishing Gallery, where you can see the boats that local families used for over two hundred years.
+> Guide: After that, we'll move to the Trade Gallery, which tells the story of the goods that passed through the harbour. The most popular exhibit there is a huge map made entirely of shells.
+> Guide: Then we'll go up to the top floor, where the new Shipbuilding Wing is. Children especially love it, because they can try steering a ship using a simulator. Please note that the simulator is only suitable for people over the age of eight.
+> Guide: Finally, the café on the top floor has wonderful views of the river. Today, visitors on a guided tour get a ten percent discount, so just show your ticket when you pay.
+> Guide: Right, if you'd like to follow me.
+---
+MCQ | How long does the tour last? | about one hour ;; about one and a half hours ;; about two hours ;; about forty-five minutes | 2 | "about ninety minutes" = bir yarim soat.
+MCQ | Why are photographs not allowed in the first two galleries? | The objects are sensitive to light ;; The objects are very valuable ;; The galleries are being renovated ;; Other visitors complain | 1 | "some of the objects there are very sensitive to light".
+GAP | To use a locker, you need a one-pound _____ | coin | "you'll need a one-pound coin".
+GAP | The building was originally a _____ | warehouse | "The building was originally a warehouse".
+GAP | It became a museum in _____ | 1978 | 1852 — qurilgan yil; muzey 1978-yilda ochilgan.
+GAP | Last year a new wing about _____ was added | shipbuilding | "a new wing dedicated to shipbuilding".
+MCQ | What is the most popular exhibit in the Trade Gallery? | an old fishing boat ;; a map made of shells ;; a ship simulator ;; a collection of tea boxes | 2 | "a huge map made entirely of shells".
+MCQ | The ship simulator is suitable for | everyone ;; children under eight ;; people over eight ;; adults only | 3 | "only suitable for people over the age of eight".
+GAP | Tour visitors get a _____ discount in the café | ten percent / 10 percent / 10% | "visitors on a guided tour get a ten percent discount".
+
+=== food-waste
+title: A Student Project on Food Waste
+part: 3
+level: B2
+limit: 2
+context: Ikki talaba (Aziza va Tom) oʻqituvchi bilan oshxonadagi oziq-ovqat isrofi boʻyicha loyihasini muhokama qilmoqda.
+voice: Tutor | m | GB
+voice: Aziza | f | GB
+voice: Tom | m | US
+> Tutor: So, Aziza and Tom, how is your project on food waste in the university canteen going?
+> Aziza: Quite well, I think. We've finished collecting the data. We weighed the food that students left on their plates every lunchtime for two weeks.
+> Tutor: Two weeks? I thought you were planning to do it for a month.
+> Tom: We were, but the canteen manager only gave us permission for two weeks, because it was creating extra work for the kitchen staff.
+> Tutor: I see. That's understandable. And what did you find?
+> Tom: Well, the biggest surprise was that rice and pasta made up almost half of the waste. We expected it to be vegetables.
+> Aziza: Yes, and we think the main reason is the portion size. The staff serve the same amount to everyone, and many students simply can't finish it.
+> Tutor: Did you ask the students about that?
+> Aziza: We did. We gave out a short questionnaire, and about sixty percent said the portions were too big. Only a few said they didn't like the taste.
+> Tutor: Good. Now, what are you going to recommend?
+> Tom: We thought about suggesting that the canteen offers two sizes, small and large, with different prices.
+> Aziza: I'm not completely sure about that, though. I think it might be simpler just to let students serve themselves.
+> Tutor: That could work, but self-service sometimes increases waste, because people take more than they need. I'd suggest you look at some previous studies on that before you decide.
+> Tom: OK, that's a good point.
+> Tutor: What about the presentation? Have you decided how to divide the work?
+> Aziza: Tom is going to present the data, because he made all the charts. I'll talk about the questionnaire and the recommendations.
+> Tutor: Fine. Just remember that you only have fifteen minutes, including questions. And one more thing: your charts were a little difficult to read in the draft. Try using fewer colours.
+> Tom: Will do. Thanks.
+---
+MCQ | How did the students collect their data? | by interviewing kitchen staff ;; by weighing food left on plates ;; by counting meals sold ;; by photographing plates | 2 | "We weighed the food that students left on their plates".
+MCQ | Why did they collect data for only two weeks? | They ran out of time ;; The canteen manager limited it ;; The tutor told them to ;; The canteen was closed | 2 | Menejer faqat ikki haftaga ruxsat bergan — oshxona xodimlariga qoʻshimcha ish.
+MCQ | What surprised them most? | the amount of vegetables wasted ;; that rice and pasta were almost half of the waste ;; that students liked the food ;; how little food was wasted | 2 | "rice and pasta made up almost half of the waste. We expected it to be vegetables."
+MCQ | According to Aziza, what is the main reason for the waste? | the taste of the food ;; the price of meals ;; the size of portions ;; a lack of time | 3 | "the main reason is the portion size".
+GAP | About _____ of students said the portions were too big | sixty percent / 60 percent / 60% | "about sixty percent said the portions were too big".
+MCQ | What does the tutor think about self-service? | It is the best solution ;; It may increase waste ;; It is too expensive ;; Students will not like it | 2 | "self-service sometimes increases waste".
+MCQ | What does the tutor advise them to do before deciding? | ask the canteen manager ;; repeat the questionnaire ;; read previous studies ;; test both options | 3 | "look at some previous studies".
+GAP | Tom will present the _____ | data | "Tom is going to present the data".
+GAP | The presentation must last _____ minutes, including questions | fifteen / 15 | "you only have fifteen minutes, including questions".
+GAP | The tutor suggests using fewer _____ in the charts | colours / colors | "Try using fewer colours." (Amerikacha yozilishi ham qabul qilinadi.)
+
+=== heat-islands
+title: Lecture: Urban Heat Islands
+part: 4
+level: C1
+limit: 1
+context: Universitet maʼruzasi: shaharlar nega atrofidagi hududlardan issiqroq. Konspektni toʻldiring.
+voice: Lecturer | f | GB
+> Lecturer: Good afternoon. Today I'm going to talk about a phenomenon known as the urban heat island. Simply put, this means that cities are often significantly warmer than the countryside around them.
+> Lecturer: The difference is usually greatest at night, when it can reach up to ten degrees Celsius in very large cities.
+> Lecturer: So why does this happen? There are several causes. First, materials such as concrete and asphalt absorb heat from the sun during the day and release it slowly at night.
+> Lecturer: Second, cities have fewer trees and plants. Plants cool the air through a process called evaporation, so when they are removed, this natural cooling disappears.
+> Lecturer: Third, tall buildings trap heat and reduce the flow of wind through the streets. And finally, there is waste heat from cars, factories and air conditioners.
+> Lecturer: The effects are serious. Higher temperatures increase the demand for electricity, mainly for air conditioning, which in turn produces more emissions.
+> Lecturer: They also affect health. During heatwaves, the number of deaths in cities rises sharply, and elderly people are particularly at risk.
+> Lecturer: What can be done? One of the simplest solutions is to use lighter colours. White or light-coloured roofs reflect sunlight instead of absorbing it.
+> Lecturer: Another approach is to create green roofs, which are covered with plants. These not only cool the building but also reduce the risk of flooding, because they hold rainwater.
+> Lecturer: Planting trees along streets is also effective, although trees take many years to grow, so the benefits are not immediate.
+> Lecturer: In the next lecture, we'll look at a case study from Singapore, which has become a world leader in this area.
+---
+GAP | The temperature difference is greatest at _____ | night | "The difference is usually greatest at night".
+GAP | In very large cities it can reach _____ degrees Celsius | ten / 10 | "up to ten degrees Celsius".
+GAP | Concrete and asphalt release heat _____ at night | slowly | "release it slowly at night".
+GAP | Plants cool the air through _____ | evaporation | "a process called evaporation".
+GAP | Tall buildings reduce the flow of _____ | wind | "reduce the flow of wind through the streets".
+GAP | Higher temperatures increase the demand for _____ | electricity | "increase the demand for electricity".
+GAP | _____ people are particularly at risk during heatwaves | elderly | "elderly people are particularly at risk".
+GAP | Light-coloured roofs _____ sunlight | reflect | "roofs reflect sunlight instead of absorbing it".
+GAP | Green roofs reduce the risk of _____ | flooding | "reduce the risk of flooding, because they hold rainwater".
+GAP | Next lecture: a case study from _____ | Singapore | "a case study from Singapore".
+
+=== bicycle-history
+title: Lecture: The History of the Bicycle
+part: 4
+level: C1
+limit: 1
+context: Maʼruza: velosiped tarixi va uning jamiyatga taʼsiri. Konspektni toʻldiring.
+voice: Lecturer | m | US
+> Lecturer: Today I want to look at the history of the bicycle, an invention that changed transport, society, and even the position of women.
+> Lecturer: The first machine that resembled a bicycle appeared in Germany in 1817. It was invented by Karl Drais and had two wheels but no pedals. Riders pushed themselves along with their feet, a bit like children on a balance bike today.
+> Lecturer: It was made almost entirely of wood, and it was mainly used by wealthy young men as a fashionable toy.
+> Lecturer: In the 1860s, pedals were attached directly to the front wheel. The problem was that the ride was extremely uncomfortable, which is why the machine was nicknamed the boneshaker.
+> Lecturer: Next came the high-wheeler, or penny-farthing, in the 1870s. Its huge front wheel made it faster, but it was also dangerous. Riders sat so high that a small stone in the road could throw them over the handlebars.
+> Lecturer: The real breakthrough was the safety bicycle, developed in England in the 1880s. It had two wheels of equal size and a chain that connected the pedals to the back wheel.
+> Lecturer: Soon afterwards, air-filled tyres were introduced, which made cycling much more comfortable. The basic design has hardly changed since then.
+> Lecturer: The social impact was enormous. Bicycles were relatively cheap, so for the first time ordinary workers could travel long distances independently.
+> Lecturer: Historians also point out that cycling gave women new freedom. It even influenced fashion, as women began to wear shorter skirts and looser clothing that made riding easier.
+> Lecturer: Today, the bicycle is experiencing a revival, as cities try to reduce traffic and pollution. Electric bicycles in particular have become popular with older riders and commuters.
+---
+GAP | The first bicycle-like machine appeared in _____ in 1817 | Germany | "appeared in Germany in 1817". England — 1880-yillardagi safety bicycle.
+GAP | It had two wheels but no _____ | pedals | "had two wheels but no pedals".
+GAP | It was made almost entirely of _____ | wood | "made almost entirely of wood".
+MCQ | Who mainly used the first machine? | children ;; wealthy young men ;; factory workers ;; soldiers | 2 | "mainly used by wealthy young men as a fashionable toy".
+GAP | The 1860s machine was nicknamed the _____ | boneshaker | Juda noqulay boʻlgani uchun "boneshaker" (suyak silkitgich) deb atalgan.
+MCQ | What was the main problem with the penny-farthing? | It was too slow ;; It was dangerous ;; It was too expensive ;; It was too heavy | 2 | "it was also dangerous".
+GAP | The safety bicycle had a _____ connecting the pedals to the back wheel | chain | "a chain that connected the pedals to the back wheel".
+GAP | Air-filled _____ made cycling more comfortable | tyres / tires | "air-filled tyres were introduced".
+MCQ | According to the speaker, cycling gave women | better jobs ;; new freedom ;; the right to vote ;; more money | 2 | "cycling gave women new freedom".
+GAP | Electric bicycles are popular with older riders and _____ | commuters | "popular with older riders and commuters".

@@ -47,6 +47,11 @@ class AppSettings(context: Context) {
         get() = sp.getBoolean("reading_in_lock", false)
         set(v) { sp.edit().putBoolean("reading_in_lock", v).apply() }
 
+    /** Qulf ochilishidan oldin bitta Listening boʻlimi ham talab qilinadi. */
+    var listeningInLock: Boolean
+        get() = sp.getBoolean("listening_in_lock", false)
+        set(v) { sp.edit().putBoolean("listening_in_lock", v).apply() }
+
     var scheduledCodes: Set<String>
         get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()
         set(v) { sp.edit().putStringSet("scheduled_codes", v).apply() }

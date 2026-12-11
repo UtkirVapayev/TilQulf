@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,7 +43,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import uz.tilqulf.app.core.LessonSession
+import uz.tilqulf.app.core.ListeningSection
+import uz.tilqulf.app.core.Passage
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.lock.AdminReceiver
 import uz.tilqulf.app.lock.LockManager
@@ -155,39 +159,58 @@ private fun LockScreen(
     onCall: () -> Unit,
 ) {
     val context = LocalContext.current
-    // Reading talab qilinsa, qulf faqat matn ham bajarilgach ochiladi.
-    val passage = remember {
-        if (AppSettings(context).readingInLock) ReadingRepository(context).next() else null
+    // Lugʻat darsidan keyingi qoʻshimcha bosqichlar (sozlamaga koʻra): Reading va/yoki Listening.
+    val extras: List<Any> = remember {
+        val st = AppSettings(context)
+        listOfNotNull(
+            if (st.readingInLock) ReadingRepository(context).next() else null,
+            if (st.listeningInLock) ListeningRepository(context).next() else null,
+        )
     }
     var done by remember { mutableStateOf<LessonSession?>(null) }
-    var readingStage by remember { mutableStateOf(false) }
+    var stage by remember { mutableIntStateOf(-1) } // -1 = lugʻat natijasi, 0.. = qoʻshimcha bosqichlar
     var unlocked by remember { mutableStateOf(false) }
     var showEmergency by remember { mutableStateOf(false) }
+    fun labelFor(i: Int): String = when {
+        i > extras.lastIndex -> "📱 Telefonni ochish"
+        extras[i] is ListeningSection -> "🎧 Davom etish: Listening"
+        else -> "📖 Davom etish: Reading"
+    }
+    fun next(from: Int) {
+        if (from + 1 <= extras.lastIndex) {
+            stage = from + 1
+        } else {
+            if (!unlocked) {
+                unlocked = true
+                onLessonDone()
+            }
+            onClose()
+        }
+    }
     Scaffold { pad ->
         Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
             val finished = done
+            val current = extras.getOrNull(stage)
             when {
                 finished == null -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     LessonHost(modifier = Modifier.weight(1f)) { s ->
                         done = s
-                        if (passage == null) {
+                        if (extras.isEmpty()) {
                             unlocked = true
                             onLessonDone()
                         }
                     }
                 }
-                passage != null && readingStage -> {
-                    if (!unlocked) LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
-                    ReadingScreen(passage, "📱 Telefonni ochish", modifier = Modifier.weight(1f)) {
-                        if (!unlocked) {
-                            unlocked = true
-                            onLessonDone()
-                        }
-                        onClose()
-                    }
+                current is Passage -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    ReadingScreen(current, labelFor(stage + 1), modifier = Modifier.weight(1f)) { next(stage) }
                 }
-                passage != null -> ResultView(finished, "📖 Davom etish: Reading") { readingStage = true }
+                current is ListeningSection -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    ListeningScreen(current, labelFor(stage + 1), modifier = Modifier.weight(1f)) { next(stage) }
+                }
+                extras.isNotEmpty() -> ResultView(finished, labelFor(0)) { stage = 0 }
                 else -> ResultView(finished, "📱 Telefonni ochish", onClose)
             }
         }

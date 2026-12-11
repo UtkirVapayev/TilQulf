@@ -75,6 +75,7 @@ import androidx.core.content.ContextCompat
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TimeUtil
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.ListeningRepository
 import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.data.Stats
 import uz.tilqulf.app.data.WordRepository
@@ -107,8 +108,15 @@ private fun MainScreen(tick: Int) {
     var practicing by rememberSaveable { mutableStateOf(false) }
     // null = yopiq, "" = matnlar roʻyxati, aks holda ochiq matn id si.
     var reading by rememberSaveable { mutableStateOf<String?>(null) }
+    var listening by rememberSaveable { mutableStateOf<String?>(null) }
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
+    } else if (listening != null) {
+        ListeningHost(
+            sectionId = listening!!,
+            onSelect = { listening = it },
+            onExit = { listening = null },
+        )
     } else if (reading != null) {
         ReadingHost(
             passageId = reading!!,
@@ -136,7 +144,7 @@ private fun MainScreen(tick: Int) {
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
                 when (tab) {
-                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" })
+                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" }, onListening = { listening = "" })
                     1 -> ScheduleTab()
                     else -> SetupTab(tick)
                 }
@@ -185,6 +193,21 @@ private fun ReadingHost(passageId: String, onSelect: (String) -> Unit, onExit: (
 }
 
 @Composable
+private fun ListeningHost(sectionId: String, onSelect: (String) -> Unit, onExit: () -> Unit) {
+    val context = LocalContext.current
+    val section = remember(sectionId) { ListeningRepository(context).sections.firstOrNull { it.id == sectionId } }
+    BackHandler { if (section != null) onSelect("") else onExit() }
+    Scaffold { pad ->
+        val m = Modifier.padding(pad).fillMaxSize().imePadding()
+        if (section == null) {
+            ListeningListScreen(modifier = m, onBack = onExit, onOpen = { onSelect(it.id) })
+        } else {
+            ListeningScreen(section, "Roʻyxatga qaytish", modifier = m) { onSelect("") }
+        }
+    }
+}
+
+@Composable
 private fun StatCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
     Card(modifier) {
         Column(Modifier.padding(16.dp)) {
@@ -205,7 +228,7 @@ private fun nextLockText(settings: AppSettings): String {
 }
 
 @Composable
-private fun HomeTab(tick: Int, onPractice: () -> Unit, onReading: () -> Unit) {
+private fun HomeTab(tick: Int, onPractice: () -> Unit, onReading: () -> Unit, onListening: () -> Unit) {
     val context = LocalContext.current
     val summary = remember(tick) { WordRepository(context).summary() }
     val stats = remember(tick) { Stats(context) }
@@ -244,6 +267,9 @@ private fun HomeTab(tick: Int, onPractice: () -> Unit, onReading: () -> Unit) {
         FilledTonalButton(onClick = onReading, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("📖  IELTS Reading mashqi")
         }
+        FilledTonalButton(onClick = onListening, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("🎧  IELTS Listening mashqi")
+        }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -272,6 +298,7 @@ private fun ScheduleTab() {
     var pin by remember { mutableStateOf(settings.pin) }
     var topics by remember { mutableStateOf(settings.topics) }
     var readingInLock by remember { mutableStateOf(settings.readingInLock) }
+    var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
     val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
 
@@ -305,6 +332,21 @@ private fun ScheduleTab() {
                 Switch(checked = readingInLock, onCheckedChange = {
                     readingInLock = it
                     settings.readingInLock = it
+                })
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Qulfda Listening ham", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Bitta IELTS Listening boʻlimi (imtihon rejimi) ham bajarilishi kerak (~6 daqiqa; ovoz yoqilgan boʻlsin)",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(checked = listeningInLock, onCheckedChange = {
+                    listeningInLock = it
+                    settings.listeningInLock = it
                 })
             }
         }

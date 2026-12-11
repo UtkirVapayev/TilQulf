@@ -40,8 +40,13 @@ Keyingi qadam: shaxsiy tarixingiz bo‘yicha parametrlarni moslash (optimizer).
 - [x] Ixtiyoriy: qulf ochilishi uchun lugʻatdan keyin Reading matni ham talab qilinadi.
 - [ ] Matnlar sonini 30+ ga yetkazish; Matching Information, Summary Completion turlari; 3 matnli toʻliq 60 daqiqalik test.
 
-### D. Listening moduli
-- TTS asosidagi dialog va ma’ruzalar (4 bo‘lim tuzilmasi), Form/Note completion, tezlikni oshirish.
+### D. Listening moduli ✅ (0.7.0)
+- [x] 6 ta asl skript, IELTS'ning 4 qismi: Part 1 (forma), Part 2 (monolog), Part 3 (muhokama), Part 4 (maʼruza).
+- [x] Har soʻzlovchiga alohida TTS ovozi (GB / US / AU aksent), Form/Note completion va Multiple Choice.
+- [x] Imtihon rejimi (1 marta tinglash) va Mashq rejimi (0.8x–1.15x tezlik, qayta tinglash).
+- [x] Qatʼiy imlo tekshiruvi, “ONE WORD AND/OR A NUMBER” qoidasi, taxminiy band, transkript, oʻzbekcha izohlar.
+- [x] Ixtiyoriy: qulf ochilishi uchun Listening boʻlimi ham talab qilinadi.
+- [ ] Boʻlimlarni 30+ ga yetkazish; Map/Plan labelling, Matching turlari; toʻliq 4 qismli 30 daqiqalik test; haqiqiy inson ovozli audio.
 
 ### E. Writing moduli (AI baholash)
 - Task 1 (grafik tavsifi) va Task 2 (insho): shablonlar, bog‘lovchilar, paragraf tuzilmasi.
