@@ -16,6 +16,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -118,6 +119,18 @@ private fun MainScreen(tick: Int) {
         PracticeScreen(onExit = { practicing = false })
     } else if (courseRoute != null) {
         CourseHost(courseRoute!!, onRoute = { courseRoute = it }, onExit = { courseRoute = null })
+    } else if (listening != null) {
+        ListeningHost(
+            sectionId = listening!!,
+            onSelect = { listening = it },
+            onExit = { listening = null },
+        )
+    } else if (reading != null) {
+        ReadingHost(
+            passageId = reading!!,
+            onSelect = { reading = it },
+            onExit = { reading = null },
+        )
     } else if (aiScreen != null) {
         Scaffold { pad ->
             val m = Modifier.padding(pad).fillMaxSize().imePadding()
@@ -134,24 +147,22 @@ private fun MainScreen(tick: Int) {
                 DiagnosticHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "pron") {
                 PronunciationHost(modifier = m, onExit = { aiScreen = null })
+            } else if (aiScreen == "ielts") {
+                BackHandler { aiScreen = null }
+                IeltsHub(
+                    modifier = m,
+                    onBack = { aiScreen = null },
+                    onReading = { reading = "" },
+                    onListening = { listening = "" },
+                    onWriting = { aiScreen = "writing" },
+                    onSpeaking = { aiScreen = "speaking" },
+                )
             } else if (aiScreen == "writing") {
-                WritingHost(modifier = m, onExit = { aiScreen = null })
+                WritingHost(modifier = m, onExit = { aiScreen = "ielts" })
             } else {
-                SpeakingHost(modifier = m, onExit = { aiScreen = null })
+                SpeakingHost(modifier = m, onExit = { aiScreen = "ielts" })
             }
         }
-    } else if (listening != null) {
-        ListeningHost(
-            sectionId = listening!!,
-            onSelect = { listening = it },
-            onExit = { listening = null },
-        )
-    } else if (reading != null) {
-        ReadingHost(
-            passageId = reading!!,
-            onSelect = { reading = it },
-            onExit = { reading = null },
-        )
     } else {
         Scaffold(
             bottomBar = {
@@ -178,6 +189,55 @@ private fun MainScreen(tick: Int) {
                     else -> SetupTab(tick)
                 }
             }
+        }
+    }
+}
+
+/** IELTS boʻlimi: toʻrt koʻnikma bitta joyda. */
+@Composable
+private fun IeltsHub(
+    modifier: Modifier,
+    onBack: () -> Unit,
+    onReading: () -> Unit,
+    onListening: () -> Unit,
+    onWriting: () -> Unit,
+    onSpeaking: () -> Unit,
+) {
+    val context = LocalContext.current
+    val readingCount = remember { ReadingRepository(context).passages.size }
+    val listeningCount = remember { ListeningRepository(context).sections.size }
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
+            TextButton(onClick = onBack) { Text("← Orqaga") }
+            Text("🎓 IELTS tayyorgarlik", style = MaterialTheme.typography.titleMedium)
+        }
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                "IELTS Academic formatidagi mashqlar. Reading va Listening natijalari band shkalasida koʻrsatiladi, " +
+                    "Writing va Speaking esa AI tomonidan rasmiy mezonlar boʻyicha baholanadi (Claude API kaliti kerak).",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            IeltsCard("📖", "Reading", "$readingCount ta matn · True / False / Not Given, boʻsh joy va boshqa savollar", onReading)
+            IeltsCard("🎧", "Listening", "$listeningCount ta boʻlim · imtihon rejimi (bir marta eshitish)", onListening)
+            IeltsCard("✍️", "Writing — AI baholash", "Task 1 va Task 2 · 4 mezon boʻyicha band va izohlar", onWriting)
+            IeltsCard("🎤", "Speaking — AI baholash", "Part 1–3 imtihondagidek · nutqingiz AI bilan baholanadi", onSpeaking)
+        }
+    }
+}
+
+@Composable
+private fun IeltsCard(emoji: String, title: String, subtitle: String, onClick: () -> Unit) {
+    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(emoji, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(end = 14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall)
+            }
+            Text("›", style = MaterialTheme.typography.headlineSmall)
         }
     }
 }
@@ -356,17 +416,8 @@ private fun HomeTab(
         FilledTonalButton(onClick = { onAi("grammar") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text("📐  Grammatika 0 → C2" + if (grammarDue > 0) "  ·  🔁 $grammarDue" else "")
         }
-        FilledTonalButton(onClick = onReading, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("📖  IELTS Reading mashqi")
-        }
-        FilledTonalButton(onClick = onListening, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("🎧  IELTS Listening mashqi")
-        }
-        FilledTonalButton(onClick = { onAi("writing") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("✍️  IELTS Writing — AI baholash")
-        }
-        FilledTonalButton(onClick = { onAi("speaking") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("🎤  IELTS Speaking — AI baholash")
+        FilledTonalButton(onClick = { onAi("ielts") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("🎓  IELTS tayyorgarlik: Reading · Listening · Writing · Speaking")
         }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -397,6 +448,7 @@ private fun ScheduleTab() {
     var topics by remember { mutableStateOf(settings.topics) }
     var readingInLock by remember { mutableStateOf(settings.readingInLock) }
     var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
+    var gameInLock by remember { mutableStateOf(settings.gameInLock) }
     var apiKey by remember { mutableStateOf(settings.apiKey) }
     val game = remember { GameStore(context) }
     var dailyGoal by remember { mutableIntStateOf(game.dailyGoal) }
@@ -449,6 +501,21 @@ private fun ScheduleTab() {
                 Switch(checked = listeningInLock, onCheckedChange = {
                     listeningInLock = it
                     settings.listeningInLock = it
+                })
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Qulfda mini oʻyin tanlovi", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Qulf ekranida dars oʻrniga mini oʻyinni tanlash mumkin: bitta oʻyinda 150+ ball (60%+ aniqlik) toʻplash kerak. Oʻchirilsa — faqat dars.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(checked = gameInLock, onCheckedChange = {
+                    gameInLock = it
+                    settings.gameInLock = it
                 })
             }
         }

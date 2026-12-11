@@ -17,6 +17,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.key
+import uz.tilqulf.app.core.LockGame
+import uz.tilqulf.app.core.MiniGame
+import uz.tilqulf.app.data.MiniGameStore
+import uz.tilqulf.app.speech.Speaker
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -174,6 +187,8 @@ private fun LockScreen(
     var stage by remember { mutableIntStateOf(-1) } // -1 = lugʻat natijasi, 0.. = qoʻshimcha bosqichlar
     var unlocked by remember { mutableStateOf(false) }
     var showEmergency by remember { mutableStateOf(false) }
+    // null — tanlov ekrani; "lesson" — kurs darsi; "game" — mini oʻyin. Sozlamada oʻchirilgan boʻlsa — darhol dars.
+    var mode by remember { mutableStateOf(if (AppSettings(context).gameInLock) null else "lesson") }
     fun labelFor(i: Int): String = when {
         i > extras.lastIndex -> "📱 Telefonni ochish"
         extras[i] is ListeningSection -> "🎧 Davom etish: Listening"
@@ -195,6 +210,20 @@ private fun LockScreen(
             val finished = done
             val current = extras.getOrNull(stage)
             when {
+                finished == null && mode == null -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    LockChoice(Modifier.weight(1f), onLesson = { mode = "lesson" }, onGame = { mode = "game" })
+                }
+                finished == null && mode == "game" -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    LockGameHost(Modifier.weight(1f), onBack = { mode = null }) { s ->
+                        done = s
+                        if (extras.isEmpty()) {
+                            unlocked = true
+                            onLessonDone()
+                        }
+                    }
+                }
                 finished == null -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     val courseLesson = remember { CourseRepository(context).progress().next }
@@ -224,6 +253,93 @@ private fun LockScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LockChoice(modifier: Modifier, onLesson: () -> Unit, onGame: () -> Unit) {
+    val context = LocalContext.current
+    val next = remember {
+        val repo = CourseRepository(context)
+        repo.progress().next?.let { l -> repo.units.firstOrNull { l in it.lessons }?.let { u -> "${u.emoji} ${u.title} · ${l.title}" } }
+    }
+    Column(
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text("Bugungi vazifani tanlang", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Card(onClick = onLesson, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("📘 Kurs darsi", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Navbatdagi: ${next ?: "takrorlash darsi"}", style = MaterialTheme.typography.bodyMedium)
+                Text("Yangi soʻz va qoidalar — eng foydali tanlov (5–10 daqiqa).", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Card(onClick = onGame, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("🎮 Mini oʻyin", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    "Bitta oʻyinda kamida ${LockGame.TARGET} ball toʻplang (aniqlik ${(LockGame.MIN_ACCURACY * 100).toInt()}%+). " +
+                        "Oʻrgangan soʻzlaringizni mustahkamlaydi (1–1,5 daqiqa, urinishlar cheklanmagan).",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+    }
+}
+
+/** Qulfdagi mini oʻyin: oʻyinni tanlash → oʻynash → shart bajarilsa natija, aks holda qayta urinish. */
+@Composable
+private fun LockGameHost(modifier: Modifier, onBack: () -> Unit, onPassed: (LessonOutcome) -> Unit) {
+    val context = LocalContext.current
+    val speaker = remember { Speaker(context) }
+    DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
+    var game by remember { mutableStateOf<MiniGame?>(null) }
+    var round by remember { mutableIntStateOf(0) }
+    var failed by remember { mutableStateOf<String?>(null) }
+    val g = game
+    if (g != null) {
+        key(g, round) {
+            GamePlay(g, speaker, modifier, onQuit = { game = null }) { s ->
+                MiniGameStore(context).record(g, s.score)
+                val reward = GameStore(context).award(Xp.game(s.correct), mapOf("games" to 1), mapOf("best_combo" to s.bestCombo))
+                if (LockGame.passed(s.score, s.accuracy)) {
+                    onPassed(
+                        LessonOutcome(
+                            s.accuracy, null, reward,
+                            "${g.emoji} ${g.title}: ${s.score} ball (kerak edi: ${LockGame.TARGET}) · ✅ ${s.correct} · ❌ ${s.wrong}",
+                            false,
+                        ),
+                    )
+                } else {
+                    failed = "${g.emoji} ${g.title}: ${s.score} ball. " + LockGame.verdict(s.score, s.accuracy)
+                    game = null
+                }
+            }
+        }
+        return
+    }
+    Column(
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onBack) { Text("← Tanlovga") }
+            Text("🎮 Oʻyinni tanlang", style = MaterialTheme.typography.titleMedium)
+        }
+        Text("Maqsad: ${LockGame.TARGET} ball. Ketma-ket toʻgʻri javoblar kombo bonus beradi.", style = MaterialTheme.typography.bodyMedium)
+        failed?.let {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer), modifier = Modifier.fillMaxWidth()) {
+                Text("$it. Yana urinib koʻring!", modifier = Modifier.padding(14.dp))
+            }
+        }
+        for (m in MiniGame.entries) {
+            OutlinedButton(
+                onClick = { failed = null; game = m; round++ },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) { Text("${m.emoji}  ${m.title} · ${m.seconds} s") }
+        }
+    }
+}
+
 @Composable
 private fun LockHeader(onCall: () -> Unit, onEmergency: () -> Unit) {
     val context = LocalContext.current
@@ -234,7 +350,7 @@ private fun LockHeader(onCall: () -> Unit, onEmergency: () -> Unit) {
                 Icon(Icons.Filled.Lock, contentDescription = null)
                 Column(Modifier.weight(1f)) {
                     Text("Telefon qulflangan", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-                    Text("Darsni tugating — telefon ochiladi", style = MaterialTheme.typography.bodySmall)
+                    Text("Vazifani bajaring — telefon ochiladi", style = MaterialTheme.typography.bodySmall)
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {

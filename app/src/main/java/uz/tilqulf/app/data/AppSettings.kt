@@ -47,6 +47,11 @@ class AppSettings(context: Context) {
         get() = sp.getBoolean("reading_in_lock", false)
         set(v) { sp.edit().putBoolean("reading_in_lock", v).apply() }
 
+    /** Qulf ekranida dars oʻrniga mini oʻyin tanlash imkoni (150+ ball toʻplash kerak). */
+    var gameInLock: Boolean
+        get() = sp.getBoolean("game_in_lock", true)
+        set(v) { sp.edit().putBoolean("game_in_lock", v).apply() }
+
     /** Qulf ochilishidan oldin bitta Listening boʻlimi ham talab qilinadi. */
     var listeningInLock: Boolean
         get() = sp.getBoolean("listening_in_lock", false)

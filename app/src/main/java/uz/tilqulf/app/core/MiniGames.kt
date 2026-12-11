@@ -170,3 +170,18 @@ object TrueFalseGen {
 
 /** Oʻyin natijasi uchun XP: 10 + har toʻgʻri javobga 2, koʻpi bilan 60. */
 fun Xp.game(correct: Int): Int = minOf(60, 10 + 2 * correct)
+
+/** Qulfni mini oʻyin bilan ochish sharti: yetarli ball va tasodifiy bosishlarga qarshi aniqlik. */
+object LockGame {
+    const val TARGET = 150
+    const val MIN_ACCURACY = 0.6f
+
+    fun passed(score: Int, accuracy: Float): Boolean = score >= TARGET && accuracy >= MIN_ACCURACY
+
+    /** Natija haqida qisqa izoh (nega oʻtmadi). */
+    fun verdict(score: Int, accuracy: Float): String = when {
+        passed(score, accuracy) -> "✅ Shart bajarildi"
+        score < TARGET -> "Yana ${TARGET - score} ball yetmadi"
+        else -> "Aniqlik ${(accuracy * 100).toInt()}% — kamida ${(MIN_ACCURACY * 100).toInt()}% kerak"
+    }
+}

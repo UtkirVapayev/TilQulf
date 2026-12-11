@@ -144,7 +144,7 @@ private fun GameList(store: MiniGameStore, modifier: Modifier, onBack: () -> Uni
 }
 
 @Composable
-private fun GamePlay(game: MiniGame, speaker: Speaker, modifier: Modifier, onQuit: () -> Unit, onFinish: (ScoreKeeper) -> Unit) {
+internal fun GamePlay(game: MiniGame, speaker: Speaker, modifier: Modifier, onQuit: () -> Unit, onFinish: (ScoreKeeper) -> Unit) {
     val context = LocalContext.current
     val random = remember { Random(System.nanoTime()) }
     val pool = remember {

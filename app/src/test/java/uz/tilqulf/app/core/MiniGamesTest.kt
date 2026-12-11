@@ -102,4 +102,21 @@ class MiniGamesTest {
         assertTrue(f.all { it.sentence != it.correctSentence })
         assertTrue(t.all { it.sentence == it.correctSentence })
     }
+
+    @Test
+    fun lockGameThreshold() {
+        // 9 ta ketma-ket toʻgʻri javob: 10+12+…+26 = 162 ball — maqsadga yetarli.
+        val k = ScoreKeeper()
+        repeat(9) { k.hit() }
+        assertTrue(k.score >= LockGame.TARGET)
+        assertTrue(LockGame.passed(k.score, k.accuracy))
+        // Koʻp tasodifiy bosish: ball yetarli, lekin aniqlik past.
+        val spam = ScoreKeeper()
+        repeat(15) { spam.hit(); spam.miss() }
+        assertTrue(spam.score >= LockGame.TARGET)
+        assertTrue(!LockGame.passed(spam.score, 0.5f))
+        assertTrue(LockGame.verdict(100, 0.9f).contains("50"))
+        assertTrue(LockGame.verdict(200, 0.4f).contains("60%"))
+        assertTrue(!LockGame.passed(LockGame.TARGET - 1, 1f))
+    }
 }
