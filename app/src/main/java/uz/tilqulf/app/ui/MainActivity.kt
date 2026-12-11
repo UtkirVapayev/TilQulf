@@ -50,6 +50,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -74,6 +75,7 @@ import androidx.core.content.ContextCompat
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.core.TimeUtil
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.data.Stats
 import uz.tilqulf.app.data.WordRepository
 import uz.tilqulf.app.lock.AdminReceiver
@@ -103,8 +105,16 @@ class MainActivity : ComponentActivity() {
 private fun MainScreen(tick: Int) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var practicing by rememberSaveable { mutableStateOf(false) }
+    // null = yopiq, "" = matnlar roʻyxati, aks holda ochiq matn id si.
+    var reading by rememberSaveable { mutableStateOf<String?>(null) }
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
+    } else if (reading != null) {
+        ReadingHost(
+            passageId = reading!!,
+            onSelect = { reading = it },
+            onExit = { reading = null },
+        )
     } else {
         Scaffold(
             bottomBar = {
@@ -126,7 +136,7 @@ private fun MainScreen(tick: Int) {
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
                 when (tab) {
-                    0 -> HomeTab(tick, onPractice = { practicing = true })
+                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" })
                     1 -> ScheduleTab()
                     else -> SetupTab(tick)
                 }
@@ -160,6 +170,21 @@ private fun PracticeScreen(onExit: () -> Unit) {
 }
 
 @Composable
+private fun ReadingHost(passageId: String, onSelect: (String) -> Unit, onExit: () -> Unit) {
+    val context = LocalContext.current
+    val passage = remember(passageId) { ReadingRepository(context).passages.firstOrNull { it.id == passageId } }
+    BackHandler { if (passage != null) onSelect("") else onExit() }
+    Scaffold { pad ->
+        val m = Modifier.padding(pad).fillMaxSize().imePadding()
+        if (passage == null) {
+            ReadingListScreen(modifier = m, onBack = onExit, onOpen = { onSelect(it.id) })
+        } else {
+            ReadingScreen(passage, "Roʻyxatga qaytish", modifier = m) { onSelect("") }
+        }
+    }
+}
+
+@Composable
 private fun StatCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
     Card(modifier) {
         Column(Modifier.padding(16.dp)) {
@@ -180,7 +205,7 @@ private fun nextLockText(settings: AppSettings): String {
 }
 
 @Composable
-private fun HomeTab(tick: Int, onPractice: () -> Unit) {
+private fun HomeTab(tick: Int, onPractice: () -> Unit, onReading: () -> Unit) {
     val context = LocalContext.current
     val summary = remember(tick) { WordRepository(context).summary() }
     val stats = remember(tick) { Stats(context) }
@@ -216,6 +241,9 @@ private fun HomeTab(tick: Int, onPractice: () -> Unit) {
         Button(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
             Text("▶  Hozir mashq qilish")
         }
+        FilledTonalButton(onClick = onReading, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text("📖  IELTS Reading mashqi")
+        }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -243,6 +271,7 @@ private fun ScheduleTab() {
     var skipRecent by remember { mutableIntStateOf(settings.skipIfRecentMinutes) }
     var pin by remember { mutableStateOf(settings.pin) }
     var topics by remember { mutableStateOf(settings.topics) }
+    var readingInLock by remember { mutableStateOf(settings.readingInLock) }
     val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
 
@@ -261,6 +290,21 @@ private fun ScheduleTab() {
                     enabled = it
                     settings.lockEnabled = it
                     reschedule()
+                })
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Qulfda Reading ham", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Lugʻat darsidan keyin bitta IELTS Reading matni bajarilmaguncha telefon ochilmaydi (~12 daqiqa qoʻshiladi)",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(checked = readingInLock, onCheckedChange = {
+                    readingInLock = it
+                    settings.readingInLock = it
                 })
             }
         }

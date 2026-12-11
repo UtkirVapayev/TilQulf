@@ -8,6 +8,7 @@ Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xarita
 ## Imkoniyatlar
 - 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, bo‘sh joyni to‘ldirish (IELTS uslubi), gap tuzish, gapirish.
 - FSRS oraliqli takrorlash (Anki’dagi zamonaviy algoritm), chastotali lug‘at (1086 ta so‘z/ibora, 17 mavzu, jumladan to‘liq IELTS Academic Word List, kollokatsiyalar, so‘z oilalari, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
+- IELTS Reading: 6 ta akademik matn, T/F/NG, Multiple Choice, Matching Headings, Sentence Completion; taymer, taxminiy band, oʻzbekcha izohlar; ixtiyoriy ravishda qulfga ulanadi.
 - Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
 - Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
 - Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.

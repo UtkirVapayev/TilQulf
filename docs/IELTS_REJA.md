@@ -33,10 +33,12 @@ shuning uchun ilova faqat lug‘at emas — 4 modulli tizimga aylanadi.
 SM-2 o‘rniga FSRS-4.5 (90% eslash maqsadi). Eski progress avtomatik ko‘chiriladi.
 Keyingi qadam: shaxsiy tarixingiz bo‘yicha parametrlarni moslash (optimizer).
 
-### C. Reading moduli
-- Qisqa akademik matnlar (asl, ilova uchun yozilgan) + savol turlari: True/False/Not Given,
-  Matching Headings, Sentence Completion, Multiple Choice.
-- Vaqt bilan ishlash (60 daqiqa / 40 savol ritmi), skimming/scanning mashqlari.
+### C. Reading moduli ✅ (0.6.0)
+- [x] 6 ta asl akademik matn (B2–C1), har birida 13 savol: True/False/Not Given,
+  Multiple Choice, Matching Headings (chalgʻituvchi sarlavhalar bilan), Sentence Completion (≤2 soʻz).
+- [x] Taymer, ball, taxminiy band (40 ballik jadval), har savolga oʻzbekcha izoh, 🔊 xatboshini tinglash.
+- [x] Ixtiyoriy: qulf ochilishi uchun lugʻatdan keyin Reading matni ham talab qilinadi.
+- [ ] Matnlar sonini 30+ ga yetkazish; Matching Information, Summary Completion turlari; 3 matnli toʻliq 60 daqiqalik test.
 
 ### D. Listening moduli
 - TTS asosidagi dialog va ma’ruzalar (4 bo‘lim tuzilmasi), Form/Note completion, tezlikni oshirish.

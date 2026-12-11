@@ -43,6 +43,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import uz.tilqulf.app.core.LessonSession
 import uz.tilqulf.app.data.AppSettings
+import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.lock.AdminReceiver
 import uz.tilqulf.app.lock.LockManager
 import java.text.SimpleDateFormat
@@ -153,19 +154,41 @@ private fun LockScreen(
     onEmergencyUnlocked: () -> Unit,
     onCall: () -> Unit,
 ) {
+    val context = LocalContext.current
+    // Reading talab qilinsa, qulf faqat matn ham bajarilgach ochiladi.
+    val passage = remember {
+        if (AppSettings(context).readingInLock) ReadingRepository(context).next() else null
+    }
     var done by remember { mutableStateOf<LessonSession?>(null) }
+    var readingStage by remember { mutableStateOf(false) }
+    var unlocked by remember { mutableStateOf(false) }
     var showEmergency by remember { mutableStateOf(false) }
     Scaffold { pad ->
         Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
             val finished = done
-            if (finished == null) {
-                LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
-                LessonHost(modifier = Modifier.weight(1f)) { s ->
-                    done = s
-                    onLessonDone()
+            when {
+                finished == null -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    LessonHost(modifier = Modifier.weight(1f)) { s ->
+                        done = s
+                        if (passage == null) {
+                            unlocked = true
+                            onLessonDone()
+                        }
+                    }
                 }
-            } else {
-                ResultView(finished, "📱 Telefonni ochish", onClose)
+                passage != null && readingStage -> {
+                    if (!unlocked) LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    ReadingScreen(passage, "📱 Telefonni ochish", modifier = Modifier.weight(1f)) {
+                        if (!unlocked) {
+                            unlocked = true
+                            onLessonDone()
+                        }
+                        onClose()
+                    }
+                }
+                passage != null -> ResultView(finished, "📖 Davom etish: Reading") { readingStage = true }
+                else -> ResultView(finished, "📱 Telefonni ochish", onClose)
             }
         }
     }

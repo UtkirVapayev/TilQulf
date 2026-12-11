@@ -42,6 +42,11 @@ class AppSettings(context: Context) {
             .ifEmpty { Topics.keys }
         set(v) { sp.edit().putStringSet("topics", v).apply() }
 
+    /** Qulf ochilishidan oldin lugʻat darsidan keyin bitta Reading matni ham talab qilinadi. */
+    var readingInLock: Boolean
+        get() = sp.getBoolean("reading_in_lock", false)
+        set(v) { sp.edit().putBoolean("reading_in_lock", v).apply() }
+
     var scheduledCodes: Set<String>
         get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()
         set(v) { sp.edit().putStringSet("scheduled_codes", v).apply() }

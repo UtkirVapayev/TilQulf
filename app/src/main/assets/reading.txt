@@ -1,0 +1,173 @@
+# TilQulf — IELTS uslubidagi Reading matnlari (ilova uchun yozilgan asl matnlar).
+# Format:
+#   === id
+#   title: / level: / topic: / minutes:
+#   [A] xatboshi matni ...
+#   ---
+#   TFNG | tasdiq | TRUE/FALSE/NOT GIVEN | izoh
+#   MCQ | savol | variant1 ;; variant2 ;; variant3 ;; variant4 | toʻgʻri raqam (1–4) | izoh
+#   HEADING | xatboshi | sarlavha | izoh
+#   HEADX | chalgʻituvchi sarlavha
+#   GAP | ____ bor gap | javob1 / javob2 | izoh
+
+=== silk-road
+title: The Silk Road: More Than Silk
+level: B2
+topic: Tarix
+minutes: 12
+[A] For more than 1,500 years, a network of trade routes connected China with the Mediterranean world. Historians call this network the Silk Road, although the name was only created in 1877 by a German geographer, Ferdinand von Richthofen. In reality, there was never a single road. Merchants used many different routes, depending on the season, the political situation and the security of the region.
+[B] Silk was certainly an important commodity, because for centuries only the Chinese knew how to produce it. However, it was far from the only item that travelled along these routes. Spices, glass, horses, paper and precious metals were also exchanged. In fact, very few merchants travelled the whole distance. Most goods passed through the hands of many traders, and their price increased at every stage.
+[C] Cities in Central Asia played a crucial role in this system. Samarkand and Bukhara grew rich because they were located at the point where several routes met. Caravans could rest there, exchange goods and obtain fresh supplies. These cities also became centres of science and culture, attracting scholars from many countries.
+[D] Perhaps the most significant impact of the Silk Road was not economic. Ideas, religions and technologies moved together with goods. Paper-making, for instance, spread from China to the Islamic world and later to Europe. Unfortunately, diseases travelled as well: many historians believe that the plague reached Europe in the fourteenth century via trade routes.
+[E] The importance of the overland routes began to decline in the fifteenth and sixteenth centuries. As ships became larger and safer, sea transport was cheaper and faster. Today, however, the idea of the Silk Road has returned, as countries invest in new railways and roads to link Asia and Europe once again.
+---
+TFNG | The name "Silk Road" was used by the merchants who travelled on it. | FALSE | A xatboshi: nomni 1877-yilda nemis geografi oʻylab topgan — savdogarlar bu nomni ishlatmagan.
+TFNG | Most merchants travelled from China all the way to the Mediterranean. | FALSE | B xatboshi: "very few merchants travelled the whole distance" — juda kam savdogar butun yoʻlni bosib oʻtgan.
+TFNG | Samarkand was larger than Bukhara during the period of the Silk Road. | NOT GIVEN | C xatboshida ikkala shahar boyigani aytilgan, lekin qaysi biri kattaroq ekani haqida maʼlumot yoʻq.
+TFNG | Paper-making reached the Islamic world before it reached Europe. | TRUE | D xatboshi: "from China to the Islamic world and later to Europe".
+MCQ | According to paragraph B, why did the price of goods increase? | Silk was difficult to produce ;; Goods were sold by many different traders along the way ;; Merchants paid high taxes in each city ;; The routes changed with the seasons | 2 | B xatboshi: "Most goods passed through the hands of many traders, and their price increased at every stage."
+MCQ | What caused the decline of the overland routes? | Wars in Central Asia ;; The spread of disease ;; Improvements in sea transport ;; The end of silk production in China | 3 | E xatboshi: kemalar kattalashib, xavfsizroq boʻlgach, dengiz yoʻli arzonroq va tezroq boʻldi.
+HEADING | A | A name that does not match reality | A: nom keyinroq berilgan va aslida yagona "yoʻl" boʻlmagan.
+HEADING | B | Much more than one product | B: ipakdan tashqari ziravorlar, shisha, otlar, qogʻoz va boshqalar.
+HEADING | C | Wealthy meeting points | C: Samarqand va Buxoro yoʻllar kesishgan joyda boyigan.
+HEADING | D | Exchange that went beyond trade | D: gʻoyalar, dinlar, texnologiyalar (va kasalliklar) ham tarqalgan.
+HEADING | E | Decline and revival | E: yoʻllar inqirozga uchragan, bugun esa gʻoya qayta tiklanmoqda.
+HEADX | The dangers faced by caravans
+HEADX | How silk is produced
+GAP | Central Asian cities also became centres of science and _____. | culture | C xatboshi: "centres of science and culture".
+GAP | Countries are now investing in new railways and _____ to link Asia and Europe. | roads | E xatboshi: "invest in new railways and roads".
+
+=== sleep-memory
+title: Sleep and Memory
+level: B2
+topic: Sogʻliq va fan
+minutes: 12
+[A] Most adults need between seven and nine hours of sleep a night, yet surveys indicate that a considerable proportion of people regularly sleep less than six. For a long time, sleep was seen as a passive state in which the brain simply rested. Research over the last few decades has shown that this assumption was wrong.
+[B] During sleep, the brain is extremely active. One of its key functions at night is to process information collected during the day. Scientists have found that new memories are first stored in a small area of the brain called the hippocampus. During deep sleep, these memories are gradually transferred to other areas, where they can be retained for a long period.
+[C] In one well-known experiment, two groups of students learned a list of words in the evening. The first group was allowed to sleep normally, while the second group stayed awake all night. When both groups were tested two days later, the students who had slept remembered approximately 40 percent more words.
+[D] Sleep does not only help us to keep information; it also seems to help us use it creatively. Some studies suggest that people are more likely to find the solution to a difficult problem after a night's sleep. The brain appears to make new connections between pieces of information while we are not consciously thinking about them.
+[E] For students, the implications are clear. Staying up all night before an exam may be the worst possible strategy. Experts recommend regular sleep, short reviews spread over several days and, where possible, a brief afternoon nap of no more than 20 minutes.
+---
+TFNG | Surveys show that most adults sleep less than six hours a night. | FALSE | A xatboshi: "a considerable proportion" — salmoqli qismi, lekin koʻpchiligi emas.
+TFNG | Scientists once believed that the brain did very little during sleep. | TRUE | A xatboshi: uyqu uzoq vaqt "passive state" deb hisoblangan.
+TFNG | The hippocampus is the largest part of the brain. | FALSE | B xatboshi: "a small area of the brain called the hippocampus" — kichik qism.
+TFNG | All the students in the experiment were studying medicine. | NOT GIVEN | C xatboshida talabalarning mutaxassisligi haqida hech narsa aytilmagan.
+MCQ | What was the result of the experiment described in paragraph C? | The students who slept learned the words faster ;; The students who slept remembered more words ;; Both groups remembered the same number of words ;; The students who stayed awake were tested earlier | 2 | C xatboshi: uxlaganlar taxminan 40% koʻproq soʻz eslab qolgan.
+MCQ | Experts recommend an afternoon nap that is | at least one hour long ;; about 40 minutes long ;; no longer than 20 minutes ;; taken just before an exam | 3 | E xatboshi: "a brief afternoon nap of no more than 20 minutes".
+HEADING | A | A mistaken belief | A: uyqu passiv holat degan fikr notoʻgʻri chiqdi.
+HEADING | B | Moving memories to long-term storage | B: xotiralar gippokampdan boshqa qismlarga koʻchiriladi.
+HEADING | C | Evidence from a study | C: talabalar bilan oʻtkazilgan tajriba.
+HEADING | D | Sleep and creative thinking | D: uyqu muammolarni ijodiy hal qilishga yordam beradi.
+HEADING | E | Practical advice for learners | E: talabalar uchun maslahatlar.
+HEADX | The dangers of sleeping pills
+HEADX | Why children need more sleep
+GAP | During deep sleep, new memories are _____ to other areas of the brain. | transferred | B xatboshi: "these memories are gradually transferred to other areas".
+GAP | Experts recommend short reviews spread over _____. | several days | E xatboshi: "short reviews spread over several days".
+
+=== green-cities
+title: Urban Green Spaces
+level: B2
+topic: Atrof-muhit
+minutes: 12
+[A] By 2050, nearly 70 percent of the world's population is expected to live in cities. As urban areas expand, the land available for parks and gardens often becomes smaller. Planners therefore face a difficult choice between building new homes and protecting green areas.
+[B] There is strong evidence that green spaces benefit physical health. People who live near parks tend to walk more and are less likely to be overweight. Trees also improve air quality by removing certain pollutants, and they can reduce the temperature of a street by several degrees on hot summer days.
+[C] The benefits for mental health may be even more significant. A number of studies have found that spending just 20 minutes in a park can reduce stress. Researchers in the Netherlands reported that people living close to green areas were less likely to suffer from depression and anxiety.
+[D] Green spaces also have a social function. Parks are places where neighbours meet, children play and community events are held. In areas where people from different backgrounds live together, such shared spaces can help to build trust.
+[E] However, creating new parks is expensive, and in some cities it has had an unexpected consequence. When a neighbourhood becomes greener and more attractive, property prices may rise, and poorer residents can be forced to move. Experts call this "green gentrification" and argue that cities must plan carefully to ensure that everyone benefits.
+---
+TFNG | By 2050, most people in the world will probably live in cities. | TRUE | A xatboshi: "nearly 70 percent" — bu koʻpchilik.
+TFNG | Trees can lower the temperature of a street. | TRUE | B xatboshi: daraxtlar koʻcha haroratini bir necha darajaga pasaytirishi mumkin.
+TFNG | The study in the Netherlands focused only on elderly people. | NOT GIVEN | C xatboshida tadqiqot ishtirokchilarining yoshi aytilmagan.
+TFNG | New parks always improve life for poorer residents. | FALSE | E xatboshi: narxlar oshib, kambagʻal aholi koʻchib ketishga majbur boʻlishi mumkin.
+MCQ | According to paragraph C, how much time in a park can reduce stress? | five minutes ;; twenty minutes ;; one hour ;; two hours | 2 | C xatboshi: "spending just 20 minutes in a park can reduce stress".
+MCQ | What is "green gentrification"? | Planting trees in poor areas ;; Rising prices forcing poorer people to leave greener areas ;; Building new homes inside parks ;; Using parks for community events | 2 | E xatboshi: hudud koʻkalamzorlashgach narxlar oshadi va kambagʻallar koʻchib ketadi.
+HEADING | A | A conflict over land | A: uy qurish va yashil hududlarni saqlash oʻrtasidagi tanlov.
+HEADING | B | Benefits for the body | B: jismoniy salomatlik uchun foydasi.
+HEADING | C | Benefits for the mind | C: ruhiy salomatlik uchun foydasi.
+HEADING | D | Bringing people together | D: bogʻlarning ijtimoiy vazifasi.
+HEADING | E | A hidden cost | E: kutilmagan salbiy oqibat.
+HEADX | How to design a perfect park
+HEADX | The history of public gardens
+GAP | Trees improve _____ by removing certain pollutants. | air quality | B xatboshi: "Trees also improve air quality by removing certain pollutants".
+GAP | Shared spaces can help to build _____ between people from different backgrounds. | trust | D xatboshi: "such shared spaces can help to build trust".
+
+=== bees
+title: The Decline of Bees
+level: C1
+topic: Tabiat
+minutes: 13
+[A] Bees are among the most important insects on the planet. Around three quarters of the crops grown for food depend, at least partly, on pollination by insects, and bees are the most efficient pollinators. Without them, the production of fruit, vegetables and nuts would fall dramatically.
+[B] Since the early 2000s, beekeepers in North America and Europe have reported unusually high losses. In some years, more than 30 percent of colonies did not survive the winter. Wild bee species, which receive less attention, also appear to be in decline, although reliable data are harder to obtain.
+[C] Scientists have identified several factors behind these losses. Pesticides, particularly a group of chemicals called neonicotinoids, can affect the ability of bees to find their way back to the hive. Parasites and diseases have spread as hives are transported over long distances. In addition, intensive agriculture has reduced the variety of flowers available, leaving bees with a poorer diet.
+[D] Most researchers now believe that no single factor is responsible. Instead, these pressures interact: a bee that is poorly fed is less able to resist disease, and one that is exposed to pesticides may be more vulnerable to parasites.
+[E] Governments have begun to respond. In 2018, the European Union restricted the outdoor use of three neonicotinoids. Farmers are also being encouraged to plant strips of wild flowers along their fields. Individuals can contribute too, by growing a range of flowering plants and avoiding chemical sprays in their gardens.
+---
+TFNG | All crops grown for food depend on pollination by insects. | FALSE | A xatboshi: "around three quarters" — hammasi emas, taxminan toʻrtdan uch qismi.
+TFNG | Reliable information about wild bees is more difficult to collect. | TRUE | B xatboshi: "reliable data are harder to obtain".
+TFNG | Neonicotinoids were first developed in the 1990s. | NOT GIVEN | Matnda neonikotinoidlar qachon yaratilgani aytilmagan.
+TFNG | Researchers agree that pesticides are the only cause of bee losses. | FALSE | D xatboshi: "no single factor is responsible".
+MCQ | According to paragraph C, transporting hives over long distances has | improved the bees' diet ;; spread parasites and diseases ;; reduced the use of pesticides ;; increased the number of flowers | 2 | C xatboshi: "Parasites and diseases have spread as hives are transported over long distances."
+MCQ | The main idea of paragraph D is that | disease is the main problem ;; several factors work together ;; bees can resist pesticides ;; a poor diet is not important | 2 | D xatboshi: omillar bir-biri bilan oʻzaro taʼsirda ("these pressures interact").
+HEADING | A | Why bees matter | A: asalarilarning oziq-ovqat ishlab chiqarishdagi ahamiyati.
+HEADING | B | Worrying losses | B: koloniyalarning katta yoʻqotishlari.
+HEADING | C | Possible causes | C: pestitsidlar, parazitlar va kambagʻal ozuqa.
+HEADING | D | A combination of pressures | D: bitta emas, bir nechta omil birgalikda.
+HEADING | E | Taking action | E: hukumatlar, fermerlar va odamlar nima qilmoqda.
+HEADX | The history of beekeeping
+HEADX | How honey is made
+GAP | In 2018, the European Union _____ the outdoor use of three neonicotinoids. | restricted | E xatboshi: "the European Union restricted the outdoor use of three neonicotinoids".
+GAP | Farmers are encouraged to plant strips of _____ along their fields. | wild flowers / wildflowers | E xatboshi: "strips of wild flowers".
+
+=== remote-work
+title: Working from Home
+level: B2
+topic: Ish
+minutes: 12
+[A] Before 2020, working from home was a privilege enjoyed by a relatively small number of employees. The COVID-19 pandemic changed this almost overnight. Within weeks, millions of office workers around the world were doing their jobs from kitchens, bedrooms and living rooms.
+[B] For many employees, the advantages soon became apparent. They no longer had to spend hours commuting, which saved both time and money. Many also reported that they could concentrate better without the interruptions of a busy office, and that flexible hours made it easier to care for children.
+[C] Yet remote work also has a negative side. Some workers feel isolated and miss the informal conversations that take place in an office. Others find it difficult to separate their professional and private lives, with the result that they work longer hours than before.
+[D] Employers have mixed opinions. Some companies have reduced costs by renting smaller offices. Others worry that it is harder to train new staff and to maintain a strong company culture when people rarely meet face to face.
+[E] As a result, a hybrid model has become common. Employees spend part of the week in the office and part at home. Supporters argue that this approach combines the best of both worlds, although it is still too early to evaluate its long-term effects.
+---
+TFNG | Before 2020, most office workers worked from home. | FALSE | A xatboshi: bu "a relatively small number of employees" uchun imtiyoz edi.
+TFNG | Some people who work from home end up working longer hours. | TRUE | C xatboshi: "they work longer hours than before".
+TFNG | Employees who worked from home received lower salaries. | NOT GIVEN | Maosh oʻzgargani haqida matnda hech narsa yoʻq.
+TFNG | All employers believe that remote work saves money. | FALSE | D xatboshi: "Employers have mixed opinions."
+MCQ | Which advantage of working from home is NOT mentioned in paragraph B? | less time spent travelling ;; better concentration ;; higher salaries ;; easier childcare | 3 | B xatboshida yuqori maosh tilga olinmagan; qolgan uchtasi bor.
+MCQ | Why are some employers worried about remote work? | It is harder to train new staff ;; Offices have become too expensive ;; Workers spend too long commuting ;; The hybrid model is unpopular | 1 | D xatboshi: "it is harder to train new staff".
+HEADING | A | A sudden change | A: pandemiya hammasini bir kechada oʻzgartirdi.
+HEADING | B | Clear benefits for workers | B: xodimlar uchun afzalliklar.
+HEADING | C | The downside for employees | C: yolgʻizlik va uzoqroq ish soatlari.
+HEADING | D | The employers' point of view | D: ish beruvchilarning turli fikrlari.
+HEADING | E | A compromise solution | E: gibrid model.
+HEADX | Technology that makes remote work possible
+HEADX | The future of online education
+GAP | Some workers miss the _____ conversations that take place in an office. | informal | C xatboshi: "miss the informal conversations".
+GAP | In the hybrid model, employees spend part of the week in the _____. | office | E xatboshi: "part of the week in the office and part at home".
+
+=== language-age
+title: Learning a Second Language: Is Earlier Always Better?
+level: C1
+topic: Taʼlim
+minutes: 13
+[A] It is widely believed that children learn foreign languages more easily than adults. Parents often hurry to enrol their children in language classes, and many governments have introduced English into primary schools. But is the popular view supported by research?
+[B] In some respects, it is. Children who are exposed to a second language at a very young age, especially through living in a country where it is spoken, usually achieve a native-like accent. Adults, by contrast, rarely lose their foreign accent completely, even after decades abroad.
+[C] However, the picture is more complex in classroom settings. Several studies comparing learners who began English at different ages found that older beginners made faster progress at first. Their greater cognitive maturity allowed them to understand grammar rules and to use learning strategies more effectively.
+[D] What seems to matter most is not the age at which learning begins but the amount and quality of exposure. A child who has two short lessons a week may learn less in five years than a motivated adult who reads, listens and speaks the language every day.
+[E] For adult learners, this is encouraging news. Although they may never sound exactly like native speakers, they can reach a very high level of proficiency. Regular practice, a focus on meaningful communication and strong motivation appear to be far more important than an early start.
+---
+TFNG | Many governments have introduced English into primary schools. | TRUE | A xatboshi: "many governments have introduced English into primary schools".
+TFNG | Adults who live abroad for decades usually lose their foreign accent. | FALSE | B xatboshi: "Adults ... rarely lose their foreign accent completely".
+TFNG | In classrooms, older beginners made faster progress at first. | TRUE | C xatboshi: "older beginners made faster progress at first".
+TFNG | Children learn new vocabulary faster than adults. | NOT GIVEN | Matnda soʻz boyligini oʻrganish tezligi solishtirilmagan.
+MCQ | According to the writer, what matters most in learning a language? | the age at which learning begins ;; the amount and quality of exposure ;; the number of lessons per week ;; the type of school | 2 | D xatboshi: "the amount and quality of exposure".
+MCQ | What is the writer's main message for adult learners? | They cannot reach a high level ;; They should focus mainly on their accent ;; They can reach high proficiency with regular practice ;; They should have started in primary school | 3 | E xatboshi: kattalar ham muntazam mashq bilan juda yuqori darajaga erisha oladi.
+HEADING | A | Questioning a popular belief | A: "bolalar osonroq oʻrganadi" degan fikr shubha ostiga olinadi.
+HEADING | B | Where children have an advantage | B: talaffuzda bolalar ustun.
+HEADING | C | Older learners in the classroom | C: sinfda kattaroq yoshdagilar tezroq oʻsadi.
+HEADING | D | Exposure matters more than age | D: yosh emas, til bilan muloqot miqdori va sifati muhim.
+HEADING | E | Good news for adults | E: kattalar uchun daldali xulosa.
+HEADX | The best age to learn grammar
+HEADX | Why accents are impossible to change
+GAP | Older learners benefit from their greater cognitive _____. | maturity | C xatboshi: "Their greater cognitive maturity".
+GAP | Young children who live in a country where the language is spoken usually achieve a native-like _____. | accent | B xatboshi: "usually achieve a native-like accent".
