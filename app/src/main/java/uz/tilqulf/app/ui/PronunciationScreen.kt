@@ -170,9 +170,33 @@ private fun award(context: android.content.Context, correct: Int, total: Int): R
     return GameStore(context).award(Xp.quiz(correct, total), mapOf("pron" to 1))
 }
 
+/** Qulf ekrani uchun: bitta minimal juftlar toʻplami — tushuntirish → eshitish testi → natija ([doneLabel]). */
+@Composable
+internal fun LockPron(set: MinimalSet, doneLabel: String, modifier: Modifier, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val repo = remember { PronRepository(context) }
+    val speaker = remember { Speaker(context) }
+    val listener = remember { SpeechListener(context) }
+    DisposableEffect(Unit) {
+        onDispose {
+            speaker.shutdown()
+            listener.destroy()
+        }
+    }
+    PairsScreen(set, repo, speaker, listener, modifier, onDone, lockLabel = doneLabel)
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PairsScreen(set: MinimalSet, repo: PronRepository, speaker: Speaker, listener: SpeechListener, modifier: Modifier, onBack: () -> Unit) {
+private fun PairsScreen(
+    set: MinimalSet,
+    repo: PronRepository,
+    speaker: Speaker,
+    listener: SpeechListener,
+    modifier: Modifier,
+    onBack: () -> Unit,
+    lockLabel: String? = null,
+) {
     val context = LocalContext.current
     var stage by remember { mutableIntStateOf(0) } // 0 — tushuntirish, 1 — eshitish testi, 2 — natija, 3 — gapirish
     val questions = remember { MinimalPairQuiz.questions(set, Random(System.nanoTime())) }
@@ -181,7 +205,11 @@ private fun PairsScreen(set: MinimalSet, repo: PronRepository, speaker: Speaker,
     var picked by remember { mutableStateOf<String?>(null) }
     var reward by remember { mutableStateOf<Reward?>(null) }
     Column(modifier) {
-        TopBar("👂 ${set.title}", onBack)
+        if (lockLabel == null) {
+            TopBar("👂 ${set.title}", onBack)
+        } else {
+            Text("👂 ${set.title}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -205,7 +233,9 @@ private fun PairsScreen(set: MinimalSet, repo: PronRepository, speaker: Speaker,
                         }
                     }
                     Button(onClick = { stage = 1 }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("▶ Eshitish testi (${questions.size} savol)") }
-                    OutlinedButton(onClick = { stage = 3 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("🎤 Gapirish mashqi") }
+                    if (lockLabel == null) {
+                        OutlinedButton(onClick = { stage = 3 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("🎤 Gapirish mashqi") }
+                    }
                 }
                 1 -> {
                     val q = questions[index]
@@ -264,8 +294,12 @@ private fun PairsScreen(set: MinimalSet, repo: PronRepository, speaker: Speaker,
                         if (correct * 100 / questions.size >= 85) "Ajoyib! Bu farqni yaxshi eshityapsiz." else "Bu farq hali qiyin — tushuntirishni qayta oʻqib, juftlarni yana tinglang.",
                     )
                     RewardCard(reward)
-                    Button(onClick = { stage = 3 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("🎤 Endi oʻzingiz ayting") }
-                    OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("🗣️ Talaffuz menyusi") }
+                    if (lockLabel != null) {
+                        Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(lockLabel) }
+                    } else {
+                        Button(onClick = { stage = 3 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("🎤 Endi oʻzingiz ayting") }
+                        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("🗣️ Talaffuz menyusi") }
+                    }
                 }
                 else -> PairSpeaking(set, speaker, listener)
             }

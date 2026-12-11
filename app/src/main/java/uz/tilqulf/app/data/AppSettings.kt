@@ -42,10 +42,10 @@ class AppSettings(context: Context) {
             .ifEmpty { Topics.keys }
         set(v) { sp.edit().putStringSet("topics", v).apply() }
 
-    /** Qulf ochilishidan oldin lugʻat darsidan keyin bitta Reading matni ham talab qilinadi. */
-    var readingInLock: Boolean
-        get() = sp.getBoolean("reading_in_lock", false)
-        set(v) { sp.edit().putBoolean("reading_in_lock", v).apply() }
+    /** Qulf ochilishidan oldin darsdan keyin bitta hikoya (oʻqish + savollar) ham talab qilinadi. */
+    var storyInLock: Boolean
+        get() = sp.getBoolean("story_in_lock", false)
+        set(v) { sp.edit().putBoolean("story_in_lock", v).apply() }
 
     /** Qulf ekranida dars oʻrniga mini oʻyin tanlash imkoni (150+ ball toʻplash kerak). */
     var gameInLock: Boolean
@@ -62,10 +62,10 @@ class AppSettings(context: Context) {
         get() = sp.getInt("game_streak", 0)
         set(v) { sp.edit().putInt("game_streak", v).apply() }
 
-    /** Qulf ochilishidan oldin bitta Listening boʻlimi ham talab qilinadi. */
-    var listeningInLock: Boolean
-        get() = sp.getBoolean("listening_in_lock", false)
-        set(v) { sp.edit().putBoolean("listening_in_lock", v).apply() }
+    /** Qulf ochilishidan oldin bitta talaffuz mashqi (minimal juftlar eshitish testi) ham talab qilinadi. */
+    var pronInLock: Boolean
+        get() = sp.getBoolean("pron_in_lock", false)
+        set(v) { sp.edit().putBoolean("pron_in_lock", v).apply() }
 
     /** Writing/Speaking baholash uchun Claude API kaliti (faqat shu telefonda saqlanadi). */
     var apiKey: String

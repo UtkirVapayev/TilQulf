@@ -107,19 +107,39 @@ private fun StoryList(repo: StoryRepository, refresh: Int, modifier: Modifier, o
     }
 }
 
+/** Qulf ekrani uchun: bitta hikoya — oʻqish va savollar; chiqish tugmasi yoʻq, oxirida [doneLabel]. */
 @Composable
-private fun StoryHost(story: Story, repo: StoryRepository, modifier: Modifier, onClose: () -> Unit) {
+internal fun LockStory(story: Story, doneLabel: String, modifier: Modifier, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val repo = remember { StoryRepository(context) }
+    StoryHost(story, repo, modifier, onClose = onDone, lockLabel = doneLabel)
+}
+
+@Composable
+private fun StoryHost(story: Story, repo: StoryRepository, modifier: Modifier, onClose: () -> Unit, lockLabel: String? = null) {
     val context = LocalContext.current
     val speaker = remember { Speaker(context) }
     DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
     var stage by rememberSaveable(story.id) { mutableIntStateOf(0) } // 0 — oʻqish, 1 — savollar
-    BackHandler { if (stage == 1) stage = 0 else onClose() }
+    if (lockLabel == null) {
+        BackHandler { if (stage == 1) stage = 0 else onClose() }
+    } else {
+        BackHandler(enabled = stage == 1) { stage = 0 }
+    }
     Column(modifier) {
-        ScreenHeader("${story.emoji} ${story.title}", onBack = onClose, close = true)
+        if (lockLabel == null) {
+            ScreenHeader("${story.emoji} ${story.title}", onBack = onClose, close = true)
+        } else {
+            Text(
+                "${story.emoji} ${story.title}",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
         if (stage == 0) {
             StoryReader(story, repo, speaker, Modifier.weight(1f)) { stage = 1 }
         } else {
-            StoryQuiz(story, repo, Modifier.weight(1f), onReread = { stage = 0 }, onDone = onClose)
+            StoryQuiz(story, repo, Modifier.weight(1f), onReread = { stage = 0 }, onDone = onClose, doneLabel = lockLabel ?: "📚 Hikoyalar roʻyxati")
         }
     }
 }
@@ -208,7 +228,7 @@ private fun StoryReader(story: Story, repo: StoryRepository, speaker: Speaker, m
 }
 
 @Composable
-private fun StoryQuiz(story: Story, repo: StoryRepository, modifier: Modifier, onReread: () -> Unit, onDone: () -> Unit) {
+private fun StoryQuiz(story: Story, repo: StoryRepository, modifier: Modifier, onReread: () -> Unit, onDone: () -> Unit, doneLabel: String) {
     val context = LocalContext.current
     val answers = remember { mutableStateMapOf<Int, String>() }
     var checked by remember { mutableStateOf(false) }
@@ -274,7 +294,7 @@ private fun StoryQuiz(story: Story, repo: StoryRepository, modifier: Modifier, o
                 )
             }
             RewardCard(reward)
-            Button(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("📚 Hikoyalar roʻyxati") }
+            Button(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(doneLabel) }
         }
     }
 }

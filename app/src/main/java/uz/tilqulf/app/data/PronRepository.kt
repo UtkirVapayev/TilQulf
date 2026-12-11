@@ -19,6 +19,9 @@ class PronRepository(context: Context) {
 
     fun best(id: String): Int? = if (sp.contains("best:$id")) sp.getInt("best:$id", 0) else null
 
+    /** Qulf uchun navbatdagi juftlar toʻplami: avval bajarilmaganlar, keyin eng past natijali. */
+    fun next(): MinimalSet? = book.sets.firstOrNull { best(it.id) == null } ?: book.sets.minByOrNull { best(it.id) ?: 0 }
+
     fun record(id: String, percent: Int) {
         if (percent > (best(id) ?: -1)) sp.edit().putInt("best:$id", percent).apply()
     }

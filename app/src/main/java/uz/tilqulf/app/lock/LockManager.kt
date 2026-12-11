@@ -43,7 +43,7 @@ object LockManager {
     fun lock(ctx: Context) {
         sp(ctx).edit().putBoolean("locked", true).putLong("started_at", System.currentTimeMillis()).apply()
         showLockNotification(ctx)
-        launchLockScreen(ctx)
+        launchLockScreen(ctx, wake = true)
     }
 
     fun unlock(ctx: Context, completed: Boolean) {
@@ -73,9 +73,14 @@ object LockManager {
         unlock(ctx, completed = false)
     }
 
-    fun launchLockScreen(ctx: Context) {
+    /**
+     * Qulf ekranini ochadi. [wake] = true faqat rejalashtirilgan qulf vaqtida: ekranni yoqadi.
+     * Boshqa hollarda (masalan, boshqa ilovadan qaytarish) ekran yoqilmaydi — quvvat tugmasi ishlaydi.
+     */
+    fun launchLockScreen(ctx: Context, wake: Boolean = false) {
         val i = Intent(ctx, LockActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(LockActivity.EXTRA_WAKE, wake)
         try {
             ctx.startActivity(i)
         } catch (_: Exception) {

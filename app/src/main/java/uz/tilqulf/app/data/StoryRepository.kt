@@ -24,6 +24,10 @@ class StoryRepository(context: Context) {
     /** Eng yaxshi natija (toʻgʻri javoblar soni) yoki null — hali oʻqilmagan. */
     fun best(id: String): Int? = if (sp.contains("best:$id")) sp.getInt("best:$id", 0) else null
 
+    /** Qulf uchun navbatdagi hikoya: avval oʻqilmaganlar (oson darajadan), keyin eng past natijali. */
+    fun next(): Story? = book.stories.firstOrNull { best(it.id) == null }
+        ?: book.stories.minByOrNull { (best(it.id) ?: 0).toFloat() / it.questions.size.coerceAtLeast(1) }
+
     fun record(id: String, correct: Int) {
         if (correct > (best(id) ?: -1)) sp.edit().putInt("best:$id", correct).apply()
     }

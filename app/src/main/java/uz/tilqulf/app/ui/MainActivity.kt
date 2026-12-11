@@ -622,8 +622,8 @@ private fun ScheduleTab() {
     var skipRecent by remember { mutableIntStateOf(settings.skipIfRecentMinutes) }
     var pin by remember { mutableStateOf(settings.pin) }
     var topics by remember { mutableStateOf(settings.topics) }
-    var readingInLock by remember { mutableStateOf(settings.readingInLock) }
-    var listeningInLock by remember { mutableStateOf(settings.listeningInLock) }
+    var storyInLock by remember { mutableStateOf(settings.storyInLock) }
+    var pronInLock by remember { mutableStateOf(settings.pronInLock) }
     var gameInLock by remember { mutableStateOf(settings.gameInLock) }
     var gameLimit by remember { mutableIntStateOf(settings.gameStreakLimit) }
     val game = remember { GameStore(context) }
@@ -652,30 +652,30 @@ private fun ScheduleTab() {
         Card(Modifier.fillMaxWidth()) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Qulfda Reading ham", style = MaterialTheme.typography.titleMedium)
+                    Text("Qulfda Hikoya ham", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Lugʻat darsidan keyin bitta IELTS Reading matni bajarilmaguncha telefon ochilmaydi (~12 daqiqa qoʻshiladi)",
+                        "Darsdan keyin bitta hikoyani oʻqib, tushunish savollariga javob bermaguncha telefon ochilmaydi (~5–8 daqiqa qoʻshiladi)",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
-                Switch(checked = readingInLock, onCheckedChange = {
-                    readingInLock = it
-                    settings.readingInLock = it
+                Switch(checked = storyInLock, onCheckedChange = {
+                    storyInLock = it
+                    settings.storyInLock = it
                 })
             }
         }
         Card(Modifier.fillMaxWidth()) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Qulfda Listening ham", style = MaterialTheme.typography.titleMedium)
+                    Text("Qulfda Talaffuz ham", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Bitta IELTS Listening boʻlimi (imtihon rejimi) ham bajarilishi kerak (~6 daqiqa; ovoz yoqilgan boʻlsin)",
+                        "Bitta talaffuz mashqi (oʻxshash tovushlarni eshitib ajratish) ham bajarilishi kerak (~3 daqiqa; ovoz yoqilgan boʻlsin)",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
-                Switch(checked = listeningInLock, onCheckedChange = {
-                    listeningInLock = it
-                    settings.listeningInLock = it
+                Switch(checked = pronInLock, onCheckedChange = {
+                    pronInLock = it
+                    settings.pronInLock = it
                 })
             }
         }
@@ -784,23 +784,31 @@ private fun ScheduleTab() {
         )
 
         Text("Maksimal qulf vaqti (xavfsizlik uchun)", style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(30, 60, 90, 120).forEach { m ->
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(30, 60, 90, 120, 0).forEach { m ->
                 FilterChip(
                     selected = maxLock == m,
                     onClick = { maxLock = m; settings.maxLockMinutes = m },
-                    label = { Text("$m daq") },
+                    label = { Text(if (m == 0) "♾️ Cheksiz" else "$m daq", maxLines = 1) },
                 )
             }
         }
+        Text(
+            if (maxLock == 0) {
+                "Cheksiz: telefon faqat dars (yoki oʻyin) bajarilgach ochiladi. Favqulodda ochish va 112 ga qoʻngʻiroq baribir ishlaydi."
+            } else {
+                "Dars bajarilmasa ham, $maxLock daqiqadan keyin telefon avtomatik ochiladi."
+            },
+            style = MaterialTheme.typography.bodySmall,
+        )
 
         Text("Yaqinda mashq qilgan boʻlsa, qulfni oʻtkazib yuborish", style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(0, 30, 60, 120).forEach { m ->
                 FilterChip(
                     selected = skipRecent == m,
                     onClick = { skipRecent = m; settings.skipIfRecentMinutes = m },
-                    label = { Text(if (m == 0) "Yoʻq" else "$m daq") },
+                    label = { Text(if (m == 0) "Yoʻq" else "$m daq", maxLines = 1) },
                 )
             }
         }

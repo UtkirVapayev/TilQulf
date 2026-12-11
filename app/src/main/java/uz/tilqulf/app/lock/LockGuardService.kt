@@ -1,6 +1,8 @@
 package uz.tilqulf.app.lock
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.os.PowerManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.SystemClock
@@ -21,6 +23,10 @@ class LockGuardService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         if (pkg == packageName || pkg in allowedPackages()) return
         if (!LockManager.isLocked(this)) return
+        // Ekran oʻchirilgan yoki tizim qulf ekrani koʻrsatilgan boʻlsa — aralashmaymiz,
+        // aks holda quvvat tugmasi bosilganda ekran qayta yonib ketadi.
+        if (getSystemService(PowerManager::class.java)?.isInteractive == false) return
+        if (getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) return
         val now = SystemClock.elapsedRealtime()
         if (now - lastLaunch < 400) return
         lastLaunch = now
@@ -32,6 +38,9 @@ class LockGuardService : AccessibilityService() {
     private fun allowedPackages(): Set<String> {
         val set = mutableSetOf(
             "com.android.systemui",
+            "com.android.keyguard",
+            "com.miui.aod",
+            "com.samsung.android.app.aodservice",
             "com.android.phone",
             "com.android.server.telecom",
             "com.android.dialer",

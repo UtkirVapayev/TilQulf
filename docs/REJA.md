@@ -57,5 +57,6 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 - ✅ **Gemini bilan baholash** (0.23.0) — Writing/Speaking uchun AI provayderini tanlash: Gemini (Google AI Studio, bepul tarif) yoki Claude; kalitni tekshirish va mos modelni avtomatik tanlash.
 - ✅ **Ikonka** (0.24.0) — brend gradientli adaptiv ikonka (Android 13+ monoxrom qatlami bilan).
 - ✅ **Zamonaviy interfeys** (0.25.0) — brend palitrasi (yorugʻ/qorongʻi), yumaloq shakllar, gradientli “qahramon” karta (daraja, XP, kunlik maqsad halqasi), “Keyingi dars” kartasi, boʻlimlar plitkalari, barcha ekranlarda yagona sarlavha (orqaga/yopish ikonkasi).
+- ✅ **Qulf sozlamalari** (0.26.0) — maksimal qulf vaqtiga “Cheksiz” varianti; quvvat tugmasi bilan ekranni oʻchirish tuzatildi (qulf ekrani ekranni faqat rejalashtirilgan vaqtda yoqadi); qulfdagi qoʻshimcha bosqichlar Reading/Listening oʻrniga Hikoya va Talaffuz.
 
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.

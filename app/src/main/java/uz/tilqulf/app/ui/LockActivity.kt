@@ -56,14 +56,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import uz.tilqulf.app.core.ListeningSection
-import uz.tilqulf.app.core.Passage
+import uz.tilqulf.app.core.MinimalSet
+import uz.tilqulf.app.core.Story
 import uz.tilqulf.app.core.Xp
 import uz.tilqulf.app.data.AppSettings
 import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.GameStore
-import uz.tilqulf.app.data.ListeningRepository
-import uz.tilqulf.app.data.ReadingRepository
+import uz.tilqulf.app.data.PronRepository
+import uz.tilqulf.app.data.StoryRepository
 import uz.tilqulf.app.lock.AdminReceiver
 import uz.tilqulf.app.lock.LockManager
 import java.text.SimpleDateFormat
@@ -78,17 +78,19 @@ import java.util.Locale
 class LockActivity : ComponentActivity() {
     private var completedHere = false
 
+    companion object {
+        const val EXTRA_WAKE = "wake"
+    }
+
     @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
-            setTurnScreenOn(true)
         } else {
-            window.addFlags(
-                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
-            )
+            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
         }
+        applyWake(intent)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -117,6 +119,34 @@ class LockActivity : ComponentActivity() {
                     onCall = { dial() },
                 )
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        applyWake(intent)
+    }
+
+    /**
+     * Ekranni faqat rejalashtirilgan qulf vaqtida yoqamiz. Bir necha soniyadan keyin bayroq olib tashlanadi:
+     * aks holda ekran oʻchirilganda (quvvat tugmasi) Android uni qayta yoqib yuboradi.
+     */
+    @Suppress("DEPRECATION")
+    private fun applyWake(intent: Intent?) {
+        val wake = intent?.getBooleanExtra(EXTRA_WAKE, false) == true
+        setTurnOn(wake)
+        if (wake) window.decorView.postDelayed({ setTurnOn(false) }, 3000)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun setTurnOn(on: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setTurnScreenOn(on)
+        } else if (on) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         }
     }
 
@@ -176,12 +206,12 @@ private fun LockScreen(
     onCall: () -> Unit,
 ) {
     val context = LocalContext.current
-    // Lugʻat darsidan keyingi qoʻshimcha bosqichlar (sozlamaga koʻra): Reading va/yoki Listening.
+    // Darsdan keyingi qoʻshimcha bosqichlar (sozlamaga koʻra): hikoya va/yoki talaffuz mashqi.
     val extras: List<Any> = remember {
         val st = AppSettings(context)
         listOfNotNull(
-            if (st.readingInLock) ReadingRepository(context).next() else null,
-            if (st.listeningInLock) ListeningRepository(context).next() else null,
+            if (st.storyInLock) StoryRepository(context).next() else null,
+            if (st.pronInLock) PronRepository(context).next() else null,
         )
     }
     var done by remember { mutableStateOf<LessonOutcome?>(null) }
@@ -192,8 +222,8 @@ private fun LockScreen(
     var mode by remember { mutableStateOf(if (AppSettings(context).gameInLock) null else "lesson") }
     fun labelFor(i: Int): String = when {
         i > extras.lastIndex -> "📱 Telefonni ochish"
-        extras[i] is ListeningSection -> "🎧 Davom etish: Listening"
-        else -> "📖 Davom etish: Reading"
+        extras[i] is MinimalSet -> "🗣️ Davom etish: Talaffuz"
+        else -> "📚 Davom etish: Hikoya"
     }
     fun next(from: Int) {
         if (from + 1 <= extras.lastIndex) {
@@ -238,13 +268,13 @@ private fun LockScreen(
                         }
                     }
                 }
-                current is Passage -> {
+                current is Story -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
-                    ReadingScreen(current, labelFor(stage + 1), modifier = Modifier.weight(1f)) { next(stage) }
+                    key(current.id) { LockStory(current, labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
                 }
-                current is ListeningSection -> {
+                current is MinimalSet -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
-                    ListeningScreen(current, labelFor(stage + 1), modifier = Modifier.weight(1f)) { next(stage) }
+                    key(current.id) { LockPron(current, labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
                 }
                 extras.isNotEmpty() -> ResultView(finished, labelFor(0)) { stage = 0 }
                 else -> ResultView(finished, "📱 Telefonni ochish", onClose)
