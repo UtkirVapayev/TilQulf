@@ -72,10 +72,7 @@ fun WritingHost(modifier: Modifier = Modifier, onExit: () -> Unit) {
     val shown = viewing
     val task = repo.writingTasks.firstOrNull { it.id == (shown?.taskId ?: taskId) }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = { back() }) { Text("← Orqaga") }
-            Text("✍️ IELTS Writing", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("✍️ IELTS Writing", onBack = { back() })
         when {
             shown != null && task != null -> WritingFeedbackView(task, shown, fresh, Modifier.weight(1f))
             task != null -> WritingEditor(task, repo, Modifier.weight(1f)) { a, r -> fresh = r; viewing = a }

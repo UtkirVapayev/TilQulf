@@ -55,5 +55,7 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 - ✅ **Qulfda mini oʻyin + IELTS boʻlimi** (0.21.0) — qulf ekranida “Dars yoki Mini oʻyin” tanlovi (150+ ball, 60%+ aniqlik; sozlamada oʻchirsa boʻladi); Reading/Listening/Writing/Speaking bosh sahifada bitta “🎓 IELTS tayyorgarlik” boʻlimiga jamlandi.
 - ✅ **Ketma-ket oʻyin chegarasi** (0.22.0) — standart 2 marta: shundan keyingi qulfda kurs darsi majburiy; sozlamada 1 / 2 / 3 / cheklanmagan.
 - ✅ **Gemini bilan baholash** (0.23.0) — Writing/Speaking uchun AI provayderini tanlash: Gemini (Google AI Studio, bepul tarif) yoki Claude; kalitni tekshirish va mos modelni avtomatik tanlash.
+- ✅ **Ikonka** (0.24.0) — brend gradientli adaptiv ikonka (Android 13+ monoxrom qatlami bilan).
+- ✅ **Zamonaviy interfeys** (0.25.0) — brend palitrasi (yorugʻ/qorongʻi), yumaloq shakllar, gradientli “qahramon” karta (daraja, XP, kunlik maqsad halqasi), “Keyingi dars” kartasi, boʻlimlar plitkalari, barcha ekranlarda yagona sarlavha (orqaga/yopish ikonkasi).
 
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.

@@ -12,6 +12,15 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import java.time.LocalTime
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -305,10 +314,7 @@ private fun IeltsHub(
     val readingCount = remember { ReadingRepository(context).passages.size }
     val listeningCount = remember { ListeningRepository(context).sections.size }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("🎓 IELTS tayyorgarlik", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🎓 IELTS tayyorgarlik", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -349,10 +355,7 @@ private fun PracticeScreen(onExit: () -> Unit) {
         Column(Modifier.padding(pad).fillMaxSize().imePadding()) {
             val finished = done
             if (finished == null) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-                    TextButton(onClick = onExit) { Text("← Chiqish") }
-                    Text("Erkin mashq", style = MaterialTheme.typography.titleMedium)
-                }
+                ScreenHeader("Erkin mashq", onBack = onExit, close = true)
                 LessonHost(modifier = Modifier.weight(1f)) { s ->
                     LockManager.markCompleted(context)
                     done = s
@@ -395,6 +398,7 @@ private fun ListeningHost(sectionId: String, onSelect: (String) -> Unit, onExit:
 }
 
 /** Kurs: boshlash nuqtasini tanlash yoki navbatdagi darsni davom ettirish. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CourseCard(tick: Int, onCourse: (String) -> Unit) {
     val context = LocalContext.current
@@ -403,41 +407,73 @@ private fun CourseCard(tick: Int, onCourse: (String) -> Unit) {
     val fresh = remember(tick) { !repo.placed && WordRepository(context).states().isEmpty() }
     if (fresh) {
         Card(
+            shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Qayerdan boshlaymiz?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Ingliz tilini umuman bilmasangiz — noldan. Biroz bilsangiz — 3–5 daqiqalik test darajangizni aniqlaydi.")
-                Button(onClick = { repo.placed = true; onCourse("map") }, modifier = Modifier.fillMaxWidth()) {
-                    Text("🌱 Noldan boshlash")
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("👋 Qayerdan boshlaymiz?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    "Ingliz tilini umuman bilmasangiz — noldan. Biroz bilsangiz — 3–5 daqiqalik test darajangizni aniqlaydi.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Button(onClick = { repo.placed = true; onCourse("map") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Text("🌱  Noldan boshlash")
                 }
-                OutlinedButton(onClick = { onCourse("placement") }, modifier = Modifier.fillMaxWidth()) {
-                    Text("🧭 Darajamni aniqlash testi")
+                OutlinedButton(onClick = { onCourse("placement") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Text("🧭  Darajamni aniqlash testi")
                 }
             }
         }
         return
     }
     val next = progress.next
-    if (next != null) {
-        val unit = repo.units.first { u -> u.lessons.any { it.id == next.id } }
-        Button(onClick = { onCourse("lesson:${next.id}") }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-            Text("▶  Davom etish: ${unit.level} · ${unit.emoji} ${unit.title} · ${next.title}")
-        }
-    }
     val done = progress.doneCount(repo.lessons)
-    FilledTonalButton(onClick = { onCourse("map") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-        Text("🗺️  Kurs xaritasi · $done/${repo.lessons.size} dars")
-    }
-}
-
-@Composable
-private fun StatCard(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
-    Card(modifier) {
-        Column(Modifier.padding(16.dp)) {
-            Text("$emoji $value", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.bodySmall)
+    val total = repo.lessons.size.coerceAtLeast(1)
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (next != null) {
+                val unit = repo.units.first { u -> u.lessons.any { it.id == next.id } }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    EmojiBadge(unit.emoji, MaterialTheme.colorScheme.primary, size = 52)
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            "KEYINGI DARS · ${unit.level}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(next.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2)
+                        Text(unit.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                    }
+                }
+            } else {
+                Text("🏆 Kursning barcha darslari tugallandi!", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                LinearProgressIndicator(
+                    progress = { done.toFloat() / total },
+                    modifier = Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(50)),
+                    strokeCap = StrokeCap.Round,
+                    gapSize = 0.dp,
+                    drawStopIndicator = {},
+                )
+                Text("$done/${repo.lessons.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (next != null) {
+                    Button(onClick = { onCourse("lesson:${next.id}") }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                        Text("▶  Davom etish")
+                    }
+                }
+                FilledTonalButton(onClick = { onCourse("map") }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                    Text("🗺️  Xarita")
+                }
+            }
         }
     }
 }
@@ -452,6 +488,13 @@ private fun nextLockText(settings: AppSettings): String {
     return "Keyingi dars-qulf: $day, ${TimeUtil.format(next.hour, next.minute)}"
 }
 
+private fun greeting(): String = when (LocalTime.now().hour) {
+    in 5..11 -> "Xayrli tong"
+    in 12..17 -> "Xayrli kun"
+    else -> "Xayrli kech"
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeTab(
     tick: Int,
@@ -465,72 +508,107 @@ private fun HomeTab(
     val summary = remember(tick) { WordRepository(context).summary() }
     val stats = remember(tick) { Stats(context) }
     val settings = remember(tick) { AppSettings(context) }
+    val grammarDue = remember(tick) { GrammarRepository(context).due().size }
+    var showMethod by rememberSaveable { mutableStateOf(false) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("NowEnglish", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-        PlayerCard(tick, onAchievements = { onAi("badges") })
-        Text("Ingliz tili — har kuni, qatʼiy intizom bilan.", style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("🔥", "${stats.streak}", "kunlik seriya", Modifier.weight(1f))
-            StatCard("📚", "${summary.learned}/${summary.total}", "oʻrganilgan soʻz", Modifier.weight(1f))
+        Column(Modifier.padding(top = 4.dp, start = 4.dp)) {
+            Text(
+                "${greeting()} 👋",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text("NowEnglish", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("⭐", "${summary.mastered}", "mustahkam (21+ kun)", Modifier.weight(1f))
-            StatCard("🔁", "${summary.due}", "takrorlash kerak", Modifier.weight(1f))
+        PlayerCard(tick, stats.streak, onAchievements = { onAi("badges") })
+        CourseCard(tick, onCourse)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatPill("📚", "${summary.learned}", "soʻz oʻrganilgan", Modifier.weight(1f))
+            StatPill("⭐", "${summary.mastered}", "mustahkam", Modifier.weight(1f))
+            StatPill("🔁", "${summary.due}", "takrorlash", Modifier.weight(1f))
         }
+        if (summary.due > 0) {
+            Button(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Text("🔁  ${summary.due} ta soʻzni takrorlash")
+            }
+        }
+        SectionTitle("Boʻlimlar")
+        val tiles = listOf(
+            Tile("📐", "Grammatika", "0 → C2, 77 mavzu", Brand.Blue, if (grammarDue > 0) "🔁 $grammarDue" else null) { onAi("grammar") },
+            Tile("🎓", "IELTS", "Reading · Listening · Writing · Speaking", Brand.Violet) { onAi("ielts") },
+            Tile("📚", "Hikoyalar", "A1 → B2, lugʻat bilan", Brand.Coral) { onAi("stories") },
+            Tile("🗣️", "Talaffuz", "Juftlar, shadowing, diktant", Color(0xFF00897B)) { onAi("pron") },
+            Tile("🎮", "Mini oʻyinlar", "Tez va qiziqarli mashq", Brand.Amber) { onAi("games") },
+            Tile("📊", "Diagnostika", "Daraja testi va hisobot", Color(0xFF1E88E5)) { onAi("diag") },
+            Tile("🔁", "Erkin mashq", "Tanlangan mavzular", Color(0xFF43A047)) { onPractice() },
+            Tile("🏅", "Nishonlar", "Yutuqlaringiz", Color(0xFFD81B60)) { onAi("badges") },
+        )
+        for (pair in tiles.chunked(2)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.height(IntrinsicSize.Min)) {
+                for (t in pair) {
+                    FeatureTile(t.emoji, t.title, t.subtitle, t.tint, Modifier.weight(1f).fillMaxHeight(), t.badge, t.onClick)
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+        SectionTitle("Dars-qulf")
         Card(
+            shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Column(Modifier.padding(16.dp)) {
-                Text(nextLockText(settings), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "Belgilangan vaqtda telefon qulflanadi va dars tugagachgina ochiladi. " +
-                        "Agar oxirgi ${settings.skipIfRecentMinutes} daqiqada mashq qilgan boʻlsangiz, qulf oʻtkazib yuboriladi.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                if (stats.doneToday) Text("✅ Bugun dars bajarildi", style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                EmojiBadge(if (stats.doneToday) "✅" else "🔒", MaterialTheme.colorScheme.secondary)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(nextLockText(settings), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        (if (stats.doneToday) "Bugungi dars bajarildi. " else "") +
+                            "Oxirgi ${settings.skipIfRecentMinutes} daqiqada mashq qilgan boʻlsangiz, qulf oʻtkazib yuboriladi.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
+                    )
+                }
             }
         }
-        CourseCard(tick, onCourse)
-        FilledTonalButton(onClick = { onAi("diag") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("📊  Diagnostika va haftalik hisobot")
-        }
-        OutlinedButton(onClick = onPractice, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("🔁  Erkin mashq (tanlangan mavzular)")
-        }
-        FilledTonalButton(onClick = { onAi("stories") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("📚  Hikoyalar A1 → B2")
-        }
-        FilledTonalButton(onClick = { onAi("pron") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("🗣️  Talaffuz: juftlar, shadowing, diktant")
-        }
-        FilledTonalButton(onClick = { onAi("games") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("🎮  Mini oʻyinlar")
-        }
-        val grammarDue = remember(tick) { GrammarRepository(context).due().size }
-        FilledTonalButton(onClick = { onAi("grammar") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("📐  Grammatika 0 → C2" + if (grammarDue > 0) "  ·  🔁 $grammarDue" else "")
-        }
-        FilledTonalButton(onClick = { onAi("ielts") }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text("🎓  IELTS tayyorgarlik: Reading · Listening · Writing · Speaking")
-        }
-        Card(Modifier.fillMaxWidth()) {
+        Card(
+            onClick = { showMethod = !showMethod },
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("• Chastotali lugʻat: eng koʻp ishlatiladigan soʻz va iboralar birinchi.")
-                Text("• Oraliqli takrorlash (FSRS): soʻz unutilay deganda (90% eslash chegarasida) qaytariladi.")
-                Text("• Faol eslash: tanlash → tinglash → yozish → gap tuzish → gapirish.")
-                Text("• Interleaving: mashqlar aralash va pogʻonali tartibda.")
-                Text("• Shadowing: ona tili egasi talaffuzini ovoz chiqarib takrorlash.")
-                Text("• Mastery: xato mashq qayta chiqadi — hammasi toʻgʻri boʻlmaguncha dars tugamaydi.")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("💡 Metodika", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text(if (showMethod) "▲" else "▼", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (showMethod) {
+                    for (line in METHOD_LINES) Text(line, style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
-        Spacer(Modifier.heightIn(min = 8.dp))
+        Spacer(Modifier.height(8.dp))
     }
 }
+
+private class Tile(
+    val emoji: String,
+    val title: String,
+    val subtitle: String,
+    val tint: Color,
+    val badge: String? = null,
+    val onClick: () -> Unit,
+)
+
+private val METHOD_LINES = listOf(
+    "• Chastotali lugʻat: eng koʻp ishlatiladigan soʻz va iboralar birinchi.",
+    "• Oraliqli takrorlash (FSRS): soʻz unutilay deganda (90% eslash chegarasida) qaytariladi.",
+    "• Faol eslash: tanlash → tinglash → yozish → gap tuzish → gapirish.",
+    "• Interleaving: mashqlar aralash va pogʻonali tartibda.",
+    "• Shadowing: ona tili egasi talaffuzini ovoz chiqarib takrorlash.",
+    "• Mastery: xato mashq qayta chiqadi — hammasi toʻgʻri boʻlmaguncha dars tugamaydi.",
+)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable

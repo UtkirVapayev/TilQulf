@@ -82,10 +82,7 @@ fun SpeakingHost(modifier: Modifier = Modifier, onExit: () -> Unit) {
     val shown = viewing
     val set = repo.speakingSets.firstOrNull { it.id == (shown?.setId ?: setId) }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = { back() }) { Text("← Orqaga") }
-            Text("🎤 IELTS Speaking", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🎤 IELTS Speaking", onBack = { back() })
         when {
             shown != null && set != null -> SpeakingFeedbackView(set, shown, fresh, Modifier.weight(1f))
             set != null -> SpeakingExam(set, repo, Modifier.weight(1f)) { a, r -> fresh = r; viewing = a }

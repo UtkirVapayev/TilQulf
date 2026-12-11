@@ -111,10 +111,7 @@ fun GamesHost(modifier: Modifier, onExit: () -> Unit) {
 @Composable
 private fun GameList(store: MiniGameStore, modifier: Modifier, onBack: () -> Unit, onPlay: (MiniGame) -> Unit) {
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("🎮 Mini oʻyinlar", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🎮 Mini oʻyinlar", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),

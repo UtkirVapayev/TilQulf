@@ -109,10 +109,7 @@ fun PronunciationHost(modifier: Modifier, onExit: () -> Unit) {
 
 @Composable
 private fun TopBar(title: String, onBack: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-        TextButton(onClick = onBack) { Text("← Orqaga") }
-        Text(title, style = MaterialTheme.typography.titleMedium)
-    }
+    ScreenHeader(title, onBack = onBack)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

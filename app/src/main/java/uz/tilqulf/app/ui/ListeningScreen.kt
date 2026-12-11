@@ -51,10 +51,7 @@ fun ListeningListScreen(modifier: Modifier = Modifier, onBack: () -> Unit, onOpe
     val history = remember { repo.history() }
     val suggested = remember { repo.next()?.id }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Chiqish") }
-            Text("🎧 IELTS Listening", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🎧 IELTS Listening", onBack = onBack, close = true)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

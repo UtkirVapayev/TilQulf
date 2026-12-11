@@ -76,10 +76,7 @@ private fun CourseMap(modifier: Modifier, onBack: () -> Unit, onLesson: (CourseL
     val progress = remember { repo.progress() }
     val next = progress.next
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("🗺️ Kurs xaritasi: 0 → C2", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🗺️ Kurs xaritasi: 0 → C2", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -181,10 +178,7 @@ private fun CourseLessonScreen(lessonId: String, modifier: Modifier, onBack: () 
             Text("Dars topilmadi", modifier = Modifier.padding(16.dp))
             Button(onClick = onBack, modifier = Modifier.padding(16.dp)) { Text("Xaritaga qaytish") }
         } else if (finished == null) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-                TextButton(onClick = onBack) { Text("← Chiqish") }
-                Text("${unit?.emoji ?: ""} ${unit?.title ?: ""} · ${lesson.title}", style = MaterialTheme.typography.titleMedium)
-            }
+            ScreenHeader("${unit?.emoji ?: ""} ${unit?.title ?: ""} · ${lesson.title}", onBack = onBack, close = true)
             CourseLessonHost(lesson, Modifier.weight(1f)) { s ->
                 LockManager.markCompleted(context)
                 done = s
@@ -226,10 +220,7 @@ private fun PlacementScreen(modifier: Modifier, onDone: () -> Unit, onExit: () -
     var applied by remember { mutableStateOf(false) }
     BackHandler { onExit() }
     Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onExit) { Text("← Chiqish") }
-            Text("🧭 Darajani aniqlash", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🧭 Darajani aniqlash", onBack = onExit, close = true)
         val q = if (version >= 0) session.current else null
         val result = session.result
         if (q != null) {
@@ -283,10 +274,7 @@ private fun LevelTestScreen(level: String, modifier: Modifier, onBack: () -> Uni
     val need = (questions.size * 5 + 5) / 6 // ~83%
     BackHandler { onBack() }
     Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("← Chiqish") }
-            Text("⏭ ${Course.levelTitle(level)} — oʻtkazish testi", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("⏭ ${Course.levelTitle(level)} — oʻtkazish testi", onBack = onBack, close = true)
         val q = questions.getOrNull(index)
         if (q != null) {
             Text("Oʻtish uchun kamida $need/${questions.size} toʻgʻri javob kerak.", style = MaterialTheme.typography.bodySmall)

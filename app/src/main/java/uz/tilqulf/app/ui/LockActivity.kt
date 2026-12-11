@@ -337,10 +337,7 @@ private fun LockGameHost(modifier: Modifier, onBack: () -> Unit, onPassed: (Less
         modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("← Tanlovga") }
-            Text("🎮 Oʻyinni tanlang", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("🎮 Oʻyinni tanlang", onBack = onBack)
         Text("Maqsad: ${LockGame.TARGET} ball. Ketma-ket toʻgʻri javoblar kombo bonus beradi.", style = MaterialTheme.typography.bodyMedium)
         failed?.let {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer), modifier = Modifier.fillMaxWidth()) {

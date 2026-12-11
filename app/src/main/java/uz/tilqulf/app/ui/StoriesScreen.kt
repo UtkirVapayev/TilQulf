@@ -72,10 +72,7 @@ fun StoriesHost(modifier: Modifier, onExit: () -> Unit) {
 @Composable
 private fun StoryList(repo: StoryRepository, refresh: Int, modifier: Modifier, onBack: () -> Unit, onOpen: (String) -> Unit) {
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("📚 Hikoyalar A1 → B2", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("📚 Hikoyalar A1 → B2", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -118,10 +115,7 @@ private fun StoryHost(story: Story, repo: StoryRepository, modifier: Modifier, o
     var stage by rememberSaveable(story.id) { mutableIntStateOf(0) } // 0 — oʻqish, 1 — savollar
     BackHandler { if (stage == 1) stage = 0 else onClose() }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onClose) { Text("← Chiqish") }
-            Text("${story.emoji} ${story.title}", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("${story.emoji} ${story.title}", onBack = onClose, close = true)
         if (stage == 0) {
             StoryReader(story, repo, speaker, Modifier.weight(1f)) { stage = 1 }
         } else {

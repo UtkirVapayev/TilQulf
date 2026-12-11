@@ -59,10 +59,7 @@ fun GrammarHost(modifier: Modifier, onExit: () -> Unit) {
         lesson != null -> {
             BackHandler { close() }
             Column(modifier) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-                    TextButton(onClick = { close() }) { Text("← Chiqish") }
-                    Text("📐 ${lesson.title}", style = MaterialTheme.typography.titleMedium)
-                }
+                ScreenHeader("📐 ${lesson.title}", onBack = { close() }, close = true)
                 key(lesson.id) {
                     StarterHost(lesson, Modifier.weight(1f)) {
                         LockManager.markCompleted(context)
@@ -85,10 +82,7 @@ private fun GrammarList(repo: GrammarRepository, refresh: Int, modifier: Modifie
     val states = remember(refresh) { repo.states() }
     val due = remember(refresh) { repo.due(now) }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("📐 Grammatika: 0 → C2", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("📐 Grammatika: 0 → C2", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),

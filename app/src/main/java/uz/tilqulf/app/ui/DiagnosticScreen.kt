@@ -98,10 +98,7 @@ private fun DiagnosticHome(
     val report = remember(refresh) { repo.weekly() }
     val last = remember(refresh) { repo.last }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("📊 Diagnostika va hisobot", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("📊 Diagnostika va hisobot", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -199,10 +196,7 @@ private fun DiagnosticTest(session: DiagnosticSession, modifier: Modifier, onExi
     if (q == null) return
     val skillIndex = Skill.entries.indexOf(q.skill)
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onExit) { Text("← Chiqish") }
-            Text("${q.skill.emoji} ${q.skill.title} · ${skillIndex + 1}/4", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("${q.skill.emoji} ${q.skill.title} · ${skillIndex + 1}/4", onBack = onExit, close = true)
         LinearProgressIndicator(progress = { (skillIndex + 0.5f) / 4f }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -254,10 +248,7 @@ private fun DiagnosticTest(session: DiagnosticSession, modifier: Modifier, onExi
 @Composable
 private fun DiagnosticResultView(r: DiagnosticResult, previous: DiagnosticResult?, reward: Reward?, modifier: Modifier, onBack: () -> Unit) {
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Orqaga") }
-            Text("Natija", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("Natija", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

@@ -62,10 +62,7 @@ fun ReadingListScreen(modifier: Modifier = Modifier, onBack: () -> Unit, onOpen:
     val history = remember { repo.history() }
     val suggested = remember { repo.next()?.id }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            TextButton(onClick = onBack) { Text("← Chiqish") }
-            Text("📖 IELTS Reading", style = MaterialTheme.typography.titleMedium)
-        }
+        ScreenHeader("📖 IELTS Reading", onBack = onBack, close = true)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
