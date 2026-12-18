@@ -117,8 +117,8 @@ private fun SettingRow(
     title: String,
     desc: String,
     checked: Boolean? = null,
-    onChange: ((Boolean) -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    onChange: ((Boolean) -> Unit)? = null,
 ) {
     val click = if (checked != null && onChange != null) Modifier.clickable { onChange(!checked) } else Modifier
     Row(
