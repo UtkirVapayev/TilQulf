@@ -53,7 +53,7 @@ class SmokeTest {
     @Test
     fun startFromZeroOpensCourseMap() {
         click("Noldan boshlash", substring = true)
-        shown("Kurs xaritasi: 0 → C1")
+        shown("Kurs xaritasi: 0 → C2")
     }
 
     @Test
@@ -65,7 +65,7 @@ class SmokeTest {
     @Test
     fun grammar() {
         click("Grammatika")
-        shown("Grammatika: 0 → C1")
+        shown("Grammatika: 0 → C2")
     }
 
     @Test
@@ -127,7 +127,7 @@ class SmokeTest {
         click("Jadval")
         shown("Jadval va sozlamalar")
         shown("♾️ Cheksiz")
-        shown("📌 Ekranni mahkamlash")
+        shown("Ekranni mahkamlash")
         shown("Qulfda Diktant ham")
         assertTrue(rule.onAllNodesWithText("Gemini", substring = true).fetchSemanticsNodes().isEmpty())
     }

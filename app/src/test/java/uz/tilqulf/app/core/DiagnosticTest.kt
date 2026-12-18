@@ -31,8 +31,8 @@ class DiagnosticTest {
                 }
             }
         }
-        assertEquals(listOf("A1", "A2", "B1", "B2", "C1"), b.levels(Skill.VOCABULARY))
-        assertEquals(listOf("A1", "A2", "B1", "B2", "C1"), b.levels(Skill.GRAMMAR))
+        assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), b.levels(Skill.VOCABULARY))
+        assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), b.levels(Skill.GRAMMAR))
     }
 
     private fun run(seed: Int, correct: (DiagQuestion) -> Boolean): DiagnosticSession {
@@ -86,12 +86,12 @@ class DiagnosticTest {
 
     @Test
     fun adviceAndOverall() {
-        for (sk in Skill.entries) for (lv in listOf("PRE", "A1", "B2", "C1")) assertTrue(Diagnostic.advice(sk, lv).size >= 3)
-        assertEquals("C1", Diagnostic.overall(listOf("C1", "C1")))
+        for (sk in Skill.entries) for (lv in listOf("PRE", "A1", "B2", "C2")) assertTrue(Diagnostic.advice(sk, lv).size >= 3)
+        assertEquals("C2", Diagnostic.overall(listOf("C2", "C2")))
         assertEquals("B1", Diagnostic.overall(listOf("A2", "B2")))
         assertEquals("PRE", Diagnostic.overall(emptyList()))
         assertEquals("A1", Diagnostic.nextLevel("PRE"))
-        assertEquals("C1", Diagnostic.nextLevel("C1"))
+        assertEquals("C2", Diagnostic.nextLevel("C2"))
     }
 
     @Test

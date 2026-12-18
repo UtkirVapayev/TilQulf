@@ -154,7 +154,7 @@ class DiagnosticSession(bank: DiagnosticBank) {
 }
 
 object Diagnostic {
-    val LEVELS = listOf("A1", "A2", "B1", "B2", "C1")
+    val LEVELS = listOf("A1", "A2", "B1", "B2", "C1", "C2")
     private val ALL = listOf("PRE") + LEVELS
 
     fun overall(levels: Collection<String>): String {
@@ -168,7 +168,7 @@ object Diagnostic {
         Skill.VOCABULARY -> listOf(
             "Har kuni kurs darslarini bajaring: yangi soʻzlar va FSRS takrorlash lugʻatni eng tez oshiradi.",
             "🎮 Mini oʻyinlar (Juftini top, Tezkor tanlov) oʻrganilgan soʻzlarni mustahkamlaydi.",
-            if (Topics.levelRank(level) >= 3) "B2–C1: phrasal verbs, akademik lugʻat va kollokatsiya boʻlimlarini oʻting." else "📚 Hikoyalarda notanish soʻzlarni takrorlashga qoʻshing.",
+            if (Topics.levelRank(level) >= 3) "B2–C2: phrasal verbs, akademik lugʻat, kollokatsiya va idioma boʻlimlarini oʻting." else "📚 Hikoyalarda notanish soʻzlarni takrorlashga qoʻshing.",
         )
         Skill.GRAMMAR -> listOf(
             "📐 Grammatika boʻlimida ${nextLevel(level)} mavzularini oʻting va “🔁 takrorlash”ni oʻtkazib yubormang.",

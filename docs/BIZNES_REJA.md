@@ -5,7 +5,7 @@
 
 ## 1. Qisqacha
 
-**NowEnglish** — oʻzbek tilida tushuntiradigan, 0 dan C1 gacha ingliz tilini oʻrgatadigan Android ilova.
+**NowEnglish** — oʻzbek tilida tushuntiradigan, 0 dan C2 gacha ingliz tilini oʻrgatadigan Android ilova.
 Asosiy farqi — **intizom mexanizmi**: belgilangan vaqtda telefon qulflanadi va dars bajarilgachgina ochiladi.
 
 - **Muammo:** odamlar ingliz tilini oʻrganmoqchi, lekin muntazam shugʻullanmaydi; telefon vaqtni yeydi.
@@ -19,7 +19,7 @@ Asosiy farqi — **intizom mexanizmi**: belgilangan vaqtda telefon qulflanadi va
 
 | Yoʻnalish | Holat |
 |---|---|
-| Kurs 0 → C1 (lugʻat, grammatika, oraliqli takrorlash FSRS) | ✅ |
+| Kurs 0 → C2 (lugʻat, grammatika, oraliqli takrorlash FSRS) | ✅ |
 | Qulf: jadval, cheksiz rejim, PIN, favqulodda ochish, ekranni mahkamlash | ✅ |
 | Qulfda qoʻshimcha: hikoya, talaffuz, shadowing, diktant, mini oʻyin | ✅ |
 | Gamifikatsiya: XP, daraja, nishonlar, seriya + seriya himoyasi, kunlik vazifalar | ✅ |
@@ -162,7 +162,7 @@ kompaniyalar uchun shartlar (eksport) kuchaygan — yuridik maslahatchi bilan an
 ## 9. Jamoa
 
 - **Hozir:** asoschi (mahsulot, sotuv) + AI yordamida dasturlash.
-- **6-oygacha:** metodist (yarim stavka) — kontent sifati va C1 materiallari; SMM (yarim stavka).
+- **6-oygacha:** metodist (yarim stavka) — kontent sifati va C1–C2 materiallari; SMM (yarim stavka).
 - **12-oygacha:** backend dasturchi, markazlar bilan ishlovchi sotuv menejeri.
 
 ## 10. Keyingi 30 kun — aniq vazifalar

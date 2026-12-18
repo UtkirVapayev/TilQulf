@@ -1,4 +1,4 @@
-# NowEnglish — grammatika A1 → C1.
+# NowEnglish — grammatika A1 → C2.
 # Format starter.txt bilan bir xil, @unit da 4-maydon — CEFR darajasi.
 #   rule: qoida   ex: inglizcha | oʻzbekcha
 #   q: gap ___ | javob | variant ;; variant | izoh          — tanlash
@@ -1482,3 +1482,150 @@ order: I would rather go by train. | Poyezdda borganim maʼqul.
 order: You had better tell the truth. | Haqiqatni aytganingiz maʼqul.
 t: I'd rather you ___ (not / call) me so late. | didn't call / did not call | rather + ega + Past Simple.
 t: You ___ (better) not touch that. | 'd better / had better | had better not + feʼl.
+
+# ============================ C2 ============================
+
+@unit c2-mastery | 💎 | Nozik uslub | C2
+
+=== c2-subjunctive
+type: grammar
+title: Subjunctive va “It's time…”
+intro: Rasmiy talablar va tavsiyalarda feʼl oddiy shaklda qoladi (subjunctive); “It's (high) time” va “would rather” dan keyin Past ishlatiladi.
+rule: suggest / recommend / insist / demand + that + ega + oddiy feʼl: I suggest that he see a doctor.
+rule: It is essential / vital that he be present.
+rule: It's (high) time + Past: It's time we left.
+rule: would rather + ega + Past: I'd rather you didn't smoke.
+ex: The doctor recommended that she rest for a week. | Shifokor unga bir hafta dam olishni tavsiya qildi.
+ex: It's high time you found a job. | Ish topadigan vaqting allaqachon keldi.
+q: I suggest that he ___ the contract carefully. | read | reads ;; read ;; will read | Subjunctive → oddiy shakl.
+q: It is essential that every student ___ on time. | be | is ;; be ;; will be | Subjunctive → be.
+q: It's time we ___ home. | went | go ;; went ;; will go | It's time + Past.
+q: I'd rather you ___ tell anyone. | didn't | don't ;; didn't ;; won't | would rather + Past.
+q: They insisted that he ___ immediately. | leave | leaves ;; leave ;; left | insist that + oddiy shakl.
+q: It's high time the government ___ action. | took | takes ;; took ;; take | It's high time + Past.
+order: I recommend that she apply for the job. | Unga ishga hujjat topshirishni tavsiya qilaman.
+order: It's time we started the meeting. | Yigʻilishni boshlash vaqti keldi.
+t: The judge demanded that the witness ___ (tell) the truth. | tell | demand that + oddiy feʼl.
+t: I'd rather you ___ (not / call) me so late. | didn't call / did not call | would rather + Past.
+
+=== c2-hedging
+type: grammar
+title: Hedging: ehtiyotkor akademik uslub
+intro: C2 darajada fikrni haddan tashqari qatʼiy emas, “yumshatib” bildirish — yuqori uslub belgisi.
+rule: It would appear / seem that…; It could be argued that…
+rule: tend to, appear to, be likely to: Prices tend to rise in winter.
+rule: Modal + ravish: may well, arguably, to some extent, in most cases
+ex: It could be argued that technology isolates people. | Texnologiya odamlarni yolgʻizlatadi, deb aytish mumkin.
+ex: Young people tend to spend more time online. | Yoshlar internetda koʻproq vaqt oʻtkazishga moyil.
+q: Eng ehtiyotkor (hedged) variant: | It would appear that the policy has failed. | The policy failed. ;; It would appear that the policy has failed. ;; Obviously the policy failed. | “It would appear” — yumshoq.
+q: Students ___ to perform better in the morning. | tend | tend ;; are tending ;; tends | tend to + feʼl.
+q: It ___ be argued that cities are safer today. | could | could ;; must ;; will | It could be argued…
+q: This ___ well be the best solution. | may | may ;; must ;; is | may well — ehtimoli katta.
+q: The results are, ___, the most reliable so far. | arguably | arguably ;; certainly not ;; obviously | arguably — munozarali ravishda.
+q: Prices are ___ to rise next year. | likely | likely ;; probably ;; surely | be likely to.
+order: It could be argued that money does not bring happiness. | Pul baxt keltirmaydi, deb aytish mumkin.
+order: Older people tend to prefer traditional media. | Keksalar anʼanaviy OAVni afzal koʻrishga moyil.
+t: It would ___ (seem) that the data is incomplete. | seem / appear | It would seem / appear that…
+t: Children ___ (tend / learn) languages faster than adults. | tend to learn | tend to + feʼl.
+
+=== c2-emphasis
+type: grammar
+title: Urgʻu va fronting: do / such / so
+intro: Ona tilida soʻzlashuvchilardek taʼsirchan gapirish uchun urgʻu vositalari.
+rule: Urgʻuli do/does/did: I do like it! She did call you.
+rule: so + sifat / such (a) + sifat + ot: It was so cold. It was such a cold day.
+rule: Fronting: Strange as it may seem, … / Try as he might, … / Much as I like him, …
+ex: I do understand your point. | Fikringizni rostdan ham tushunaman.
+ex: Much as I admire her, I can't agree. | Uni qanchalik hurmat qilmayin, rozi boʻla olmayman.
+q: I ___ want to help you, believe me! | do | do ;; am ;; does | Urgʻu: I do want…
+q: It was ___ a boring film that I fell asleep. | such | so ;; such ;; very | such a + sifat + ot.
+q: The coffee was ___ hot that I couldn't drink it. | so | so ;; such ;; too | so + sifat + that.
+q: ___ as it may seem, I've never been abroad. | Strange | Strange ;; Strangely ;; Strangeness | Fronting: Adjective as it may seem.
+q: Try as he ___, he couldn't open the door. | might | might ;; would ;; did | Try as he might…
+q: She ___ tell you about it — you just forgot! | did | did ;; does ;; was | Oʻtmishda urgʻu → did + feʼl.
+order: Much as I love you, I cannot stay. | Seni qanchalik sevmayin, qola olmayman.
+order: It was such a long day. | Juda uzun kun boʻldi.
+t: He ___ (do / look) tired, doesn't he? | does look | Urgʻuli: does + feʼl.
+t: There were ___ many people that we couldn't get in. | so | so many + ot.
+
+@unit c2-precision | 🔬 | Aniqlik va nafislik | C2
+
+=== c2-neednt
+type: grammar
+title: needn't have done yoki didn't need to?
+intro: Ikkalasi ham “kerak emas edi”, lekin maʼnosi farq qiladi.
+rule: needn't have + V3 — qilindi, lekin keraksiz ekan: I needn't have cooked — they'd already eaten.
+rule: didn't need to + feʼl — kerak emas edi (odatda qilinmagan): I didn't need to cook, so I relaxed.
+rule: was supposed to / was meant to — kutilgan edi, lekin…
+ex: You needn't have brought a gift, but thank you! | Sovgʻa olib kelishingiz shart emasdi, lekin rahmat!
+ex: We didn't need to queue because we had tickets. | Chiptamiz bor edi, shuning uchun navbatda turishimiz shart boʻlmadi.
+q: I ___ taken an umbrella — it didn't rain at all. | needn't have | needn't have ;; didn't need ;; mustn't have | Olib ketgan, lekin keraksiz ekan.
+q: She ___ to wake up early, so she slept until ten. | didn't need | didn't need ;; needn't have ;; needn't | Qilmagan, kerak ham emasdi.
+q: You needn't have ___ so much food. | bought | bought ;; buy ;; buying | needn't have + V3.
+q: The meeting ___ to start at nine, but it began at ten. | was supposed | was supposed ;; needn't ;; had | Kutilgan edi.
+q: We ___ hurried — the train was late anyway. | needn't have | needn't have ;; didn't need to ;; hadn't | Shoshildik, lekin bekor.
+q: He ___ to show his passport because he was a citizen. | didn't need | didn't need ;; needn't have ;; mustn't | Kerak boʻlmadi.
+order: You needn't have worried about me. | Men haqimda xavotir olishingiz shart emasdi.
+order: I didn't need to take a taxi. | Taksi olishim shart boʻlmadi.
+t: I ___ (needn't / study) so hard — the exam was easy. | needn't have studied | needn't have + V3.
+t: The parcel was meant ___ arrive yesterday. | to | was meant to + feʼl.
+
+=== c2-asif
+type: grammar
+title: as if / as though — real va noreal
+intro: as if / as though — “goʻyo”. Noreal (haqiqatga zid) holatda zamon bir pogʻona orqaga suriladi.
+rule: Ehtimoli bor: It looks as if it's going to rain.
+rule: Noreal hozir: He talks as if he knew everything. (aslida bilmaydi)
+rule: Noreal oʻtmish: She looked as though she had seen a ghost.
+ex: He behaves as if he were the boss. | U oʻzini xuddi boshliqdek tutadi.
+ex: I felt as though I had known her for years. | Uni yillardan beri taniydigandek his qildim.
+q: He spends money as if he ___ a millionaire. | were | were ;; is ;; has been | Noreal — were.
+q: It looks as if it ___ to snow. | is going | is going ;; went ;; had gone | Real ehtimol.
+q: She looked as though she ___ a ghost. | had seen | had seen ;; saw ;; has seen | Noreal oʻtmish.
+q: Don't treat me as if I ___ a child! | were | were ;; am being ;; had | Noreal hozir.
+q: He talked as though he ___ there, but he wasn't. | had been | had been ;; was ;; has been | Noreal oʻtmish.
+q: You look as if you ___ some sleep. | need | need ;; had needed ;; needing | Real holat.
+order: She speaks as if she were an expert. | U xuddi mutaxassisdek gapiradi.
+order: It feels as though summer has already started. | Yoz allaqachon boshlangandek tuyulyapti.
+t: He acts as if he ___ (own) the place. (noreal) | owned | Noreal hozir — Past.
+t: I felt as if I ___ (fly). (noreal, jarayon) | were flying | were + -ing.
+
+=== c2-themore
+type: grammar
+title: The more…, the better; by far, nowhere near
+intro: Murakkab qiyoslash tuzilmalari — aniq va taʼsirchan fikr ifodalash uchun.
+rule: The + qiyosiy …, the + qiyosiy: The more you practise, the better you get.
+rule: Kuchaytirish: by far the best, far / much / a lot + qiyosiy
+rule: Kuchsizlantirish: not nearly as / nowhere near as … as, slightly / marginally
+ex: The sooner we start, the sooner we finish. | Qancha tez boshlasak, shuncha tez tugatamiz.
+ex: This is by far the best book I've read. | Bu men oʻqigan eng zoʻr kitob, solishtirib boʻlmaydi.
+q: The more you read, ___ your vocabulary becomes. | the richer | the richer ;; richer ;; the more rich | The + qiyosiy.
+q: ___ I think about it, the less I like it. | The more | The more ;; More ;; The most | The more …, the less.
+q: She is ___ the best player in the team. | by far | by far ;; very ;; far more | by far + orttirma.
+q: The test was ___ as difficult as I expected. | nowhere near | nowhere near ;; nowhere ;; near not | nowhere near as … as.
+q: Prices are ___ higher than last year. | much | much ;; very ;; most | much + qiyosiy.
+q: The older he gets, ___ he becomes. | the wiser | the wiser ;; wiser ;; the wisest | The + qiyosiy.
+order: The harder you work, the more you earn. | Qancha koʻp ishlasangiz, shuncha koʻp topasiz.
+order: This is by far the most expensive hotel. | Bu eng qimmat mehmonxona, gap yoʻq.
+t: The ___ (soon), the better. | sooner | The sooner, the better.
+t: The film was ___ near as good as the book. | nowhere | nowhere near as … as.
+
+=== c2-formal
+type: grammar
+title: Rasmiy bogʻlovchilar: albeit, notwithstanding, lest
+intro: Ilmiy va rasmiy matnlarda uchraydigan nozik bogʻlovchilar.
+rule: albeit — garchi … boʻlsa-da (qisqa ibora bilan): a small, albeit important, change
+rule: notwithstanding — qaramasdan (= despite): Notwithstanding the cost, the plan was approved.
+rule: lest — … qilmasin deb (rasmiy): He spoke quietly lest he wake the baby. / whereby — orqali, unga koʻra
+ex: The results were positive, albeit limited. | Natijalar ijobiy, garchi cheklangan boʻlsa-da.
+ex: They signed an agreement whereby both sides would reduce prices. | Ular ikkala tomon narxlarni pasaytirishi haqidagi kelishuvni imzoladi.
+q: It was a useful, ___ short, meeting. | albeit | albeit ;; despite ;; whereas | albeit + qisqa ibora.
+q: ___ the bad weather, the event was a success. | Notwithstanding | Notwithstanding ;; Albeit ;; Lest | = Despite.
+q: She wrote it down ___ she forget. | lest | lest ;; unless ;; albeit | … unutmasin deb.
+q: They created a system ___ customers can track orders. | whereby | whereby ;; whereas ;; albeit | Orqali / unga koʻra.
+q: He accepted the offer, ___ reluctantly. | albeit | albeit ;; although he ;; lest | albeit + ravish.
+q: ___ some objections, the law was passed. | Notwithstanding | Notwithstanding ;; Whereby ;; Lest | = Despite.
+order: The project succeeded, albeit with some delays. | Loyiha muvaffaqiyatli boʻldi, garchi biroz kechikishlar bilan boʻlsa-da.
+order: They spoke quietly lest anyone hear them. | Hech kim eshitmasin deb, ular past ovozda gaplashishdi.
+t: The plan, ___ (garchi) ambitious, is realistic. | albeit | albeit.
+t: A rule ___ (orqali) students may retake exams. | whereby | whereby.

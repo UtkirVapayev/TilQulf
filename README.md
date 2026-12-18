@@ -1,6 +1,6 @@
 # NowEnglish 🇬🇧🔒
 
-Ingliz tilini **noldan C1 (Advanced) darajasigacha** oʻzbek tilida oʻrgatadigan Android ilova:
+Ingliz tilini **noldan C2 (Proficiency) darajasigacha** oʻzbek tilida oʻrgatadigan Android ilova:
 ilmiy metodikalar (FSRS, faol eslash, tushunarli input, shadowing), gamifikatsiya (XP, darajalar,
 nishonlar, seriya, kunlik vazifalar, oʻyinlar) va **majburiy kunlik intizom** — belgilangan vaqtda telefon qulflanadi va
 faqat dars muvaffaqiyatli tugagach ochiladi.
@@ -11,7 +11,7 @@ IELTS boʻlimi (Reading, Listening, Writing, Speaking, AI baholash) alohida loyi
 [`arxiv/ielts`](../../tree/arxiv/ielts) shoxchasida saqlangan.
 
 ## Imkoniyatlar
-- Kurs xaritasi 0 → C1: ~2000 soʻz/ibora (chastota boʻyicha), 70 grammatika mavzusi, oʻzbekcha tushuntirish va misollar.
+- Kurs xaritasi 0 → C2: ~2200 soʻz/ibora (chastota boʻyicha), 77 grammatika mavzusi, oʻzbekcha tushuntirish va misollar.
 - 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, boʻsh joyni toʻldirish, gap tuzish, gapirish.
 - FSRS oraliqli takrorlash, darajani aniqlash testi, diagnostika va haftalik hisobot.
 - Hikoyalar (A1 → B2), talaffuz (minimal juftlar, shadowing, diktant), mini oʻyinlar.

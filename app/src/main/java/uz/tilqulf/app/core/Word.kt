@@ -65,7 +65,8 @@ object Topics {
         "ielts_c1" to "Akademik lugʻat: AWL 6–10 (C1)",
         "collocations" to "Kollokatsiyalar (B2)",
         "phrasal" to "Phrasal verbs (C1)",
-        "colloc_adv" to "Akademik kollokatsiyalar (C1)",
+        "colloc_adv" to "Akademik kollokatsiyalar (C1–C2)",
+        "idioms" to "Idiomalar (C2)",
     )
 
     val keys: Set<String> = all.map { it.first }.toSet()

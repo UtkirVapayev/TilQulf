@@ -22,7 +22,7 @@ data class CourseUnit(
     val lessons: List<CourseLesson>,
 )
 
-/** 0 → C1 kurs xaritasi: daraja → boʻlim (mavzu) → dars (6 ta soʻz). */
+/** 0 → C2 kurs xaritasi: daraja → boʻlim (mavzu) → dars (6 ta soʻz). */
 object Course {
     const val LESSON_SIZE = 6
     const val MAX_LESSONS_PER_UNIT = 5
@@ -34,6 +34,7 @@ object Course {
         CourseLevel("B1", "B1 · Intermediate", "Mustaqil muloqot, akademik bogʻlovchilar"),
         CourseLevel("B2", "B2 · Upper-Intermediate", "Akademik lugʻat (AWL 1–5), kollokatsiyalar, erkin muhokama"),
         CourseLevel("C1", "C1 · Advanced", "AWL 6–10, phrasal verbs, akademik kollokatsiyalar, rasmiy uslub"),
+        CourseLevel("C2", "C2 · Proficiency", "Idiomalar, nozik kollokatsiyalar, ona tilidek erkin uslub"),
     )
 
     private val emojis = mapOf(
@@ -43,7 +44,7 @@ object Course {
         "hobbies" to "⚽", "society" to "🏛️", "culture" to "🎨",
         "ielts" to "📘", "ielts_c1" to "📕", "collocations" to "🔗",
         "greetings" to "👋", "starter" to "🌱",
-        "phrasal" to "🧗", "colloc_adv" to "🔗",
+        "phrasal" to "🧗", "colloc_adv" to "🔗", "idioms" to "🎭",
     )
 
     fun levelTitle(code: String): String = levels.firstOrNull { it.code == code }?.title ?: code
@@ -92,7 +93,7 @@ object Course {
             }
             val byTopic = ofLevel.groupBy { it.topic }.toList()
                 .sortedBy { (t, _) -> topicOrder.indexOf(t).let { if (it < 0) Int.MAX_VALUE else it } }
-            val wordList = byTopic.flatMap { (topic, list) -> wordUnits(level, topic, list) }
+            val wordList = spread(byTopic.map { (topic, list) -> wordUnits(level, topic, list) })
             val gram = grammar.filter { it.level.equals(level, ignoreCase = true) && it.lessons.isNotEmpty() }
                 .map { specialUnit("G", level, it) }
             units += interleave(wordList, gram)
@@ -100,6 +101,16 @@ object Course {
         var i = 0
         return units.map { u -> u.copy(lessons = u.lessons.map { it.copy(index = i++) }) }
     }
+
+    /**
+     * Mavzular boʻlimlarini daraja ichida teng aralashtiradi: har bir mavzuning boʻlimlari daraja boʻylab
+     * bir tekis tarqaladi (masalan, B2: AWL 1, AWL 2, Kollokatsiya 1, AWL 3 …), bir xil mavzu uzun blok boʻlib kelmaydi.
+     * Har mavzu ichidagi tartib (chastota) saqlanadi; teng holatda mavzular tartibi.
+     */
+    internal fun <T> spread(groups: List<List<T>>): List<T> =
+        groups.flatMapIndexed { g, list -> list.mapIndexed { k, u -> Triple((k + 0.5) / list.size, g, u) } }
+            .sortedWith(compareBy({ it.first }, { it.second }))
+            .map { it.third }
 
     /** Grammatika boʻlimlarini lugʻat boʻlimlari orasiga teng qadam bilan joylaydi (lugʻat bilan boshlanadi). */
     internal fun <T> interleave(main: List<T>, extra: List<T>): List<T> {
@@ -190,7 +201,7 @@ class PlacementSession(
     val perLevel: Int = 6,
     val passMark: Int = 5,
 ) {
-    private val order = listOf("A1", "A2", "B1", "B2", "C1").filter { lv -> all.count { it.level == lv } >= perLevel + 3 }
+    private val order = listOf("A1", "A2", "B1", "B2", "C1", "C2").filter { lv -> all.count { it.level == lv } >= perLevel + 3 }
     private var levelIdx = 0
     private var questions: List<QuizQuestion> = LevelQuiz.questions(order[0], all, perLevel, random)
     private var qIdx = 0

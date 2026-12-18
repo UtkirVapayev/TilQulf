@@ -12,8 +12,8 @@ android {
         applicationId = "uz.tilqulf.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 29
-        versionName = "0.29.0"
+        versionCode = 30
+        versionName = "0.30.0"
     }
 
     // Doimiy imzo kaliti: CI uni GitHub Secrets'dan oladi (SIGNING_KEYSTORE_BASE64 → fayl, SIGNING_PASSWORD).

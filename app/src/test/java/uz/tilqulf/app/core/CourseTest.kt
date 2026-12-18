@@ -29,7 +29,7 @@ class CourseTest {
         assertTrue(units.all { it.lessons.size in 1..Course.MAX_LESSONS_PER_UNIT })
         // Darajalar tartibi: PRE → A1 → A2 → B1 → B2 → C1
         val levelOrder = units.map { it.level }.distinct()
-        assertEquals(listOf("PRE", "A1", "A2", "B1", "B2", "C1"), levelOrder)
+        assertEquals(listOf("PRE", "A1", "A2", "B1", "B2", "C1", "C2"), levelOrder)
         assertEquals("greetings", lessons.first().words.first().topic)
     }
 
@@ -69,8 +69,8 @@ class CourseTest {
     fun placement() {
         val genius = PlacementSession(words, Random(1))
         while (genius.current != null) genius.answer(genius.current!!.correct)
-        assertEquals("C1", genius.result)
-        assertEquals(listOf("A1", "A2", "B1", "B2", "C1"), genius.passed)
+        assertEquals("C2", genius.result)
+        assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), genius.passed)
 
         val beginner = PlacementSession(words, Random(2))
         var n = 0
@@ -89,5 +89,17 @@ class CourseTest {
         assertEquals(10, qs.size)
         assertTrue(qs.all { it.options.size == 5 && it.correct in it.options && it.options.last() == LevelQuiz.DONT_KNOW })
         assertTrue(qs.all { it.options.dropLast(1).toSet().size == 4 })
+    }
+
+    /** Daraja ichida bir mavzu uzun blok boʻlib kelmaydi: B2 da kollokatsiyalar AWL orasida. */
+    @Test
+    fun topicsAreSpreadWithinLevel() {
+        assertEquals(listOf("a1", "b1", "a2", "a3", "b2", "a4"), Course.spread(listOf(listOf("a1", "a2", "a3", "a4"), listOf("b1", "b2"))))
+        val b2 = units.filter { it.level == "B2" && !it.id.startsWith("G-") }
+        val firstColloc = b2.indexOfFirst { it.id.contains("collocations") }
+        assertTrue("kollokatsiya $firstColloc / ${b2.size}", firstColloc in 1 until b2.size / 2)
+        // Chastota tartibi saqlanadi: mavzu ichida 1, 2, 3 …
+        val awl = b2.filter { it.id.startsWith("B2-ielts-") }.map { it.id.substringAfterLast('-').toInt() }
+        assertEquals(awl.sorted(), awl)
     }
 }

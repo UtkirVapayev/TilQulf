@@ -14,14 +14,14 @@ class GrammarTest {
     private val grammar by lazy { StarterParser.parse(asset("grammar.txt")) }
     private val starter by lazy { StarterParser.parse(asset("starter.txt")) }
     private val words by lazy { WordParser.parse(asset("words.tsv")) }
-    private val levels = listOf("A1", "A2", "B1", "B2", "C1")
+    private val levels = listOf("A1", "A2", "B1", "B2", "C1", "C2")
 
     @Test
     fun contentIsWellFormed() {
         assertTrue(grammar.all { it.level in levels })
         assertEquals(levels, grammar.map { it.level }.distinct())
         val lessons = grammar.flatMap { it.lessons }
-        assertTrue("mavzular: ${lessons.size}", lessons.size >= 68)
+        assertTrue("mavzular: ${lessons.size}", lessons.size >= 75)
         for (lv in levels) assertTrue(lv, lessons.count { l -> grammar.first { l in it.lessons }.level == lv } >= 7)
         assertEquals(lessons.size, lessons.map { it.id }.toSet().size)
         // Starter dars id lari bilan toʻqnashmaydi.
