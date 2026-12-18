@@ -1,0 +1,183 @@
+package uz.tilqulf.app.ui
+
+import android.content.Context
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import uz.tilqulf.app.core.MiniGame
+import uz.tilqulf.app.data.StoryRepository
+
+/**
+ * Ekranlar ochilishini tekshiradigan “tutun” testlari (Robolectric — emulyatorsiz, JVM da).
+ * Har bir test toza ilova holatidan boshlanadi.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+class SmokeTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun click(text: String, substring: Boolean = false) {
+        val node = rule.onAllNodesWithText(text, substring = substring)[0]
+        runCatching { node.performScrollTo() }
+        node.performClick()
+        rule.waitForIdle()
+    }
+
+    private fun shown(text: String, substring: Boolean = true) {
+        rule.onAllNodesWithText(text, substring = substring)[0].assertExists()
+    }
+
+    @Test
+    fun homeShowsMainBlocks() {
+        shown("NowEnglish")
+        shown("Kunlik vazifalar")
+        shown("Qayerdan boshlaymiz?")
+        shown("Boʻlimlar")
+        assertTrue(rule.onAllNodesWithText("IELTS", substring = true).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun startFromZeroOpensCourseMap() {
+        click("Noldan boshlash", substring = true)
+        shown("Kurs xaritasi: 0 → C1")
+    }
+
+    @Test
+    fun placementTestStarts() {
+        click("Darajamni aniqlash testi", substring = true)
+        shown("Darajani aniqlash")
+    }
+
+    @Test
+    fun grammar() {
+        click("Grammatika")
+        shown("Grammatika: 0 → C1")
+    }
+
+    @Test
+    fun stories() {
+        click("Hikoyalar")
+        shown("Hikoyalar A1 → B2")
+        val first = StoryRepository(ApplicationProvider.getApplicationContext()).book.stories.first()
+        click(first.title)
+        click("Tushunish savollariga oʻtish", substring = true)
+        shown("Tushunish savollari")
+    }
+
+    @Test
+    fun pronunciation() {
+        click("Talaffuz")
+        click("✍️ Diktant")
+        shown("Gap 1 /")
+    }
+
+    @Test
+    fun shadowing() {
+        click("Talaffuz")
+        click("🎙️ Shadowing")
+        shown("Tinglang")
+    }
+
+    @Test
+    fun gamesWithoutLearnedWords() {
+        click("Mini oʻyinlar")
+        shown("Mini oʻyinlar")
+        click(MiniGame.entries.first().title, substring = true)
+        rule.mainClock.advanceTimeBy(2_000)
+        shown(MiniGame.entries.first().title)
+    }
+
+    @Test
+    fun diagnostics() {
+        click("Diagnostika")
+        shown("Diagnostika va hisobot")
+        click("Testni boshlash")
+        shown("1/4")
+    }
+
+    @Test
+    fun freePractice() {
+        click("Erkin mashq")
+        shown("Erkin mashq")
+    }
+
+    @Test
+    fun achievements() {
+        click("Nishonlar")
+        shown("Nishonlar")
+        shown("Vazifachi")
+    }
+
+    @Test
+    fun scheduleAndSettings() {
+        click("Jadval")
+        shown("Jadval va sozlamalar")
+        shown("♾️ Cheksiz")
+        shown("📌 Ekranni mahkamlash")
+        shown("Qulfda Diktant ham")
+        assertTrue(rule.onAllNodesWithText("Gemini", substring = true).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun permissionsTab() {
+        rule.onNodeWithText("Ruxsatlar").performClick()
+        rule.waitForIdle()
+        assertTrue(rule.onAllNodesWithText("Ruxsatlar").fetchSemanticsNodes().size >= 2)
+    }
+
+    @Test
+    fun widgetBuilds() {
+        assertNotNull(WordWidget.build(ApplicationProvider.getApplicationContext()))
+    }
+}
+
+/** Qulf ekrani: qulf holatida ochiladi va tanlov/dars koʻrinadi. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+class LockSmokeTest {
+    @get:Rule
+    val rule = createEmptyComposeRule()
+
+    private fun lockNow() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        ctx.getSharedPreferences("lock", Context.MODE_PRIVATE).edit()
+            .putBoolean("locked", true).putLong("started_at", System.currentTimeMillis()).commit()
+    }
+
+    @Test
+    fun lockShowsChoiceAndLesson() {
+        lockNow()
+        ActivityScenario.launch(LockActivity::class.java).use {
+            rule.waitForIdle()
+            rule.onAllNodesWithText("Bugungi vazifani tanlang")[0].assertIsDisplayed()
+            rule.onAllNodesWithText("📘 Kurs darsi")[0].performClick()
+            rule.waitForIdle()
+            rule.onAllNodesWithText("Favqulodda", substring = true)[0].assertExists()
+        }
+    }
+
+    @Test
+    fun lockGameMode() {
+        lockNow()
+        ActivityScenario.launch(LockActivity::class.java).use {
+            rule.waitForIdle()
+            rule.onAllNodesWithText("🎮 Mini oʻyin")[0].performClick()
+            rule.waitForIdle()
+            rule.onAllNodesWithText("Oʻyinni tanlang", substring = true)[0].assertExists()
+        }
+    }
+}

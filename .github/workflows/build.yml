@@ -35,6 +35,12 @@ jobs:
           fi
       - name: Unit testlar
         run: ./gradlew --no-daemon testDebugUnitTest
+      - name: Test hisobotlari
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: app/build/reports/tests/
       - name: APK yigʻish
         run: ./gradlew --no-daemon assembleRelease
       - name: Imzoni tekshirish
