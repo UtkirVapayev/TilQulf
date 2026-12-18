@@ -452,6 +452,12 @@ internal fun SettingsTab(tick: Int, onOnboarding: () -> Unit) {
                 "🧭", Brand.Violet, "Sozlash yoʻriqnomasi", "Birinchi ochilishdagi qadamlarni qayta koʻrish",
                 trailing = { OutlinedButton(onClick = onOnboarding) { Text("Ochish") } },
             )
+            RowDivider()
+            SettingRow(
+                "📚", Brand.Blue, "Lugʻat manbalari",
+                "Soʻz darajalari: CEFR-J Vocabulary Profile 1.5 (© Tono Lab, TUFS) va " +
+                    "Octanove C1/C2 Vocabulary Profile (CC BY-SA 4.0). Tarjima va misollar — NowEnglish.",
+            )
         }
 
         Button(

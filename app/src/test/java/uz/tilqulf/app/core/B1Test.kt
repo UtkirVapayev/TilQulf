@@ -15,7 +15,7 @@ class B1Test {
 
     @Test
     fun volumeAndTopics() {
-        assertTrue("B1: ${b1.size}", b1.size in 600..800)
+        assertTrue("B1: ${b1.size}", b1.size in 900..1300)
         val topics = b1.groupBy { it.topic }
         assertTrue("mavzular: ${topics.keys}", topics.size >= 14)
         topics.forEach { (t, ws) -> assertTrue("$t: ${ws.size}", ws.size >= 20) }

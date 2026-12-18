@@ -11,7 +11,7 @@ IELTS boʻlimi (Reading, Listening, Writing, Speaking, AI baholash) alohida loyi
 [`arxiv/ielts`](../../tree/arxiv/ielts) shoxchasida saqlangan.
 
 ## Imkoniyatlar
-- Kurs xaritasi 0 → C2: ~2200 soʻz/ibora (chastota boʻyicha), 77 grammatika mavzusi, oʻzbekcha tushuntirish va misollar.
+- Kurs xaritasi 0 → C2: ~5000 soʻz/ibora (CEFR darajalari boʻyicha: A1 ~730, A2 ~830, B1 ~1090, B2 ~1060, C1 ~760, C2 ~470), 77 grammatika mavzusi, oʻzbekcha tushuntirish va misollar.
 - 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, boʻsh joyni toʻldirish, gap tuzish, gapirish.
 - FSRS oraliqli takrorlash, darajani aniqlash testi, diagnostika va haftalik hisobot.
 - Hikoyalar (A1 → B2), talaffuz (minimal juftlar, shadowing, diktant), mini oʻyinlar.
@@ -53,3 +53,9 @@ Bekor qilish: ilova ichidan Device Owner’ni olib tashlash yoki zavod sozlamala
 ## Lug‘atni kengaytirish
 `app/src/main/assets/words.tsv` — har qator: `inglizcha|o‘zbekcha|inglizcha misol|o‘zbekcha misol|daraja|mavzu|so‘z oilasi` (masalan `B2|ielts|analysis (n), analytical (adj)`).
 Qatorlar chastota bo‘yicha tartiblangan: yuqoridagilar birinchi o‘rgatiladi.
+
+## Lugʻat manbalari
+Soʻzlarning CEFR darajalari quyidagi ochiq roʻyxatlar asosida belgilangan (tarjima va misollar — NowEnglish jamoasiniki):
+- **CEFR-J Vocabulary Profile 1.5** — © Tono Laboratory, Tokyo University of Foreign Studies (TUFS). Tijoriy foydalanish ham bepul, manbani koʻrsatish sharti bilan.
+- **Octanove Vocabulary Profile C1/C2 1.0** — © Octanove Labs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Soʻzlarni tartiblash uchun yordamchi sifatida: hermitdave/FrequencyWords (OpenSubtitles chastota roʻyxati).
