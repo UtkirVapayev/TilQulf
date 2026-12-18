@@ -143,6 +143,33 @@ object WordDiff {
         candidates.map { compare(expected, it) }.maxByOrNull { it.score }
 }
 
+/**
+ * Talaffuz bahosi (0–100): nutqni tanish natijasini kutilgan matn bilan solishtiradi.
+ * Soʻzlar aniqligi (70%) + harflar oʻxshashligi (30%); pastroq variantlar va past ishonch (confidence) biroz kamaytiradi.
+ */
+object PronScore {
+    data class Result(val percent: Int, val diff: DiffResult, val heard: String) {
+        val grade: String get() = grade(percent)
+    }
+
+    fun grade(percent: Int): String = when {
+        percent >= 90 -> "🌟 Ajoyib"
+        percent >= 75 -> "👍 Yaxshi"
+        percent >= 55 -> "🙂 Yomon emas"
+        else -> "🔁 Yana urinib koʻring"
+    }
+
+    fun score(expected: String, candidates: List<String>, confidences: FloatArray? = null): Result? =
+        candidates.mapIndexedNotNull { i, c ->
+            if (c.isBlank()) return@mapIndexedNotNull null
+            val diff = WordDiff.compare(expected, c)
+            val base = 0.7 * diff.score + 0.3 * TextMatch.similarity(expected, c)
+            val rank = 1.0 - 0.04 * i
+            val conf = confidences?.getOrNull(i)?.takeIf { it > 0f }?.let { 0.8 + 0.2 * it } ?: 1.0
+            Result((base * rank * conf * 100).toInt().coerceIn(0, 100), diff, c)
+        }.maxByOrNull { it.percent }
+}
+
 object Dictation {
     /** Diktant gaplari: darajangizgacha boʻlgan soʻzlarning misol gaplaridan (4–12 soʻz). */
     fun pick(words: List<Word>, level: String, random: Random, count: Int = 5): List<Word> {

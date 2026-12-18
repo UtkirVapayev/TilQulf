@@ -160,6 +160,8 @@ private fun MainScreen(tick: Int) {
                 AchievementsScreen(modifier = m, onBack = { aiScreen = null })
             } else if (aiScreen == "grammar") {
                 GrammarHost(modifier = m, onExit = { aiScreen = null })
+            } else if (aiScreen == "duel") {
+                DuelHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "games") {
                 GamesHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "stories") {
@@ -363,6 +365,7 @@ private fun HomeTab(
             Tile("📚", "Hikoyalar", "A1 → B2, lugʻat bilan", Brand.Coral) { onAi("stories") },
             Tile("🗣️", "Talaffuz", "Juftlar, shadowing, diktant", Color(0xFF00897B)) { onAi("pron") },
             Tile("🎮", "Mini oʻyinlar", "Tez va qiziqarli mashq", Brand.Amber) { onAi("games") },
+            Tile("⚔️", "Duel", "Doʻstingiz bilan bellashuv", Color(0xFF6D4C41)) { onAi("duel") },
             Tile("📊", "Diagnostika", "Daraja testi va hisobot", Color(0xFF1E88E5)) { onAi("diag") },
             Tile("🔁", "Erkin mashq", "Tanlangan mavzular", Color(0xFF43A047)) { onPractice() },
             Tile("🏅", "Nishonlar", "Yutuqlaringiz", Color(0xFFD81B60)) { onAi("badges") },

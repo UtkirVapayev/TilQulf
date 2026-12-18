@@ -14,6 +14,10 @@ class SpeechListener(context: Context) {
 
     val available: Boolean get() = recognizer != null
 
+    /** Oxirgi natija variantlarining ishonch darajalari (0..1), tizim bermasa null. */
+    var lastConfidences: FloatArray? = null
+        private set
+
     fun listen(onText: (List<String>) -> Unit, onFail: (String) -> Unit) {
         val r = recognizer ?: run { onFail("Nutqni tanish mavjud emas"); return }
         r.setRecognitionListener(object : RecognitionListener {
@@ -35,6 +39,7 @@ class SpeechListener(context: Context) {
                 )
             }
             override fun onResults(results: Bundle?) {
+                lastConfidences = results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)
                 onText(results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty())
             }
         })

@@ -47,6 +47,8 @@ import uz.tilqulf.app.core.Exercise
 import uz.tilqulf.app.core.ExerciseType
 import uz.tilqulf.app.core.Gap
 import uz.tilqulf.app.core.LessonSession
+import uz.tilqulf.app.core.PronScore
+import uz.tilqulf.app.data.PronRepository
 import uz.tilqulf.app.core.TextMatch
 import uz.tilqulf.app.core.Word
 import uz.tilqulf.app.core.Course
@@ -330,8 +332,10 @@ private fun SpeakView(
 ) {
     var listening by remember { mutableStateOf(false) }
     var heard by remember { mutableStateOf<String?>(null) }
+    var score by remember { mutableStateOf<PronScore.Result?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var fails by remember { mutableIntStateOf(0) }
+    val context = LocalContext.current
     DisposableEffect(Unit) { onDispose { listener?.cancel() } }
 
     PromptCard(word.exampleEn, word.exampleUz)
@@ -345,6 +349,9 @@ private fun SpeakView(
                 onText = { results ->
                     listening = false
                     heard = results.firstOrNull()
+                    score = PronScore.score(word.exampleEn, results, listener?.lastConfidences)?.also {
+                        PronRepository(context).addScore(it.percent)
+                    }
                     if (TextMatch.isSpokenMatch(results, word.exampleEn)) {
                         onAnswer(true)
                     } else {
@@ -363,7 +370,8 @@ private fun SpeakView(
     ) {
         Text(if (listening) "🎤 Tinglayapman…" else "🎤 Gapirish")
     }
-    heard?.let { Text("Siz: “$it”", style = MaterialTheme.typography.bodyLarge) }
+    val sc = score
+    if (sc != null) PronScoreView(sc) else heard?.let { Text("Siz: “$it”", style = MaterialTheme.typography.bodyLarge) }
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     if (enabled && fails >= 2) {
         TextButton(onClick = { onAnswer(false) }) { Text("Keyinroq urinib koʻraman") }

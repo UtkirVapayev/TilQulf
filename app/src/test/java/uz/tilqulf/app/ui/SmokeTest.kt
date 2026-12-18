@@ -156,6 +156,16 @@ class SmokeTest {
     }
 
     @Test
+    fun duel() {
+        click("Duel")
+        shown("Doʻstingiz bilan bellashing")
+        click("⚔️ Boshlash")
+        shown("Telefonni", substring = true)
+        click("✅ Tayyorman")
+        shown("1/10", substring = true)
+    }
+
+    @Test
     fun widgetBuilds() {
         assertNotNull(WordWidget.build(ApplicationProvider.getApplicationContext()))
     }

@@ -26,6 +26,16 @@ class PronRepository(context: Context) {
         if (percent > (best(id) ?: -1)) sp.edit().putInt("best:$id", percent).apply()
     }
 
+    /** Talaffuz ballari: oʻrtacha (oxirgi 50 ta urinish boʻyicha). */
+    fun addScore(percent: Int) {
+        val list = (scores() + percent).takeLast(50)
+        sp.edit().putString("scores", list.joinToString(",")).apply()
+    }
+
+    fun scores(): List<Int> = (sp.getString("scores", "") ?: "").split(',').mapNotNull { it.toIntOrNull() }
+
+    val averageScore: Int? get() = scores().takeIf { it.isNotEmpty() }?.average()?.toInt()
+
     companion object {
         @Volatile private var cached: PronBook? = null
     }

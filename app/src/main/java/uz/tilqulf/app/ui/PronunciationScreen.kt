@@ -55,6 +55,7 @@ import uz.tilqulf.app.core.PairKind
 import uz.tilqulf.app.core.PairSpeakCheck
 import uz.tilqulf.app.core.Reward
 import uz.tilqulf.app.core.SpeakVerdict
+import uz.tilqulf.app.core.PronScore
 import uz.tilqulf.app.core.WordDiff
 import uz.tilqulf.app.core.Xp
 import uz.tilqulf.app.data.CourseRepository
@@ -121,6 +122,18 @@ private fun PronMenu(repo: PronRepository, refresh: Int, modifier: Modifier, onB
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            val avg = remember(refresh) { repo.averageScore }
+            if (avg != null) {
+                Card(Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("🎯", style = MaterialTheme.typography.headlineMedium)
+                        Column(Modifier.padding(start = 12.dp)) {
+                            Text("Talaffuz balingiz: $avg / 100", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text("Oxirgi ${repo.scores().size} ta urinish oʻrtachasi · ${PronScore.grade(avg)}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
             Card(onClick = { onOpen("shadow") }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp)) {
                     Text("🎙️ Shadowing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -393,9 +406,31 @@ private fun PairSpeaking(set: MinimalSet, speaker: Speaker, listener: SpeechList
     }
 }
 
+/** Talaffuz bahosi: katta foiz, baho va soʻzlar (yashil — aniq, qizil — aniq eshitilmadi). */
+@Composable
+internal fun PronScoreView(r: PronScore.Result) {
+    val color = when {
+        r.percent >= 75 -> GoodColor
+        r.percent >= 55 -> Brand.Amber
+        else -> BadColor
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("🎯 ${r.percent}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, color = color)
+                Text(" / 100  ", style = MaterialTheme.typography.titleMedium)
+                Text(r.grade, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+            LinearProgressIndicator(progress = { r.percent / 100f }, color = color, modifier = Modifier.fillMaxWidth())
+            DiffView(r.diff)
+            Text("Eshitildi: “${r.heard}”", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DiffView(d: DiffResult) {
+internal fun DiffView(d: DiffResult) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (t in d.tokens) {
             Text(
@@ -418,7 +453,7 @@ private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: Speec
     }
     val lines = remember(level) { repo.book.shadows.filter { it.level == level }.shuffled() }
     var index by remember(level) { mutableIntStateOf(0) }
-    var result by remember(level, index) { mutableStateOf<DiffResult?>(null) }
+    var result by remember(level, index) { mutableStateOf<PronScore.Result?>(null) }
     var status by remember(level, index) { mutableStateOf<String?>(null) }
     var listening by remember { mutableStateOf(false) }
     var scores by remember(level) { mutableStateOf(listOf<Float>()) }
@@ -458,10 +493,13 @@ private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: Speec
                         listener.listen(
                             onText = { c ->
                                 listening = false
-                                val d = WordDiff.best(line.en, c)
+                                val d = PronScore.score(line.en, c, listener.lastConfidences)
                                 result = d
                                 status = null
-                                if (d != null) scores = scores + d.score
+                                if (d != null) {
+                                    scores = scores + d.percent / 100f
+                                    repo.addScore(d.percent)
+                                }
                             },
                             onFail = { listening = false; status = it },
                         )
@@ -472,13 +510,7 @@ private fun ShadowScreen(repo: PronRepository, speaker: Speaker, listener: Speec
             }
             status?.let { Text(it) }
             result?.let { d ->
-                val pct = (d.score * 100).toInt()
-                Text("Aniqlik: $pct%  " + when {
-                    pct >= 90 -> "🌟 Zoʻr!"
-                    pct >= 70 -> "👍 Yaxshi"
-                    else -> "🔁 Yana bir bor"
-                }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                DiffView(d)
+                PronScoreView(d)
                 Text("Qizil soʻzlar aniq eshitilmadi — ularni sekin tinglab, qayta urinib koʻring.", style = MaterialTheme.typography.bodySmall)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
