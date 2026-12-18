@@ -77,6 +77,7 @@ import java.util.Locale
  */
 class LockActivity : ComponentActivity() {
     private var completedHere = false
+    private var pinAsked = false
 
     companion object {
         const val EXTRA_WAKE = "wake"
@@ -171,7 +172,9 @@ class LockActivity : ComponentActivity() {
     private fun enterKiosk() {
         if (!AdminReceiver.isDeviceOwner(this)) {
             // Oddiy rejim: Android'ning ekranni mahkamlash funksiyasi (foydalanuvchi tasdiqlaydi).
-            if (AppSettings(this).pinScreen) {
+            // Bir qulf davomida faqat bir marta soʻraymiz: rad etilsa, dialog qayta-qayta chiqmasin.
+            if (AppSettings(this).pinScreen && !pinAsked) {
+                pinAsked = true
                 try {
                     val am = getSystemService(ActivityManager::class.java)
                     if (am.lockTaskModeState == ActivityManager.LOCK_TASK_MODE_NONE) startLockTask()

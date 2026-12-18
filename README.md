@@ -1,22 +1,26 @@
 # NowEnglish 🇬🇧🔒
 
-Ingliz tilini **noldan C2 (Proficiency) darajasigacha** tez va oson o‘rgatadigan Android ilova:
+Ingliz tilini **noldan C1 (Advanced) darajasigacha** oʻzbek tilida oʻrgatadigan Android ilova:
 ilmiy metodikalar (FSRS, faol eslash, tushunarli input, shadowing), gamifikatsiya (XP, darajalar,
-nishonlar, oʻyinlar) va **majburiy kunlik intizom** — belgilangan vaqtda telefon qulflanadi va
+nishonlar, seriya, kunlik vazifalar, oʻyinlar) va **majburiy kunlik intizom** — belgilangan vaqtda telefon qulflanadi va
 faqat dars muvaffaqiyatli tugagach ochiladi.
 
-Batafsil reja va metodika: [docs/REJA.md](docs/REJA.md) · IELTS 9 yo‘l xaritasi: [docs/IELTS_REJA.md](docs/IELTS_REJA.md)
+Reja va metodika: [docs/REJA.md](docs/REJA.md) · Biznes reja: [docs/BIZNES_REJA.md](docs/BIZNES_REJA.md)
+
+IELTS boʻlimi (Reading, Listening, Writing, Speaking, AI baholash) alohida loyiha uchun
+[`arxiv/ielts`](../../tree/arxiv/ielts) shoxchasida saqlangan.
 
 ## Imkoniyatlar
-- 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, bo‘sh joyni to‘ldirish (IELTS uslubi), gap tuzish, gapirish.
-- FSRS oraliqli takrorlash (Anki’dagi zamonaviy algoritm), chastotali lug‘at (1086 ta so‘z/ibora, 17 mavzu, jumladan to‘liq IELTS Academic Word List, kollokatsiyalar, so‘z oilalari, A1→B1 darajalar, oʻzbekcha tarjima va misollar).
-- IELTS Reading: 6 ta akademik matn, T/F/NG, Multiple Choice, Matching Headings, Sentence Completion; taymer, taxminiy band, oʻzbekcha izohlar; ixtiyoriy ravishda qulfga ulanadi.
-- IELTS Listening: 6 ta boʻlim (Part 1–4), bir nechta TTS ovozi (UK/US/AU), imtihon va mashq rejimlari, qatʼiy imlo tekshiruvi, transkript; ixtiyoriy ravishda qulfga ulanadi.
-- IELTS Writing va Speaking: Claude API orqali AI baholash (4/3 mezon boʻyicha band, oʻzbekcha izohlar, tuzatishlar, band 9 namunalar). Foydalanuvchi oʻz Anthropic API kalitini “Jadval” boʻlimiga kiritadi.
-- Jadval: kuniga istalgancha qulf vaqti, har darsda 3–10 yangi so‘z.
-- Qulf: AlarmManager + qulf ekrani ustidagi Activity + Accessibility qo‘riqchi + ixtiyoriy kiosk (Device Owner).
-- Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish, qo‘ng‘iroq paytida kechiktirish.
-- Statistika: 🔥 seriya, o‘rganilgan / mustahkam / takrorlash kerak bo‘lgan so‘zlar.
+- Kurs xaritasi 0 → C1: ~2000 soʻz/ibora (chastota boʻyicha), 70 grammatika mavzusi, oʻzbekcha tushuntirish va misollar.
+- 7 xil mashq: tanishish, tarjima tanlash, tinglab tanlash, yozish, boʻsh joyni toʻldirish, gap tuzish, gapirish.
+- FSRS oraliqli takrorlash, darajani aniqlash testi, diagnostika va haftalik hisobot.
+- Hikoyalar (A1 → B2), talaffuz (minimal juftlar, shadowing, diktant), mini oʻyinlar.
+- Gamifikatsiya: XP, darajalar, nishonlar, 🔥 seriya va 🧊 seriya himoyasi, 📋 kunlik vazifalar.
+- Bosh ekran vidjeti: “soat soʻzi” (avval takrorlash kerak boʻlgan soʻzlar).
+- Qulf: jadval, cheksiz rejim, qoʻshimcha bosqichlar (hikoya, talaffuz, shadowing, diktant, mini oʻyin),
+  📌 ekranni mahkamlash (Android funksiyasi), Accessibility qoʻriqchi, ixtiyoriy kiosk (Device Owner).
+- Xavfsizlik: 112, avto-ochilish, PIN/favqulodda ochish.
+- Internet talab qilmaydi: barcha maʼlumot faqat telefonda.
 
 ## Yigʻish
 **Tayyor APK (eng oson):** [Releases](../../releases/latest) sahifasidan `NowEnglish.apk` ni yuklab oling

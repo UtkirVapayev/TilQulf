@@ -1,4 +1,7 @@
-# NowEnglish — 0 dan C2 gacha: loyiha rejasi
+# NowEnglish — 0 dan C1 gacha: loyiha rejasi
+
+> **0.29.0 dan:** maqsad — C1. IELTS boʻlimi va C2 kontenti `arxiv/ielts` shoxchasiga koʻchirildi
+> (keyinchalik alohida loyiha). Quyidagi tarix oʻzgartirilmagan.
 
 **Maqsad:** ingliz tilini noldan (alifbo) **C2 (Proficiency)** darajasigacha tez va oson oʻrgatish —
 eng samarali metodikalar, gamifikatsiya va oʻyinlar bilan. **Qulf** (belgilangan vaqtda telefon bloklanadi,
@@ -60,5 +63,6 @@ vazifa bajarilgach ochiladi) — intizomning asosi sifatida saqlanadi.
 - ✅ **Qulf sozlamalari** (0.26.0) — maksimal qulf vaqtiga “Cheksiz” varianti; quvvat tugmasi bilan ekranni oʻchirish tuzatildi (qulf ekrani ekranni faqat rejalashtirilgan vaqtda yoqadi); qulfdagi qoʻshimcha bosqichlar Reading/Listening oʻrniga Hikoya va Talaffuz.
 - ✅ **Oʻrnatish muammolari** (0.27.0) — doimiy imzo kaliti (GitHub Secrets) bilan release APK, fayl nomi `NowEnglish.apk`, har versiya GitHub Releases sahifasida toʻgʻridan-toʻgʻri yuklab olish havolasi bilan.
 - ✅ **Qulfda Shadowing va Diktant** (0.28.0) — sozlamada yoqiladi: 5 ta gapni ovoz chiqarib takrorlash (mikrofon boʻlmasa tinglab oʻtish) va 5 ta gapni eshitib yozish.
+- ✅ **C1 yoʻnalishi + odat mexanikasi** (0.29.0) — IELTS va C2 arxivlandi (`arxiv/ielts`), kurs 0 → C1; 🧊 seriya himoyasi (har 7 kunda +1, koʻpi bilan 2), 📋 kunlik vazifalar (3 ta, bonus XP), bosh ekran vidjeti “soat soʻzi”, 📌 ekranni mahkamlash rejimi, internet ruxsati olib tashlandi, Robolectric UI testlari.
 
 Mavjud modullar saqlanadi: lugʻat (1086 soʻz, FSRS), IELTS Reading/Listening, Writing/Speaking (AI), qulf.
