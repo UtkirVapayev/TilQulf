@@ -44,6 +44,7 @@ import uz.tilqulf.app.core.CourseLesson
 import uz.tilqulf.app.core.LevelQuiz
 import uz.tilqulf.app.core.PlacementSession
 import uz.tilqulf.app.core.QuizQuestion
+import uz.tilqulf.app.data.CertStore
 import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.WordRepository
 import uz.tilqulf.app.lock.LockManager
@@ -60,21 +61,27 @@ fun CourseHost(route: String, onRoute: (String) -> Unit, onExit: () -> Unit) {
             route.startsWith("lesson:") -> CourseLessonScreen(route.removePrefix("lesson:"), m) { onRoute("map") }
             route == "placement" -> PlacementScreen(m, onDone = { onRoute("map") }, onExit = onExit)
             route.startsWith("test:") -> LevelTestScreen(route.removePrefix("test:"), m) { onRoute("map") }
+            route.startsWith("exam:") -> {
+                val lv = route.removePrefix("exam:")
+                ExamScreen(lv, m, onBack = { onRoute("map") }, onCertificate = { onRoute("cert:$lv") })
+            }
+            route.startsWith("cert:") -> CertificateScreen(route.removePrefix("cert:"), m) { onRoute("map") }
             else -> {
                 BackHandler { onExit() }
-                CourseMap(m, onBack = onExit, onLesson = { onRoute("lesson:${it.id}") }, onTest = { onRoute("test:$it") })
+                CourseMap(m, onBack = onExit, onLesson = { onRoute("lesson:${it.id}") }, onTest = { onRoute(it) })
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun CourseMap(modifier: Modifier, onBack: () -> Unit, onLesson: (CourseLesson) -> Unit, onTest: (String) -> Unit) {
     val context = LocalContext.current
     val repo = remember { CourseRepository(context) }
     val progress = remember { repo.progress() }
     val next = progress.next
+    val certs = remember { CertStore(context).all() }
     Column(modifier) {
         ScreenHeader("🗺️ Kurs xaritasi: 0 → C2", onBack = onBack)
         Column(
@@ -105,7 +112,32 @@ private fun CourseMap(modifier: Modifier, onBack: () -> Unit, onLesson: (CourseL
                             LinearProgressIndicator(progress = { done.toFloat() / all.size }, modifier = Modifier.fillMaxWidth())
                             // Oʻtkazish testi lugʻatga asoslangan: soʻzlar yetarli boʻlgan darajalardagina.
                             if (done < all.size && all.sumOf { it.words.size } >= 15) {
-                                TextButton(onClick = { onTest(level.code) }) { Text("⏭ Bilaman — test bilan oʻtkazib yuborish") }
+                                TextButton(onClick = { onTest("test:${level.code}") }) { Text("⏭ Bilaman — test bilan oʻtkazib yuborish") }
+                            }
+                        }
+                    }
+                }
+                if (level.code != "PRE" && all.isNotEmpty()) {
+                    val cert = certs.firstOrNull { it.level == level.code }
+                    val ready = done >= all.size
+                    Card(
+                        onClick = { onTest(if (cert != null) "cert:${level.code}" else "exam:${level.code}") },
+                        enabled = ready || cert != null,
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(if (cert != null) "🎓" else if (ready) "🏁" else "🔒", style = MaterialTheme.typography.headlineMedium)
+                            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                                Text("${level.code} yakuniy imtihoni", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                Text(
+                                    when {
+                                        cert != null -> "Sertifikat olingan: ${cert.percent}% · bosib koʻring"
+                                        ready -> "Tayyor! 20 savol, 80% — sertifikat"
+                                        else -> "Darajadagi barcha darslardan keyin ochiladi (${all.size - done} ta qoldi)"
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
                             }
                         }
                     }

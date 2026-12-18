@@ -171,13 +171,13 @@ class OnboardingSmokeTest {
     @Test
     fun wizardRunsToHome() {
         rule.onAllNodesWithText("Xush kelibsiz", substring = true)[0].assertExists()
-        rule.onNodeWithText("Keyingi").performClick()
+        rule.onNodeWithText("Keyingi").performScrollTo().performClick()
         rule.onNodeWithText("Noldan boshlash").performClick()
-        rule.onNodeWithText("Keyingi").performClick()
-        rule.onNodeWithText("Keyingi").performClick() // maqsad
-        rule.onNodeWithText("Keyingi").performClick() // jadval
+        rule.onNodeWithText("Keyingi").performScrollTo().performClick()
+        rule.onNodeWithText("Keyingi").performScrollTo().performClick() // maqsad
+        rule.onNodeWithText("Keyingi").performScrollTo().performClick() // jadval
         rule.onAllNodesWithText("Ruxsatlar")[0].assertExists()
-        rule.onNodeWithText("✅ Boshlash").performClick()
+        rule.onNodeWithText("✅ Boshlash").performScrollTo().performClick()
         rule.waitForIdle()
         rule.onAllNodesWithText("Kurs xaritasi", substring = true)[0].assertExists()
     }

@@ -62,6 +62,8 @@ data class GameSnapshot(
     val stories: Int = 0,
     val pron: Int = 0,
     val quests: Int = 0,
+    val certs: Int = 0,
+    val duels: Int = 0,
 )
 
 data class Achievement(
@@ -95,6 +97,9 @@ object Achievements {
         Achievement("quiz_perfect", "🏆", "Toʻliq ball", "Hikoya savollariga 100% toʻgʻri javob bering", 1) { it.perfectQuizzes },
         Achievement("quests_10", "✅", "Vazifachi", "10 ta kunlik vazifani bajaring", 10) { it.quests },
         Achievement("quests_100", "🏅", "Har kuni ishda", "100 ta kunlik vazifani bajaring", 100) { it.quests },
+        Achievement("cert_1", "🎓", "Birinchi sertifikat", "Daraja yakuniy imtihonidan oʻting", 1) { it.certs },
+        Achievement("cert_6", "👑", "C2 yoʻli", "6 ta darajaning hammasidan sertifikat oling", 6) { it.certs },
+        Achievement("duel_10", "⚔️", "Duelchi", "10 ta duel oʻynang", 10) { it.duels },
         Achievement("locks_10", "🔒", "Intizom", "Qulf darsini 10 marta bajaring", 10) { it.locks },
         Achievement("locks_100", "🛡️", "Temir iroda", "Qulf darsini 100 marta bajaring", 100) { it.locks },
         Achievement("story_1", "📚", "Hikoyaxon", "Birinchi hikoyani oʻqib, savollarga javob bering", 1) { it.stories },
