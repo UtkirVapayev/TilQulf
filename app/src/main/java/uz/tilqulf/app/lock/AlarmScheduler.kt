@@ -21,6 +21,7 @@ object AlarmScheduler {
 
     /** Barcha eski signallarni bekor qilib, sozlamalardagi vaqtlar uchun keyingi signallarni qoʻyadi. */
     fun scheduleAll(ctx: Context) {
+        ReminderReceiver.schedule(ctx)
         val am = ctx.getSystemService(AlarmManager::class.java)
         val settings = AppSettings(ctx)
         for (code in settings.scheduledCodes) {

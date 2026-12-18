@@ -31,6 +31,12 @@ class GrammarRepository(context: Context) {
         sp.edit().putString(lessonId, st.encode()).apply()
     }
 
+    /** Qulf uchun: muddati kelgan takrorlash, boʻlmasa hali oʻtilmagan birinchi mavzu (kurs tartibida). */
+    fun nextForLock(now: Long = System.currentTimeMillis()): StarterLesson? {
+        val st = states()
+        return due(now).firstOrNull() ?: lessons.firstOrNull { it.id !in st } ?: lessons.minByOrNull { st[it.id]?.dueAt ?: 0L }
+    }
+
     fun due(now: Long = System.currentTimeMillis()): List<StarterLesson> =
         GrammarReview.due(lessons, states(), now)
 }

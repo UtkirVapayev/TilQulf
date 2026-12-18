@@ -8,6 +8,11 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import uz.tilqulf.app.data.AppSettings
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -109,10 +114,22 @@ private val AppTypography = Typography().let { t ->
     )
 }
 
+/** Tanlangan mavzu (sozlamadan oʻqiladi; oʻzgarsa butun ilova darhol qayta chiziladi). */
+object ThemeState {
+    var mode by mutableIntStateOf(-1)
+}
+
 @Composable
 fun TilQulfTheme(content: @Composable () -> Unit) {
+    val ctx = LocalContext.current
+    if (ThemeState.mode < 0) ThemeState.mode = AppSettings(ctx).themeMode
+    val dark = when (ThemeState.mode) {
+        1 -> false
+        2 -> true
+        else -> isSystemInDarkTheme()
+    }
     MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
+        colorScheme = if (dark) DarkColors else LightColors,
         shapes = AppShapes,
         typography = AppTypography,
         content = content,

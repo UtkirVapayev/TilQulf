@@ -105,18 +105,21 @@ class MiniGamesTest {
 
     @Test
     fun lockGameThreshold() {
-        // 9 ta ketma-ket toʻgʻri javob: 10+12+…+26 = 162 ball — maqsadga yetarli.
+        // 9 ta ketma-ket toʻgʻri javob (162 ball) endi yetmaydi, 15 tasi (340 ball) — yetarli.
+        val few = ScoreKeeper()
+        repeat(9) { few.hit() }
+        assertTrue(!LockGame.passed(few.score, few.accuracy))
         val k = ScoreKeeper()
-        repeat(9) { k.hit() }
+        repeat(15) { k.hit() }
         assertTrue(k.score >= LockGame.TARGET)
         assertTrue(LockGame.passed(k.score, k.accuracy))
         // Koʻp tasodifiy bosish: ball yetarli, lekin aniqlik past.
         val spam = ScoreKeeper()
-        repeat(15) { spam.hit(); spam.miss() }
+        repeat(30) { spam.hit(); spam.miss() }
         assertTrue(spam.score >= LockGame.TARGET)
         assertTrue(!LockGame.passed(spam.score, 0.5f))
-        assertTrue(LockGame.verdict(100, 0.9f).contains("50"))
-        assertTrue(LockGame.verdict(200, 0.4f).contains("60%"))
+        assertTrue(LockGame.verdict(100, 0.9f).contains("200"))
+        assertTrue(LockGame.verdict(400, 0.4f).contains("80%"))
         assertTrue(!LockGame.passed(LockGame.TARGET - 1, 1f))
     }
 

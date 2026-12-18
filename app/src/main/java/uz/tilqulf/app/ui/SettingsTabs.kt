@@ -69,6 +69,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import uz.tilqulf.app.core.LockGame
 import uz.tilqulf.app.core.TimeUtil
 import uz.tilqulf.app.data.AppSettings
 import uz.tilqulf.app.data.GameStore
@@ -78,14 +79,14 @@ import uz.tilqulf.app.lock.AlarmScheduler
 import uz.tilqulf.app.lock.LockGuardService
 import uz.tilqulf.app.lock.LockManager
 
-private val Green = Color(0xFF2E7D32)
-private val GreenGradient = Brush.linearGradient(listOf(Color(0xFF43A047), Color(0xFF00897B)))
+internal val Green = Color(0xFF2E7D32)
+internal val GreenGradient = Brush.linearGradient(listOf(Color(0xFF43A047), Color(0xFF00897B)))
 
 // ───────────────────────── umumiy bloklar ─────────────────────────
 
 /** Sarlavha + izoh: har bir tab tepasida. */
 @Composable
-private fun TabTitle(title: String, subtitle: String) {
+internal fun TabTitle(title: String, subtitle: String) {
     Column(Modifier.padding(top = 4.dp, bottom = 4.dp)) {
         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -94,7 +95,7 @@ private fun TabTitle(title: String, subtitle: String) {
 
 /** Bir guruh sozlamalar — bitta oq kartada, qatorlar ingichka chiziq bilan ajratiladi. */
 @Composable
-private fun GroupCard(content: @Composable ColumnScope.() -> Unit) {
+internal fun GroupCard(content: @Composable ColumnScope.() -> Unit) {
     Card(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
@@ -105,13 +106,13 @@ private fun GroupCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun RowDivider() {
+internal fun RowDivider() {
     HorizontalDivider(Modifier.padding(start = 68.dp), color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 /** Belgi + nom + izoh + oʻng tomonda kalit (yoki boshqa element). Butun qator bosiladi. */
 @Composable
-private fun SettingRow(
+internal fun SettingRow(
     emoji: String,
     tint: Color,
     title: String,
@@ -142,7 +143,7 @@ private fun SettingRow(
 /** Nom + tanlov chiplari (qator ichida). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun <T> ChoiceRow(
+internal fun <T> ChoiceRow(
     emoji: String,
     tint: Color,
     title: String,
@@ -178,7 +179,7 @@ private fun <T> ChoiceRow(
 
 /** Gradient fonli “qahramon” karta. */
 @Composable
-private fun HeroCard(brush: Brush, content: @Composable ColumnScope.() -> Unit) {
+internal fun HeroCard(brush: Brush, content: @Composable ColumnScope.() -> Unit) {
     Box(
         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(brush).padding(18.dp),
     ) {
@@ -188,7 +189,7 @@ private fun HeroCard(brush: Brush, content: @Composable ColumnScope.() -> Unit) 
 
 /** Oq yarim shaffof “tabletka” (gradient ustida). */
 @Composable
-private fun Pill(text: String, onClick: () -> Unit) {
+internal fun Pill(text: String, onClick: () -> Unit) {
     Surface(
         color = Color.White.copy(alpha = 0.2f),
         shape = RoundedCornerShape(50),
@@ -213,22 +214,17 @@ internal fun ScheduleTab() {
     val settings = remember { AppSettings(context) }
     var times by remember { mutableStateOf(settings.times) }
     var enabled by remember { mutableStateOf(settings.lockEnabled) }
-    var newWords by remember { mutableFloatStateOf(settings.newWordsPerSession.toFloat()) }
     var maxLock by remember { mutableIntStateOf(settings.maxLockMinutes) }
     var skipRecent by remember { mutableIntStateOf(settings.skipIfRecentMinutes) }
     var pin by remember { mutableStateOf(settings.pin) }
-    var topics by remember { mutableStateOf(settings.topics) }
     var storyInLock by remember { mutableStateOf(settings.storyInLock) }
+    var grammarInLock by remember { mutableStateOf(settings.grammarInLock) }
     var pronInLock by remember { mutableStateOf(settings.pronInLock) }
     var shadowInLock by remember { mutableStateOf(settings.shadowInLock) }
     var dictationInLock by remember { mutableStateOf(settings.dictationInLock) }
     var gameInLock by remember { mutableStateOf(settings.gameInLock) }
     var gameLimit by remember { mutableIntStateOf(settings.gameStreakLimit) }
     var pinScreen by remember { mutableStateOf(settings.pinScreen) }
-    var showTopics by remember { mutableStateOf(false) }
-    val game = remember { GameStore(context) }
-    var dailyGoal by remember { mutableIntStateOf(game.dailyGoal) }
-    val topicProgress = remember { WordRepository(context).topicProgress() }
     val reschedule = { AlarmScheduler.scheduleAll(context) }
     val addTime = {
         TimePickerDialog(context, { _, h, m ->
@@ -241,14 +237,14 @@ internal fun ScheduleTab() {
         }, 8, 0, true).show()
     }
     // Bir qulf taxminan necha daqiqa oladi.
-    val minutes = 5 + (if (storyInLock) 6 else 0) + (if (pronInLock) 3 else 0) +
+    val minutes = 5 + (if (grammarInLock) 4 else 0) + (if (storyInLock) 6 else 0) + (if (pronInLock) 3 else 0) +
         (if (shadowInLock) 3 else 0) + (if (dictationInLock) 3 else 0)
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        TabTitle("Jadval va sozlamalar", "Qachon va qanday dars bilan telefon qulflanadi")
+        TabTitle("Jadval", "Qachon va qanday mashq bilan telefon qulflanadi")
 
         // ── Qahramon: qulf yoqilgan/oʻchirilgan + vaqtlar
         HeroCard(if (enabled) Brand.gradient else Brush.linearGradient(listOf(Color(0xFF78809A), Color(0xFF5C637A)))) {
@@ -292,6 +288,10 @@ internal fun ScheduleTab() {
             SettingRow("📘", Brand.Blue, "Kurs darsi", "Har doim: 6 ta yangi soʻz yoki grammatika + takrorlash (~5 daq)",
                 trailing = { Text("doim", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) })
             RowDivider()
+            SettingRow("📐", Brand.Blue, "Qulfda Grammatika ham", "Bitta grammatika mavzusi: takrorlash vaqti kelgani yoki navbatdagi yangisi (~4 daq)", grammarInLock) {
+                grammarInLock = it; settings.grammarInLock = it
+            }
+            RowDivider()
             SettingRow("📚", Brand.Violet, "Qulfda Hikoya ham", "Qisqa hikoya + tushunish savollari (~6 daq)", storyInLock) {
                 storyInLock = it; settings.storyInLock = it
             }
@@ -310,7 +310,7 @@ internal fun ScheduleTab() {
             RowDivider()
             SettingRow(
                 "🎮", Green, "Dars oʻrniga mini oʻyin",
-                "Qulfda oʻyinni tanlash mumkin: 150+ ball, 60%+ aniqlik kerak",
+                "Oʻyinda ${LockGame.TARGET}+ ball (${(LockGame.MIN_ACCURACY * 100).toInt()}%+ aniqlik) — telefon darhol ochiladi, qoʻshimcha mashqlarsiz",
                 gameInLock,
             ) { gameInLock = it; settings.gameInLock = it }
             AnimatedVisibility(gameInLock) {
@@ -376,237 +376,6 @@ internal fun ScheduleTab() {
             }
         }
 
-        // ── Maqsad va erkin mashq
-        SectionTitle("🎯 Maqsad va erkin mashq")
-        GroupCard {
-            ChoiceRow(
-                "🎯", Brand.Coral, "Kunlik XP maqsadi", null,
-                listOf(30 to "Yengil · 30", 50 to "Oddiy · 50", 100 to "Jiddiy · 100", 200 to "Kuchli · 200"),
-                dailyGoal,
-            ) { dailyGoal = it; game.dailyGoal = it }
-            RowDivider()
-            Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    EmojiBadge("🆕", Brand.Blue, size = 40)
-                    Spacer(Modifier.width(12.dp))
-                    Text("Erkin mashqda yangi soʻzlar", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Text("${newWords.toInt()}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                }
-                Slider(
-                    value = newWords,
-                    onValueChange = { newWords = it },
-                    onValueChangeFinished = { settings.newWordsPerSession = newWords.toInt() },
-                    valueRange = 3f..10f,
-                    steps = 6,
-                    modifier = Modifier.padding(start = 52.dp),
-                )
-            }
-            RowDivider()
-            SettingRow(
-                "🏷️", Brand.Violet, "Erkin mashq mavzulari",
-                "Tanlangan: ${topics.size} / ${topicProgress.size}. Qulf va kurs darslari kurs xaritasi boʻyicha boradi.",
-                trailing = { TextButton(onClick = { showTopics = !showTopics }) { Text(if (showTopics) "Yopish" else "Tanlash") } },
-            )
-            AnimatedVisibility(showTopics) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-                ) {
-                    topicProgress.forEach { tp ->
-                        val selected = tp.key in topics
-                        FilterChip(
-                            selected = selected,
-                            onClick = {
-                                val next = if (selected) topics - tp.key else topics + tp.key
-                                if (next.isNotEmpty()) { topics = next; settings.topics = next }
-                            },
-                            label = { Text("${tp.label} ${tp.learned}/${tp.total}") },
-                        )
-                    }
-                }
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-    }
-}
-
-// ───────────────────────── Ruxsatlar ─────────────────────────
-
-private fun Context.granted(permission: String) =
-    ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
-
-private fun Context.open(intent: Intent) {
-    try {
-        startActivity(intent)
-    } catch (_: Exception) {
-        try {
-            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-        } catch (_: Exception) {
-        }
-    }
-}
-
-private class Perm(
-    val emoji: String,
-    val title: String,
-    val desc: String,
-    val ok: Boolean,
-    val required: Boolean,
-    val action: (() -> Unit)?,
-)
-
-@Composable
-private fun PermStatus(p: Perm) {
-    when {
-        p.ok -> Surface(color = Green.copy(alpha = 0.12f), shape = RoundedCornerShape(50)) {
-            Text("✓ Yoqilgan", color = Green, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
-        }
-        p.action != null -> FilledTonalButton(onClick = p.action) { Text("Yoqish") }
-        else -> Text("Qoʻlda", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-internal fun SetupTab(tick: Int) {
-    val context = LocalContext.current
-    var localTick by remember { mutableIntStateOf(0) }
-    var showGuardHelp by remember { mutableStateOf(false) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { localTick++ }
-    // tick va localTick oʻqilishi qayta chizishni taʼminlaydi
-    @Suppress("UNUSED_VARIABLE") val refresh = tick + localTick
-    val pkgUri = Uri.parse("package:${context.packageName}")
-
-    val guardOk = LockGuardService.isEnabled(context)
-    val overlayOk = Settings.canDrawOverlays(context)
-    val required = listOf(
-        Perm("🔔", "Bildirishnomalar", "Qulf vaqti kelganda toʻliq ekranli ogohlantirish",
-            Build.VERSION.SDK_INT < 33 || context.granted(Manifest.permission.POST_NOTIFICATIONS), true,
-            if (Build.VERSION.SDK_INT >= 33) ({ launcher.launch(Manifest.permission.POST_NOTIFICATIONS) }) else null),
-        Perm("🪟", "Boshqa ilovalar ustida koʻrsatish", "Qulf ekranini fondan ochish uchun", overlayOk, true) {
-            context.open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkgUri))
-        },
-        Perm("⏰", "Aniq vaqtli signallar", "Qulf aynan belgilangan daqiqada ishga tushishi uchun",
-            AlarmScheduler.canScheduleExact(context), true,
-            if (Build.VERSION.SDK_INT >= 31) ({ context.open(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkgUri)) }) else null),
-        Perm("🛡️", "Qulf qoʻriqchisi", "Maxsus imkoniyatlar: boshqa ilovaga oʻtilsa, darsga qaytaradi", guardOk, true) {
-            context.open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        },
-        Perm("🔋", "Batareya cheklovisiz", "Tizim ilovani “uxlatib” qoʻymasligi uchun",
-            context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName), true) {
-            context.open(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkgUri))
-        },
-    )
-    val optional = listOf(
-        Perm("🎤", "Mikrofon", "Talaffuz va shadowing mashqlari uchun", context.granted(Manifest.permission.RECORD_AUDIO), false) {
-            launcher.launch(Manifest.permission.RECORD_AUDIO)
-        },
-        Perm("🗑️", "Oʻchirishdan himoya", "Qurilma administratori: ilovani tasodifan oʻchirib boʻlmaydi", AdminReceiver.isAdmin(context), false) {
-            context.open(
-                Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
-                    .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, AdminReceiver.component(context))
-                    .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "NowEnglish oʻchirib tashlanmasligi uchun."),
-            )
-        },
-    )
-    val okCount = required.count { it.ok }
-    val nextMissing = required.firstOrNull { !it.ok && it.action != null }
-    val allOk = okCount == required.size
-
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        TabTitle("Ruxsatlar", "Qulf ishonchli ishlashi uchun telefon ruxsatlari")
-
-        HeroCard(if (allOk) GreenGradient else Brand.warmGradient) {
-            Text(
-                if (allOk) "✅ Hammasi tayyor" else "⚠️ ${required.size - okCount} ta zarur ruxsat yoqilmagan",
-                color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
-            )
-            Text(
-                if (allOk) "Qulf belgilangan vaqtda ishonchli ishga tushadi." else "Har birini bir marta yoqsangiz kifoya — $okCount / ${required.size} tayyor.",
-                color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium,
-            )
-            LinearProgressIndicator(
-                progress = { okCount / required.size.toFloat() },
-                color = Color.White,
-                trackColor = Color.White.copy(alpha = 0.3f),
-                strokeCap = StrokeCap.Round,
-                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)),
-            )
-            if (nextMissing != null) {
-                Button(
-                    onClick = nextMissing.action!!,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Brand.Coral),
-                ) { Text("Keyingisini yoqish: ${nextMissing.title}", fontWeight = FontWeight.SemiBold) }
-            }
-        }
-
-        SectionTitle("Zarur")
-        GroupCard {
-            required.forEachIndexed { i, p ->
-                if (i > 0) RowDivider()
-                SettingRow(p.emoji, if (p.ok) Green else Brand.Coral, p.title, p.desc, trailing = { PermStatus(p) })
-                if (p.title == "Qulf qoʻriqchisi" && !guardOk) {
-                    TextButton(onClick = { showGuardHelp = !showGuardHelp }, modifier = Modifier.padding(start = 60.dp)) {
-                        Text(if (showGuardHelp) "Yopish" else "“Ruxsat rad etildi” chiqyaptimi?")
-                    }
-                    AnimatedVisibility(showGuardHelp) {
-                        Column(Modifier.padding(start = 68.dp, end = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                "1) Pastdagi tugmani bosing — NowEnglish maʼlumotlari ochiladi.\n" +
-                                    "2) Yuqori oʻng burchakdagi ⋮ ni bosing.\n" +
-                                    "3) “Cheklangan sozlamalarga ruxsat berish”ni tanlang.\n" +
-                                    "4) Qaytib, “Qulf qoʻriqchisi”ni yana yoqing.",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            FilledTonalButton(onClick = {
-                                context.open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri))
-                            }) { Text("Ilova sozlamalarini ochish") }
-                        }
-                    }
-                }
-            }
-        }
-
-        SectionTitle("Ixtiyoriy")
-        GroupCard {
-            optional.forEachIndexed { i, p ->
-                if (i > 0) RowDivider()
-                SettingRow(p.emoji, if (p.ok) Green else Brand.Blue, p.title, p.desc, trailing = { PermStatus(p) })
-            }
-            RowDivider()
-            val ownerOk = AdminReceiver.isDeviceOwner(context)
-            SettingRow("🏰", if (ownerOk) Green else Brand.Violet, "Qatʼiy kiosk rejimi", "Eng kuchli qulf (Device Owner). Kompyuterdan bir marta:",
-                trailing = { PermStatus(Perm("", "", "", ownerOk, false, null)) })
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = MaterialTheme.shapes.small,
-                modifier = Modifier.padding(start = 68.dp, end = 16.dp, bottom = 14.dp),
-            ) {
-                Text(
-                    "adb shell dpm set-device-owner uz.tilqulf.app/.lock.AdminReceiver",
-                    fontFamily = FontFamily.Monospace,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(8.dp),
-                )
-            }
-        }
-
-        Button(
-            onClick = { LockManager.lock(context) },
-            enabled = overlayOk,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-        ) { Text("🔒 Qulfni hozir sinab koʻrish") }
-        if (!overlayOk) {
-            Text(
-                "Sinash uchun avval “Boshqa ilovalar ustida koʻrsatish”ni yoqing.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
         Spacer(Modifier.height(8.dp))
     }
 }

@@ -108,7 +108,18 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppSettings(this).purgeLegacy()
+        markOnboardedIfReturning()
         setContent { TilQulfTheme { MainScreen(resumeTick) } }
+    }
+
+    /** Yangilanishdan oldin ilovadan foydalangan boʻlsa — yoʻriqnoma koʻrsatilmaydi. */
+    private fun markOnboardedIfReturning() {
+        val st = AppSettings(this)
+        if (st.onboarded) return
+        val used = getSharedPreferences("course", MODE_PRIVATE).getBoolean("placed", false) ||
+            getSharedPreferences("stats", MODE_PRIVATE).all.isNotEmpty() ||
+            getSharedPreferences("progress", MODE_PRIVATE).all.isNotEmpty()
+        if (used) st.onboarded = true
     }
 
     override fun onResume() {
@@ -125,7 +136,19 @@ private fun MainScreen(tick: Int) {
     var practicing by rememberSaveable { mutableStateOf(false) }
     var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "badges" / "grammar" / "games" / ...
     var courseRoute by rememberSaveable { mutableStateOf<String?>(null) }
-    if (practicing) {
+    val ctx = LocalContext.current
+    var onboarding by rememberSaveable { mutableStateOf(!AppSettings(ctx).onboarded) }
+    if (onboarding) {
+        Scaffold { pad ->
+            Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
+                OnboardingScreen(tick) { route ->
+                    onboarding = false
+                    if (route == "map") CourseRepository(ctx).placed = true
+                    if (route != null) courseRoute = route
+                }
+            }
+        }
+    } else if (practicing) {
         PracticeScreen(onExit = { practicing = false })
     } else if (courseRoute != null) {
         CourseHost(courseRoute!!, onRoute = { courseRoute = it }, onExit = { courseRoute = null })
@@ -161,7 +184,7 @@ private fun MainScreen(tick: Int) {
                     )
                     NavigationBarItem(
                         selected = tab == 2, onClick = { tab = 2 },
-                        icon = { Icon(Icons.Filled.Settings, null) }, label = { Text("Ruxsatlar") },
+                        icon = { Icon(Icons.Filled.Settings, null) }, label = { Text("Sozlamalar") },
                     )
                 }
             },
@@ -170,7 +193,7 @@ private fun MainScreen(tick: Int) {
                 when (tab) {
                     0 -> HomeTab(tick, onPractice = { practicing = true }, onAi = { aiScreen = it }, onCourse = { courseRoute = it })
                     1 -> ScheduleTab()
-                    else -> SetupTab(tick)
+                    else -> SettingsTab(tick, onOnboarding = { onboarding = true })
                 }
             }
         }

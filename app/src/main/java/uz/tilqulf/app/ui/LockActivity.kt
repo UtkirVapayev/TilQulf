@@ -26,6 +26,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
+import uz.tilqulf.app.core.StarterLesson
+import uz.tilqulf.app.data.GrammarRepository
 import uz.tilqulf.app.core.LockGame
 import uz.tilqulf.app.core.MiniGame
 import uz.tilqulf.app.core.game
@@ -223,6 +225,7 @@ private fun LockScreen(
     val extras: List<Any> = remember {
         val st = AppSettings(context)
         listOfNotNull(
+            if (st.grammarInLock) GrammarRepository(context).nextForLock() else null,
             if (st.storyInLock) StoryRepository(context).next() else null,
             if (st.pronInLock) PronRepository(context).next() else null,
             if (st.shadowInLock) EXTRA_SHADOW else null,
@@ -232,11 +235,13 @@ private fun LockScreen(
     var done by remember { mutableStateOf<LessonOutcome?>(null) }
     var stage by remember { mutableIntStateOf(-1) } // -1 = lugʻat natijasi, 0.. = qoʻshimcha bosqichlar
     var unlocked by remember { mutableStateOf(false) }
+    var byGame by remember { mutableStateOf(false) }
     var showEmergency by remember { mutableStateOf(false) }
     // null — tanlov ekrani; "lesson" — kurs darsi; "game" — mini oʻyin. Sozlamada oʻchirilgan boʻlsa — darhol dars.
     var mode by remember { mutableStateOf(if (AppSettings(context).gameInLock) null else "lesson") }
     fun labelFor(i: Int): String = when {
         i > extras.lastIndex -> "📱 Telefonni ochish"
+        extras[i] is StarterLesson -> "📐 Davom etish: Grammatika"
         extras[i] is MinimalSet -> "🗣️ Davom etish: Talaffuz"
         extras[i] == EXTRA_SHADOW -> "🎙️ Davom etish: Shadowing"
         extras[i] == EXTRA_DICTATION -> "✍️ Davom etish: Diktant"
@@ -266,11 +271,11 @@ private fun LockScreen(
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     LockGameHost(Modifier.weight(1f), onBack = { mode = null }) { s ->
                         AppSettings(context).let { it.gameStreak = LockGame.nextStreak(it.gameStreak, byGame = true) }
+                        // Oʻyin bilan ochishda qoʻshimcha bosqichlar (hikoya, talaffuz…) yoʻq — shart yuqori ball.
+                        byGame = true
                         done = s
-                        if (extras.isEmpty()) {
-                            unlocked = true
-                            onLessonDone()
-                        }
+                        unlocked = true
+                        onLessonDone()
                     }
                 }
                 finished == null -> {
@@ -284,6 +289,10 @@ private fun LockScreen(
                             onLessonDone()
                         }
                     }
+                }
+                current is StarterLesson -> {
+                    LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
+                    key(current.id) { StarterHost(current, Modifier.weight(1f)) { next(stage) } }
                 }
                 current is Story -> {
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
@@ -301,7 +310,7 @@ private fun LockScreen(
                     LockHeader(onCall = onCall, onEmergency = { showEmergency = true })
                     key(current.id) { LockPron(current, labelFor(stage + 1), Modifier.weight(1f)) { next(stage) } }
                 }
-                extras.isNotEmpty() -> ResultView(finished, labelFor(0)) { stage = 0 }
+                extras.isNotEmpty() && !byGame -> ResultView(finished, labelFor(0)) { stage = 0 }
                 else -> ResultView(finished, "📱 Telefonni ochish", onClose)
             }
         }
@@ -352,7 +361,7 @@ private fun LockChoice(modifier: Modifier, onLesson: () -> Unit, onGame: () -> U
                 }
                 Text(
                     "Bitta oʻyinda kamida ${LockGame.TARGET} ball toʻplang (aniqlik ${(LockGame.MIN_ACCURACY * 100).toInt()}%+). " +
-                        "Oʻrgangan soʻzlaringizni mustahkamlaydi (1–1,5 daqiqa, urinishlar cheklanmagan).",
+                        "Oʻtsangiz telefon darhol ochiladi — qoʻshimcha mashqlar yoʻq (1–1,5 daqiqa, urinishlar cheklanmagan).",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

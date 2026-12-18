@@ -173,8 +173,8 @@ fun Xp.game(correct: Int): Int = minOf(60, 10 + 2 * correct)
 
 /** Qulfni mini oʻyin bilan ochish sharti: yetarli ball va tasodifiy bosishlarga qarshi aniqlik. */
 object LockGame {
-    const val TARGET = 150
-    const val MIN_ACCURACY = 0.6f
+    const val TARGET = 300
+    const val MIN_ACCURACY = 0.8f
 
     fun passed(score: Int, accuracy: Float): Boolean = score >= TARGET && accuracy >= MIN_ACCURACY
 

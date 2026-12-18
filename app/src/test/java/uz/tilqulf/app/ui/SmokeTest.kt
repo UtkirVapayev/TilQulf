@@ -14,6 +14,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -27,7 +28,16 @@ import uz.tilqulf.app.data.StoryRepository
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
 class SmokeTest {
-    @get:Rule
+    /** Yoʻriqnoma oʻtilgan holat — testlar bosh sahifadan boshlanadi. */
+    @get:Rule(order = 0)
+    val onboarded = object : ExternalResource() {
+        override fun before() {
+            ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("settings", Context.MODE_PRIVATE)
+                .edit().putBoolean("onboarded", true).commit()
+        }
+    }
+
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
     private fun click(text: String, substring: Boolean = false) {
@@ -125,7 +135,8 @@ class SmokeTest {
     @Test
     fun scheduleAndSettings() {
         click("Jadval")
-        shown("Jadval va sozlamalar")
+        shown("Qulfda nimalar boʻladi", substring = true)
+        shown("Qulfda Grammatika ham")
         shown("♾️ Cheksiz")
         shown("Ekranni mahkamlash")
         shown("Qulfda Diktant ham")
@@ -133,15 +144,42 @@ class SmokeTest {
     }
 
     @Test
-    fun permissionsTab() {
-        rule.onNodeWithText("Ruxsatlar").performClick()
+    fun settingsTab() {
+        rule.onNodeWithText("Sozlamalar").performClick()
         rule.waitForIdle()
-        assertTrue(rule.onAllNodesWithText("Ruxsatlar").fetchSemanticsNodes().size >= 2)
+        shown("Ruxsatlar")
+        shown("Zaxira nusxa saqlash")
+        shown("Kunlik eslatma")
+        shown("Talaffuz tezligi")
+        click("Batafsil")
+        shown("Qulf qoʻriqchisi")
     }
 
     @Test
     fun widgetBuilds() {
         assertNotNull(WordWidget.build(ApplicationProvider.getApplicationContext()))
+    }
+}
+
+/** Birinchi ochilish: yoʻriqnoma koʻrinadi va oxirigacha oʻtiladi. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+class OnboardingSmokeTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun wizardRunsToHome() {
+        rule.onAllNodesWithText("Xush kelibsiz", substring = true)[0].assertExists()
+        rule.onNodeWithText("Keyingi").performClick()
+        rule.onNodeWithText("Noldan boshlash").performClick()
+        rule.onNodeWithText("Keyingi").performClick()
+        rule.onNodeWithText("Keyingi").performClick() // maqsad
+        rule.onNodeWithText("Keyingi").performClick() // jadval
+        rule.onAllNodesWithText("Ruxsatlar")[0].assertExists()
+        rule.onNodeWithText("✅ Boshlash").performClick()
+        rule.waitForIdle()
+        rule.onAllNodesWithText("Kurs xaritasi", substring = true)[0].assertExists()
     }
 }
 

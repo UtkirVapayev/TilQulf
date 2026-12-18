@@ -72,6 +72,11 @@ class AppSettings(context: Context) {
         get() = sp.getBoolean("dictation_in_lock", false)
         set(v) { sp.edit().putBoolean("dictation_in_lock", v).apply() }
 
+    /** Qulf ochilishidan oldin bitta grammatika mavzusi (takrorlash yoki yangi) ham talab qilinadi. */
+    var grammarInLock: Boolean
+        get() = sp.getBoolean("grammar_in_lock", false)
+        set(v) { sp.edit().putBoolean("grammar_in_lock", v).apply() }
+
     /** Qulf ochilishidan oldin bitta talaffuz mashqi (minimal juftlar eshitish testi) ham talab qilinadi. */
     var pronInLock: Boolean
         get() = sp.getBoolean("pron_in_lock", false)
@@ -84,6 +89,40 @@ class AppSettings(context: Context) {
     var pinScreen: Boolean
         get() = sp.getBoolean("pin_screen", false)
         set(v) { sp.edit().putBoolean("pin_screen", v).apply() }
+
+    /** Mavzu: 0 — telefon bilan bir xil, 1 — yorugʻ, 2 — qorongʻi. */
+    var themeMode: Int
+        get() = sp.getInt("theme", 0)
+        set(v) { sp.edit().putInt("theme", v).apply() }
+
+    /** Talaffuz (TTS) tezligi: 0.7 sekin … 1.1 tez. */
+    var speechRate: Float
+        get() = sp.getFloat("speech_rate", 0.95f)
+        set(v) { sp.edit().putFloat("speech_rate", v).apply() }
+
+    /** Talaffuz aksenti: "US" yoki "GB". */
+    var accent: String
+        get() = sp.getString("accent", "US") ?: "US"
+        set(v) { sp.edit().putString("accent", v).apply() }
+
+    /** Kunlik eslatma: belgilangan vaqtgacha mashq qilinmagan boʻlsa bildirishnoma. */
+    var reminderEnabled: Boolean
+        get() = sp.getBoolean("reminder", true)
+        set(v) { sp.edit().putBoolean("reminder", v).apply() }
+
+    var reminderTime: String
+        get() = sp.getString("reminder_time", "20:00") ?: "20:00"
+        set(v) { sp.edit().putString("reminder_time", v).apply() }
+
+    /** Birinchi ochilishdagi sozlash yoʻriqnomasi tugatilganmi. */
+    var onboarded: Boolean
+        get() = sp.getBoolean("onboarded", false)
+        set(v) { sp.edit().putBoolean("onboarded", v).apply() }
+
+    /** Foydalanuvchi ismi (sertifikat va duel uchun). */
+    var userName: String
+        get() = sp.getString("user_name", "") ?: ""
+        set(v) { sp.edit().putString("user_name", v.take(30)).apply() }
 
     /** Eski versiyalardagi IELTS AI kalitlarini telefondan oʻchiradi (endi ishlatilmaydi). */
     fun purgeLegacy() {
