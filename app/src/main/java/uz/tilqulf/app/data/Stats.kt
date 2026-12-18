@@ -1,6 +1,8 @@
 package uz.tilqulf.app.data
 
 import android.content.Context
+import uz.tilqulf.app.core.Streak
+import uz.tilqulf.app.core.StreakState
 import java.time.LocalDate
 
 class Stats(context: Context) {
@@ -9,29 +11,34 @@ class Stats(context: Context) {
     val sessions: Int get() = sp.getInt("sessions", 0)
     val totalMinutes: Int get() = sp.getInt("minutes", 0)
 
-    /** Ketma-ket kunlar seriyasi (streak). Kecha yoki bugun dars boʻlmasa — 0. */
-    val streak: Int
-        get() {
-            val last = sp.getLong("last_day", Long.MIN_VALUE)
-            val today = LocalDate.now().toEpochDay()
-            return if (last == today || last == today - 1) sp.getInt("streak", 0) else 0
-        }
+    private val state: StreakState
+        get() = StreakState(
+            sp.getInt("streak", 0),
+            sp.getLong("last_day", StreakState.NO_DAY).let { if (it < 0) StreakState.NO_DAY else it },
+            sp.getInt("freezes", 0),
+        )
 
-    val doneToday: Boolean get() = sp.getLong("last_day", Long.MIN_VALUE) == LocalDate.now().toEpochDay()
+    private val today: Long get() = LocalDate.now().toEpochDay()
+
+    /** Ketma-ket kunlar seriyasi. Oʻtkazilgan kunlar “seriya himoyasi” bilan qoplansa — uzilmaydi. */
+    val streak: Int get() = Streak.current(state, today)
+
+    /** Saqlangan seriya himoyalari soni (har 7 kunlik seriyada +1, koʻpi bilan 2). */
+    val freezes: Int get() = state.freezes
+
+    /** Bugun mashq qilinmasa seriya uziladi. */
+    val streakAtRisk: Boolean get() = Streak.atRisk(state, today)
+
+    val doneToday: Boolean get() = sp.getLong("last_day", StreakState.NO_DAY) == today
 
     fun recordSession(durationMs: Long) {
-        val today = LocalDate.now().toEpochDay()
-        val last = sp.getLong("last_day", Long.MIN_VALUE)
-        val newStreak = when (last) {
-            today -> sp.getInt("streak", 0)
-            today - 1 -> sp.getInt("streak", 0) + 1
-            else -> 1
-        }
+        val next = Streak.onActivity(state, today)
         sp.edit()
             .putInt("sessions", sessions + 1)
             .putInt("minutes", totalMinutes + (durationMs / 60000L).toInt().coerceAtLeast(1))
-            .putLong("last_day", today)
-            .putInt("streak", newStreak)
+            .putLong("last_day", next.lastDay)
+            .putInt("streak", next.streak)
+            .putInt("freezes", next.freezes)
             .apply()
     }
 }

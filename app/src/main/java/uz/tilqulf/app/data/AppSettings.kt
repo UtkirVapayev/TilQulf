@@ -77,26 +77,21 @@ class AppSettings(context: Context) {
         get() = sp.getBoolean("pron_in_lock", false)
         set(v) { sp.edit().putBoolean("pron_in_lock", v).apply() }
 
-    /** Writing/Speaking baholash uchun Claude API kaliti (faqat shu telefonda saqlanadi). */
-    var apiKey: String
-        get() = sp.getString("ai_key", "") ?: ""
-        set(v) { sp.edit().putString("ai_key", v.trim()).apply() }
+    /**
+     * Qulf paytida Android'ning “Ilovani mahkamlash” (screen pinning) funksiyasidan foydalanish.
+     * Maxsus ruxsat talab qilmaydi; Android har safar tasdiq soʻraydi.
+     */
+    var pinScreen: Boolean
+        get() = sp.getBoolean("pin_screen", false)
+        set(v) { sp.edit().putBoolean("pin_screen", v).apply() }
 
-    /** Gemini (Google AI Studio) kaliti — faqat shu telefonda saqlanadi. */
-    var geminiKey: String
-        get() = sp.getString("gemini_key", "") ?: ""
-        set(v) { sp.edit().putString("gemini_key", v.trim()).apply() }
-
-    /** Gemini modeli (“Tekshirish” tugmasi mos modelni avtomatik tanlaydi). */
-    var geminiModel: String
-        get() = sp.getString("gemini_model", null) ?: uz.tilqulf.app.ai.GeminiProtocol.DEFAULT_MODEL
-        set(v) { sp.edit().putString("gemini_model", v.trim()).apply() }
-
-    /** Baholash provayderi. Tanlanmagan boʻlsa: Claude kaliti bor boʻlsa — Claude, aks holda Gemini. */
-    var aiProvider: uz.tilqulf.app.ai.AiProvider
-        get() = sp.getString("ai_provider", null)?.let { uz.tilqulf.app.ai.AiProvider.byId(it) }
-            ?: if (apiKey.isNotBlank()) uz.tilqulf.app.ai.AiProvider.CLAUDE else uz.tilqulf.app.ai.AiProvider.GEMINI
-        set(v) { sp.edit().putString("ai_provider", v.id).apply() }
+    /** Eski versiyalardagi IELTS AI kalitlarini telefondan oʻchiradi (endi ishlatilmaydi). */
+    fun purgeLegacy() {
+        if (sp.contains("ai_key") || sp.contains("gemini_key")) {
+            sp.edit().remove("ai_key").remove("gemini_key").remove("gemini_model").remove("ai_provider")
+                .remove("reading_in_lock").remove("listening_in_lock").apply()
+        }
+    }
 
     var scheduledCodes: Set<String>
         get() = sp.getStringSet("scheduled_codes", emptySet()) ?: emptySet()

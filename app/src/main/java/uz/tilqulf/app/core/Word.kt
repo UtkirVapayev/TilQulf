@@ -61,12 +61,11 @@ object Topics {
         "society" to "Jamiyat va yangiliklar",
         "culture" to "Madaniyat va sanʼat",
         "academic" to "Akademik bogʻlovchilar",
-        "ielts" to "IELTS: AWL 1–5 (B2)",
-        "ielts_c1" to "IELTS: AWL 6–10 (C1)",
-        "collocations" to "Kollokatsiyalar (Band 7+)",
+        "ielts" to "Akademik lugʻat: AWL 1–5 (B2)",
+        "ielts_c1" to "Akademik lugʻat: AWL 6–10 (C1)",
+        "collocations" to "Kollokatsiyalar (B2)",
         "phrasal" to "Phrasal verbs (C1)",
-        "colloc_adv" to "Akademik kollokatsiyalar (C1–C2)",
-        "idioms" to "Idiomalar (C2)",
+        "colloc_adv" to "Akademik kollokatsiyalar (C1)",
     )
 
     val keys: Set<String> = all.map { it.first }.toSet()

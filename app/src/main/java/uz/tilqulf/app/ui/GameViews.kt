@@ -51,6 +51,9 @@ fun RewardCard(reward: Reward?) {
                 Text("🎉 Yangi daraja: $it — ${Xp.rank(it)}", style = MaterialTheme.typography.titleMedium)
             }
             if (reward.goalReachedNow) Text("✅ Bugungi maqsad bajarildi!", style = MaterialTheme.typography.titleSmall)
+            for (q in reward.quests) {
+                Text("✅ Kunlik vazifa: ${q.emoji} ${q.title} (+${q.xp} XP)", style = MaterialTheme.typography.titleSmall)
+            }
             for (b in reward.badges) {
                 Text("🏅 Yangi nishon: ${b.emoji} ${b.title}", style = MaterialTheme.typography.titleSmall)
             }
@@ -60,7 +63,7 @@ fun RewardCard(reward: Reward?) {
 
 /** Bosh sahifadagi “qahramon” karta: daraja, XP, kunlik maqsad halqasi, seriya va nishonlar. */
 @Composable
-fun PlayerCard(tick: Int, streak: Int, onAchievements: () -> Unit) {
+fun PlayerCard(tick: Int, streak: Int, freezes: Int, atRisk: Boolean, onAchievements: () -> Unit) {
     val context = LocalContext.current
     val game = remember(tick) { GameStore(context) }
     val xp = game.totalXp
@@ -110,9 +113,9 @@ fun PlayerCard(tick: Int, streak: Int, onAchievements: () -> Unit) {
                 drawStopIndicator = {},
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HeroChip("🔥 $streak kun seriya")
+                HeroChip(if (atRisk) "🔥 $streak · bugun mashq qiling!" else "🔥 $streak kun seriya")
+                if (freezes > 0) HeroChip("🧊 $freezes")
                 HeroChip("🏅 ${game.unlocked.size}/${Achievements.all.size}", onAchievements)
-                HeroChip(if (today >= goal) "Maqsad bajarildi" else "🎯 Bugun")
             }
         }
     }

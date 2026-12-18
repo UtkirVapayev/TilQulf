@@ -76,7 +76,7 @@ private fun CourseMap(modifier: Modifier, onBack: () -> Unit, onLesson: (CourseL
     val progress = remember { repo.progress() }
     val next = progress.next
     Column(modifier) {
-        ScreenHeader("🗺️ Kurs xaritasi: 0 → C2", onBack = onBack)
+        ScreenHeader("🗺️ Kurs xaritasi: 0 → C1", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

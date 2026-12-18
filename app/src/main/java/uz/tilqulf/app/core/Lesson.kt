@@ -15,7 +15,7 @@ enum class ExerciseType {
     SPEAK,
     /** Aralashtirilgan soʻzlardan gap tuzish (grammatika, soʻz tartibi). */
     BUILD_SENTENCE,
-    /** IELTS uslubi: gapdagi boʻsh joyga mos soʻzni tanlash (soʻzni kontekstda qoʻllash). */
+    /** Kontekst mashqi: gapdagi boʻsh joyga mos soʻzni tanlash (soʻzni kontekstda qoʻllash). */
     GAP_FILL,
 }
 

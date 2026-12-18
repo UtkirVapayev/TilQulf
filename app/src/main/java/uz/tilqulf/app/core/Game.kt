@@ -8,11 +8,9 @@ object Xp {
         return 20 + 5 * correctFirstTry + if (perfect) 20 else 0
     }
 
-    /** Reading / Listening: har bir toʻgʻri javob + yakunlash. */
+    /** Test (hikoya savollari, talaffuz): har bir toʻgʻri javob + yakunlash. */
     fun quiz(correct: Int, total: Int): Int = 15 + 4 * correct + if (total > 0 && correct == total) 20 else 0
 
-    const val WRITING = 80
-    const val SPEAKING = 80
     const val LOCK_BONUS = 15
 
     /** n-darajaga yetish uchun jami XP: 0, 100, 300, 600, 1000, ... */
@@ -63,6 +61,7 @@ data class GameSnapshot(
     val bestCombo: Int = 0,
     val stories: Int = 0,
     val pron: Int = 0,
+    val quests: Int = 0,
 )
 
 data class Achievement(
@@ -93,11 +92,9 @@ object Achievements {
         Achievement("words_300", "🗂️", "Lugʻat boyligi", "300 ta soʻz oʻrganing", 300) { it.wordsLearned },
         Achievement("words_1000", "🧠", "Ming soʻz", "1000 ta soʻz oʻrganing", 1000) { it.wordsLearned },
         Achievement("mastered_100", "⭐", "Mustahkam xotira", "100 ta soʻzni mustahkamlang (21+ kun)", 100) { it.wordsMastered },
-        Achievement("reading_1", "📖", "Oʻquvchi", "Birinchi Reading matnini bajaring", 1) { it.readings },
-        Achievement("listening_1", "🎧", "Tinglovchi", "Birinchi Listening boʻlimini bajaring", 1) { it.listenings },
-        Achievement("quiz_perfect", "🏆", "Toʻliq ball", "Reading yoki Listening'da 100% natija", 1) { it.perfectQuizzes },
-        Achievement("writing_1", "✍️", "Yozuvchi", "Birinchi inshoni baholating", 1) { it.writings },
-        Achievement("speaking_1", "🎤", "Notiq", "Birinchi Speaking imtihonini topshiring", 1) { it.speakings },
+        Achievement("quiz_perfect", "🏆", "Toʻliq ball", "Hikoya savollariga 100% toʻgʻri javob bering", 1) { it.perfectQuizzes },
+        Achievement("quests_10", "✅", "Vazifachi", "10 ta kunlik vazifani bajaring", 10) { it.quests },
+        Achievement("quests_100", "🏅", "Har kuni ishda", "100 ta kunlik vazifani bajaring", 100) { it.quests },
         Achievement("locks_10", "🔒", "Intizom", "Qulf darsini 10 marta bajaring", 10) { it.locks },
         Achievement("locks_100", "🛡️", "Temir iroda", "Qulf darsini 100 marta bajaring", 100) { it.locks },
         Achievement("story_1", "📚", "Hikoyaxon", "Birinchi hikoyani oʻqib, savollarga javob bering", 1) { it.stories },
@@ -124,4 +121,5 @@ data class Reward(
     val newLevel: Int?,
     val badges: List<Achievement>,
     val goalReachedNow: Boolean,
+    val quests: List<Quest> = emptyList(),
 )

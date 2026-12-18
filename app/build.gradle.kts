@@ -12,8 +12,8 @@ android {
         applicationId = "uz.tilqulf.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "0.28.0"
+        versionCode = 29
+        versionName = "0.29.0"
     }
 
     // Doimiy imzo kaliti: CI uni GitHub Secrets'dan oladi (SIGNING_KEYSTORE_BASE64 → fayl, SIGNING_PASSWORD).
@@ -88,8 +88,5 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
-    // Writing/Speaking AI baholash: Anthropic (Claude) API rasmiy Java SDK.
-    implementation("com.anthropic:anthropic-java:3.21.0")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.19.4")
     testImplementation("junit:junit:4.13.2")
 }

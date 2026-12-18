@@ -3,6 +3,8 @@ package uz.tilqulf.app.data
 import android.content.Context
 import uz.tilqulf.app.core.Achievements
 import uz.tilqulf.app.core.GameSnapshot
+import uz.tilqulf.app.core.Quest
+import uz.tilqulf.app.core.Quests
 import uz.tilqulf.app.core.Reward
 import uz.tilqulf.app.core.Xp
 import java.time.LocalDate
@@ -37,6 +39,21 @@ class GameStore(context: Context) {
     private fun encodeLog(log: Map<Long, Int>, today: Long): String =
         log.filterKeys { it > today - 60 }.entries.sortedBy { it.key }.joinToString(",") { "${it.key}:${it.value}" }
 
+    /** Bugungi hisoblagichlar (darslar, oʻyinlar, XP, ...) — kunlik vazifalar uchun. */
+    fun daily(): Map<String, Int> {
+        if (sp.getLong("d_day", -1) != LocalDate.now().toEpochDay()) return emptyMap()
+        return (sp.getString("d_counts", "") ?: "").split(',').mapNotNull {
+            val p = it.split(':')
+            val v = p.getOrNull(1)?.toIntOrNull()
+            if (p.size == 2 && v != null) p[0] to v else null
+        }.toMap()
+    }
+
+    /** Bugungi vazifalar va bajarilganlari. */
+    fun todayQuests(): List<Quest> = Quests.forDay(LocalDate.now().toEpochDay())
+
+    val questsDone: Int get() = sp.getInt("quests", 0)
+
     val unlocked: Set<String> get() = sp.getStringSet("badges", emptySet()) ?: emptySet()
 
     fun snapshot(): GameSnapshot {
@@ -61,6 +78,7 @@ class GameStore(context: Context) {
             bestCombo = sp.getInt("best_combo", 0),
             stories = sp.getInt("stories", 0),
             pron = sp.getInt("pron", 0),
+            quests = sp.getInt("quests", 0),
         )
     }
 
@@ -85,6 +103,21 @@ class GameStore(context: Context) {
         for ((k, v) in counters) e.putInt(k, sp.getInt(k, 0) + v)
         for ((k, v) in maxima) e.putInt(k, maxOf(sp.getInt(k, 0), v))
         if (goalNow) e.putInt("goal_days", sp.getInt("goal_days", 0) + 1)
+        // Kunlik hisoblagichlar va vazifalar: yangi bajarilgan vazifa uchun bonus XP.
+        val dailyBefore = daily()
+        val dailyAfter = dailyBefore.toMutableMap()
+        for ((k, v) in counters) if (v > 0) dailyAfter[k] = (dailyAfter[k] ?: 0) + v
+        dailyAfter[Quests.XP_COUNTER] = (dailyAfter[Quests.XP_COUNTER] ?: 0) + xp
+        val doneQuests = Quests.newlyDone(todayQuests(), dailyBefore, dailyAfter)
+        val bonus = doneQuests.sumOf { it.xp }
+        e.putLong("d_day", day)
+            .putString("d_counts", dailyAfter.entries.joinToString(",") { "${it.key}:${it.value}" })
+        if (bonus > 0) {
+            e.putInt("xp", after + bonus)
+                .putInt("xp_today", afterToday + bonus)
+                .putString("xp_log", encodeLog(dailyXp() + (day to (dailyXp()[day] ?: 0) + xp + bonus), day))
+                .putInt("quests", sp.getInt("quests", 0) + doneQuests.size)
+        }
         e.commit()
 
         val snap = snapshot()
@@ -95,7 +128,8 @@ class GameStore(context: Context) {
             .putStringSet("badges", before + newBadges.map { it.id })
             .apply()
         val lvBefore = Xp.level(beforeXp)
-        val lvAfter = Xp.level(after)
-        return Reward(xp, after, if (lvAfter > lvBefore) lvAfter else null, newBadges, goalNow)
+        uz.tilqulf.app.ui.WordWidget.refresh(app)
+        val lvAfter = Xp.level(after + bonus)
+        return Reward(xp + bonus, after + bonus, if (lvAfter > lvBefore) lvAfter else null, newBadges, goalNow, doneQuests)
     }
 }

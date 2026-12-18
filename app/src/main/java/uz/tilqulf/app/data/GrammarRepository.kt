@@ -12,7 +12,7 @@ class GrammarRepository(context: Context) {
     private val app = context.applicationContext
     private val sp = app.getSharedPreferences("grammar", Context.MODE_PRIVATE)
 
-    /** Barcha grammatika boʻlimlari: “0 · Boshlangʻich” dagilari + A1→C2. */
+    /** Barcha grammatika boʻlimlari: “0 · Boshlangʻich” dagilari + A1→C1. */
     val units: List<StarterUnit> by lazy {
         CourseRepository.starter(app).mapNotNull { u ->
             u.copy(lessons = u.lessons.filter { it.type == StarterType.GRAMMAR }).takeIf { it.lessons.isNotEmpty() }

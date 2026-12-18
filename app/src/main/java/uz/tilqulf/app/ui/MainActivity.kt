@@ -68,8 +68,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import uz.tilqulf.app.ai.GeminiGrader
-import uz.tilqulf.app.ai.AiProvider
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -94,10 +92,9 @@ import uz.tilqulf.app.data.AppSettings
 import uz.tilqulf.app.data.CourseRepository
 import uz.tilqulf.app.data.GrammarRepository
 import uz.tilqulf.app.data.GameStore
-import uz.tilqulf.app.data.ListeningRepository
-import uz.tilqulf.app.data.ReadingRepository
 import uz.tilqulf.app.data.Stats
 import uz.tilqulf.app.data.WordRepository
+import uz.tilqulf.app.core.Quests
 import uz.tilqulf.app.lock.AdminReceiver
 import uz.tilqulf.app.lock.AlarmScheduler
 import uz.tilqulf.app.lock.LockGuardService
@@ -110,6 +107,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppSettings(this).purgeLegacy()
         setContent { TilQulfTheme { MainScreen(resumeTick) } }
     }
 
@@ -125,27 +123,12 @@ class MainActivity : ComponentActivity() {
 private fun MainScreen(tick: Int) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var practicing by rememberSaveable { mutableStateOf(false) }
-    // null = yopiq, "" = matnlar roʻyxati, aks holda ochiq matn id si.
-    var reading by rememberSaveable { mutableStateOf<String?>(null) }
-    var listening by rememberSaveable { mutableStateOf<String?>(null) }
-    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "writing" / "speaking" / "badges" / "grammar"
+    var aiScreen by rememberSaveable { mutableStateOf<String?>(null) } // "badges" / "grammar" / "games" / ...
     var courseRoute by rememberSaveable { mutableStateOf<String?>(null) }
     if (practicing) {
         PracticeScreen(onExit = { practicing = false })
     } else if (courseRoute != null) {
         CourseHost(courseRoute!!, onRoute = { courseRoute = it }, onExit = { courseRoute = null })
-    } else if (listening != null) {
-        ListeningHost(
-            sectionId = listening!!,
-            onSelect = { listening = it },
-            onExit = { listening = null },
-        )
-    } else if (reading != null) {
-        ReadingHost(
-            passageId = reading!!,
-            onSelect = { reading = it },
-            onExit = { reading = null },
-        )
     } else if (aiScreen != null) {
         Scaffold { pad ->
             val m = Modifier.padding(pad).fillMaxSize().imePadding()
@@ -160,22 +143,8 @@ private fun MainScreen(tick: Int) {
                 StoriesHost(modifier = m, onExit = { aiScreen = null })
             } else if (aiScreen == "diag") {
                 DiagnosticHost(modifier = m, onExit = { aiScreen = null })
-            } else if (aiScreen == "pron") {
-                PronunciationHost(modifier = m, onExit = { aiScreen = null })
-            } else if (aiScreen == "ielts") {
-                BackHandler { aiScreen = null }
-                IeltsHub(
-                    modifier = m,
-                    onBack = { aiScreen = null },
-                    onReading = { reading = "" },
-                    onListening = { listening = "" },
-                    onWriting = { aiScreen = "writing" },
-                    onSpeaking = { aiScreen = "speaking" },
-                )
-            } else if (aiScreen == "writing") {
-                WritingHost(modifier = m, onExit = { aiScreen = "ielts" })
             } else {
-                SpeakingHost(modifier = m, onExit = { aiScreen = "ielts" })
+                PronunciationHost(modifier = m, onExit = { aiScreen = null })
             }
         }
     } else {
@@ -199,149 +168,11 @@ private fun MainScreen(tick: Int) {
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize().imePadding()) {
                 when (tab) {
-                    0 -> HomeTab(tick, onPractice = { practicing = true }, onReading = { reading = "" }, onListening = { listening = "" }, onAi = { aiScreen = it }, onCourse = { courseRoute = it })
+                    0 -> HomeTab(tick, onPractice = { practicing = true }, onAi = { aiScreen = it }, onCourse = { courseRoute = it })
                     1 -> ScheduleTab()
                     else -> SetupTab(tick)
                 }
             }
-        }
-    }
-}
-
-/** AI baholash sozlamalari: provayder (Gemini / Claude), kalitlar va Gemini modelini tekshirish. */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
-@Composable
-private fun AiSettingsCard(settings: AppSettings) {
-    val scope = rememberCoroutineScope()
-    var provider by remember { mutableStateOf(settings.aiProvider) }
-    var geminiKey by remember { mutableStateOf(settings.geminiKey) }
-    var claudeKey by remember { mutableStateOf(settings.apiKey) }
-    var model by remember { mutableStateOf(settings.geminiModel) }
-    var status by remember { mutableStateOf<String?>(null) }
-    var checking by remember { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("🤖 AI baholash (Writing / Speaking)", style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (p in AiProvider.entries) {
-                    FilterChip(
-                        selected = provider == p,
-                        onClick = { provider = p; settings.aiProvider = p; status = null },
-                        label = { Text(if (p == AiProvider.GEMINI) "Gemini · bepul" else "Claude · pullik") },
-                    )
-                }
-            }
-            if (provider == AiProvider.GEMINI) {
-                Text(
-                    "Bepul kalit: aistudio.google.com → Get API key → Create API key. " +
-                        "Bepul tarifda kunlik soʻrovlar soni cheklangan va yuborilgan matnlardan Google oʻz mahsulotlarini yaxshilashda foydalanishi mumkin. " +
-                        "Kalit faqat shu telefonda saqlanadi va faqat Google serveriga yuboriladi.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                OutlinedTextField(
-                    value = geminiKey,
-                    onValueChange = { geminiKey = it; status = null },
-                    singleLine = true,
-                    label = { Text("Gemini API kalit (AIza…)") },
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button(
-                        enabled = !checking && geminiKey.isNotBlank(),
-                        onClick = {
-                            settings.geminiKey = geminiKey
-                            checking = true
-                            status = "Tekshirilmoqda…"
-                            scope.launch {
-                                val r = withContext(Dispatchers.IO) {
-                                    runCatching { GeminiGrader(geminiKey).detectModel(settings.geminiModel) }
-                                }
-                                checking = false
-                                r.onSuccess { m ->
-                                    settings.geminiModel = m
-                                    model = m
-                                    status = "✓ Kalit ishlayapti. Model: $m"
-                                }.onFailure { e ->
-                                    status = "⚠️ " + (e.message ?: "Xato")
-                                }
-                            }
-                        },
-                    ) { Text("Saqlash va tekshirish") }
-                    if (geminiKey.isNotEmpty()) {
-                        TextButton(onClick = { geminiKey = ""; settings.geminiKey = ""; status = "Oʻchirildi" }) { Text("Oʻchirish") }
-                    }
-                }
-                Text("Model: $model", style = MaterialTheme.typography.labelMedium)
-            } else {
-                Text(
-                    "Claude uchun Anthropic API kaliti kerak: console.anthropic.com → API Keys → Create Key " +
-                        "(hisobga mablagʻ qoʻshilgan boʻlishi kerak). Bitta baholash taxminan $0.10–0.25. " +
-                        "Kalit faqat shu telefonda saqlanadi va faqat Anthropic serveriga yuboriladi.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                OutlinedTextField(
-                    value = claudeKey,
-                    onValueChange = { claudeKey = it; status = null },
-                    singleLine = true,
-                    label = { Text("Claude API kalit (sk-ant-…)") },
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button(onClick = { settings.apiKey = claudeKey; status = "✓ Saqlandi" }) { Text("Saqlash") }
-                    if (claudeKey.isNotEmpty()) {
-                        TextButton(onClick = { claudeKey = ""; settings.apiKey = ""; status = "Oʻchirildi" }) { Text("Oʻchirish") }
-                    }
-                }
-            }
-            status?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
-        }
-    }
-}
-
-/** IELTS boʻlimi: toʻrt koʻnikma bitta joyda. */
-@Composable
-private fun IeltsHub(
-    modifier: Modifier,
-    onBack: () -> Unit,
-    onReading: () -> Unit,
-    onListening: () -> Unit,
-    onWriting: () -> Unit,
-    onSpeaking: () -> Unit,
-) {
-    val context = LocalContext.current
-    val readingCount = remember { ReadingRepository(context).passages.size }
-    val listeningCount = remember { ListeningRepository(context).sections.size }
-    Column(modifier) {
-        ScreenHeader("🎓 IELTS tayyorgarlik", onBack = onBack)
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                "IELTS Academic formatidagi mashqlar. Reading va Listening natijalari band shkalasida koʻrsatiladi, " +
-                    "Writing va Speaking esa AI tomonidan rasmiy mezonlar boʻyicha baholanadi (Claude API kaliti kerak).",
-                style = MaterialTheme.typography.bodySmall,
-            )
-            IeltsCard("📖", "Reading", "$readingCount ta matn · True / False / Not Given, boʻsh joy va boshqa savollar", onReading)
-            IeltsCard("🎧", "Listening", "$listeningCount ta boʻlim · imtihon rejimi (bir marta eshitish)", onListening)
-            IeltsCard("✍️", "Writing — AI baholash", "Task 1 va Task 2 · 4 mezon boʻyicha band va izohlar", onWriting)
-            IeltsCard("🎤", "Speaking — AI baholash", "Part 1–3 imtihondagidek · nutqingiz AI bilan baholanadi", onSpeaking)
-        }
-    }
-}
-
-@Composable
-private fun IeltsCard(emoji: String, title: String, subtitle: String, onClick: () -> Unit) {
-    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(emoji, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(end = 14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall)
-            }
-            Text("›", style = MaterialTheme.typography.headlineSmall)
         }
     }
 }
@@ -363,36 +194,6 @@ private fun PracticeScreen(onExit: () -> Unit) {
             } else {
                 ResultView(finished.outcome(), "Bosh sahifaga qaytish", onExit)
             }
-        }
-    }
-}
-
-@Composable
-private fun ReadingHost(passageId: String, onSelect: (String) -> Unit, onExit: () -> Unit) {
-    val context = LocalContext.current
-    val passage = remember(passageId) { ReadingRepository(context).passages.firstOrNull { it.id == passageId } }
-    BackHandler { if (passage != null) onSelect("") else onExit() }
-    Scaffold { pad ->
-        val m = Modifier.padding(pad).fillMaxSize().imePadding()
-        if (passage == null) {
-            ReadingListScreen(modifier = m, onBack = onExit, onOpen = { onSelect(it.id) })
-        } else {
-            ReadingScreen(passage, "Roʻyxatga qaytish", modifier = m) { onSelect("") }
-        }
-    }
-}
-
-@Composable
-private fun ListeningHost(sectionId: String, onSelect: (String) -> Unit, onExit: () -> Unit) {
-    val context = LocalContext.current
-    val section = remember(sectionId) { ListeningRepository(context).sections.firstOrNull { it.id == sectionId } }
-    BackHandler { if (section != null) onSelect("") else onExit() }
-    Scaffold { pad ->
-        val m = Modifier.padding(pad).fillMaxSize().imePadding()
-        if (section == null) {
-            ListeningListScreen(modifier = m, onBack = onExit, onOpen = { onSelect(it.id) })
-        } else {
-            ListeningScreen(section, "Roʻyxatga qaytish", modifier = m) { onSelect("") }
         }
     }
 }
@@ -512,8 +313,6 @@ private fun greeting(): String = when (LocalTime.now().hour) {
 private fun HomeTab(
     tick: Int,
     onPractice: () -> Unit,
-    onReading: () -> Unit,
-    onListening: () -> Unit,
     onAi: (String) -> Unit,
     onCourse: (String) -> Unit,
 ) {
@@ -535,8 +334,9 @@ private fun HomeTab(
             )
             Text("NowEnglish", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         }
-        PlayerCard(tick, stats.streak, onAchievements = { onAi("badges") })
+        PlayerCard(tick, stats.streak, stats.freezes, stats.streakAtRisk, onAchievements = { onAi("badges") })
         CourseCard(tick, onCourse)
+        QuestsCard(tick)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatPill("📚", "${summary.learned}", "soʻz oʻrganilgan", Modifier.weight(1f))
             StatPill("⭐", "${summary.mastered}", "mustahkam", Modifier.weight(1f))
@@ -549,8 +349,7 @@ private fun HomeTab(
         }
         SectionTitle("Boʻlimlar")
         val tiles = listOf(
-            Tile("📐", "Grammatika", "0 → C2, 77 mavzu", Brand.Blue, if (grammarDue > 0) "🔁 $grammarDue" else null) { onAi("grammar") },
-            Tile("🎓", "IELTS", "Reading · Listening · Writing · Speaking", Brand.Violet) { onAi("ielts") },
+            Tile("📐", "Grammatika", "A1 → C1, qoida va mashq", Brand.Blue, if (grammarDue > 0) "🔁 $grammarDue" else null) { onAi("grammar") },
             Tile("📚", "Hikoyalar", "A1 → B2, lugʻat bilan", Brand.Coral) { onAi("stories") },
             Tile("🗣️", "Talaffuz", "Juftlar, shadowing, diktant", Color(0xFF00897B)) { onAi("pron") },
             Tile("🎮", "Mini oʻyinlar", "Tez va qiziqarli mashq", Brand.Amber) { onAi("games") },
@@ -602,6 +401,47 @@ private fun HomeTab(
             }
         }
         Spacer(Modifier.height(8.dp))
+    }
+}
+
+/** Kunlik vazifalar: 3 ta, bajarilganda bonus XP avtomatik beriladi. */
+@Composable
+private fun QuestsCard(tick: Int) {
+    val context = LocalContext.current
+    val game = remember(tick) { GameStore(context) }
+    val quests = remember(tick) { game.todayQuests() }
+    val daily = remember(tick) { game.daily() }
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val done = quests.count { Quests.progress(it, daily) >= it.target }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("📋 Kunlik vazifalar", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text("$done/${quests.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
+            for (q in quests) {
+                val p = Quests.progress(q, daily)
+                val ok = p >= q.target
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(if (ok) "✅" else q.emoji, style = MaterialTheme.typography.titleMedium)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(q.title, style = MaterialTheme.typography.bodyMedium, color = if (ok) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+                        LinearProgressIndicator(
+                            progress = { p.toFloat() / q.target },
+                            modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(50)),
+                            strokeCap = StrokeCap.Round,
+                            gapSize = 0.dp,
+                            drawStopIndicator = {},
+                        )
+                    }
+                    Text("+${q.xp}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                }
+            }
+        }
     }
 }
 
@@ -694,6 +534,14 @@ private fun ScheduleTab() {
                 })
             }
         }
+        var pinScreen by remember { mutableStateOf(settings.pinScreen) }
+        LockToggle(
+            "📌 Ekranni mahkamlash",
+            "Qulf ekrani Android'ning “Ilovani mahkamlash” funksiyasi bilan mahkamlanadi — boshqa ilovaga oʻtib boʻlmaydi. " +
+                "Android har safar tasdiq soʻraydi. Kuchliroq boʻlishi uchun telefon sozlamalarida: " +
+                "Xavfsizlik → Ilovani mahkamlash → “Yechishdan oldin PIN soʻrash”ni yoqing.",
+            pinScreen,
+        ) { pinScreen = it; settings.pinScreen = it }
         LockToggle(
             "Qulfda Shadowing ham",
             "5 ta gapni tinglab, xuddi shunday ohangda ovoz chiqarib takrorlash (~3 daqiqa; mikrofon kerak, boʻlmasa tinglab takrorlash yetarli)",
@@ -743,7 +591,6 @@ private fun ScheduleTab() {
                 )
             }
         }
-        AiSettingsCard(settings)
 
         Text("Qulf vaqtlari (har kuni)", style = MaterialTheme.typography.titleMedium)
         times.forEach { t ->

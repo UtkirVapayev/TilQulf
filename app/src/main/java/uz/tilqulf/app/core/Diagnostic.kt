@@ -154,7 +154,7 @@ class DiagnosticSession(bank: DiagnosticBank) {
 }
 
 object Diagnostic {
-    val LEVELS = listOf("A1", "A2", "B1", "B2", "C1", "C2")
+    val LEVELS = listOf("A1", "A2", "B1", "B2", "C1")
     private val ALL = listOf("PRE") + LEVELS
 
     fun overall(levels: Collection<String>): String {
@@ -168,7 +168,7 @@ object Diagnostic {
         Skill.VOCABULARY -> listOf(
             "Har kuni kurs darslarini bajaring: yangi soʻzlar va FSRS takrorlash lugʻatni eng tez oshiradi.",
             "🎮 Mini oʻyinlar (Juftini top, Tezkor tanlov) oʻrganilgan soʻzlarni mustahkamlaydi.",
-            if (Topics.levelRank(level) >= 3) "C1–C2: phrasal verbs, kollokatsiya va idioma boʻlimlarini oʻting." else "📚 Hikoyalarda notanish soʻzlarni takrorlashga qoʻshing.",
+            if (Topics.levelRank(level) >= 3) "B2–C1: phrasal verbs, akademik lugʻat va kollokatsiya boʻlimlarini oʻting." else "📚 Hikoyalarda notanish soʻzlarni takrorlashga qoʻshing.",
         )
         Skill.GRAMMAR -> listOf(
             "📐 Grammatika boʻlimida ${nextLevel(level)} mavzularini oʻting va “🔁 takrorlash”ni oʻtkazib yubormang.",
@@ -178,11 +178,11 @@ object Diagnostic {
         Skill.LISTENING -> listOf(
             "🗣️ Talaffuz → ✍️ Diktant: eshitganni yozish tinglashni eng tez rivojlantiradi.",
             "🎙️ Shadowing: tinglab, xuddi shunday takrorlang — quloq va til birga mashq qiladi.",
-            "🎧 IELTS Listening va 👂 “Eshit va top” oʻyini bilan har kuni 10 daqiqa mashq qiling.",
+            "👂 “Eshit va top” oʻyini va hikoyalarni ovozli tinglash bilan har kuni 10 daqiqa mashq qiling.",
         )
         Skill.READING -> listOf(
             "📚 Hikoyalarni oʻqing: avval tarjimasiz, keyin notanish soʻzlarni bosib tekshiring.",
-            "📖 IELTS Reading matnlarida vaqtni belgilab ishlang.",
+            "Hikoyani 2 marta oʻqing: birinchisida umumiy maʼno, ikkinchisida tafsilotlar.",
             "Har kuni kamida bitta qisqa matn oʻqish odatini shakllantiring.",
         )
     }

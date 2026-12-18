@@ -101,7 +101,7 @@ fun StarterHost(
             val perfect = session.correctFirstTry >= session.total
             val reward = GameStore(context).award(
                 Xp.lesson(session.correctFirstTry, session.total),
-                mapOf("lessons" to 1, "perfect" to if (perfect) 1 else 0),
+                mapOf("lessons" to 1, "perfect" to if (perfect) 1 else 0, "grammar" to if (starter.type == StarterType.GRAMMAR) 1 else 0),
             )
             onComplete(
                 LessonOutcome(

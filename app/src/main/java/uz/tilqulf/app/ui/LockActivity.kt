@@ -169,7 +169,17 @@ class LockActivity : ComponentActivity() {
     }
 
     private fun enterKiosk() {
-        if (!AdminReceiver.isDeviceOwner(this)) return
+        if (!AdminReceiver.isDeviceOwner(this)) {
+            // Oddiy rejim: Android'ning ekranni mahkamlash funksiyasi (foydalanuvchi tasdiqlaydi).
+            if (AppSettings(this).pinScreen) {
+                try {
+                    val am = getSystemService(ActivityManager::class.java)
+                    if (am.lockTaskModeState == ActivityManager.LOCK_TASK_MODE_NONE) startLockTask()
+                } catch (_: Exception) {
+                }
+            }
+            return
+        }
         try {
             val dpm = getSystemService(DevicePolicyManager::class.java)
             val admin = AdminReceiver.component(this)

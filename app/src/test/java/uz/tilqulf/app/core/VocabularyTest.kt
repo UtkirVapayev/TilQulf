@@ -29,7 +29,7 @@ class VocabularyTest {
         Topics.keys.forEach { key -> assertTrue("boʻsh mavzu: $key", words.any { it.topic == key }) }
     }
 
-    @Test fun ieltsWordsSupportGapFill() {
+    @Test fun academicWordsSupportGapFill() {
         val (_, words) = load()
         val ielts = words.filter { it.topic.startsWith("ielts") || it.topic == "collocations" }
         assertTrue(ielts.size >= 550)

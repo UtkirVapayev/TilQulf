@@ -34,7 +34,7 @@ import uz.tilqulf.app.core.DAY_MS
 import uz.tilqulf.app.data.GrammarRepository
 import uz.tilqulf.app.lock.LockManager
 
-/** Grammatika boʻlimi: barcha mavzular (0 → C2), istalganini ochish va FSRS boʻyicha takrorlash. */
+/** Grammatika boʻlimi: barcha mavzular (0 → C1), istalganini ochish va FSRS boʻyicha takrorlash. */
 @Composable
 fun GrammarHost(modifier: Modifier, onExit: () -> Unit) {
     val context = LocalContext.current
@@ -82,7 +82,7 @@ private fun GrammarList(repo: GrammarRepository, refresh: Int, modifier: Modifie
     val states = remember(refresh) { repo.states() }
     val due = remember(refresh) { repo.due(now) }
     Column(modifier) {
-        ScreenHeader("📐 Grammatika: 0 → C2", onBack = onBack)
+        ScreenHeader("📐 Grammatika: 0 → C1", onBack = onBack)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),

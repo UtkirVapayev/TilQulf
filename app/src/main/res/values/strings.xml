@@ -10,4 +10,7 @@
     <string name="admin_label">NowEnglish himoyasi</string>
     <string name="admin_description">Ilovani tasodifan oʻchirib tashlashdan himoya qiladi.</string>
     <string name="admin_disable_warning">Himoya oʻchirilsa, dars-qulf intizomi buziladi. Davom etasizmi?</string>
+    <string name="widget_name">NowEnglish: soat soʻzi</string>
+    <string name="widget_label">🔤 Soat soʻzi · NowEnglish</string>
+    <string name="widget_description">Har soatda bitta soʻz: avval takrorlash kerak boʻlganlari</string>
 </resources>
